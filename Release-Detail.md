@@ -1,8 +1,5 @@
 # Tag: Justransform_08122017
-This is the version given to JT. It can handle only one OAGIS release. No CC editing. The profile BOD, Context, and Code List managements are stable. The user can only extend a profile BOD using OAGIS CCs.
-
-# Tag: latest
-The end user can extend a profile BOD with an end user defined CCs. The user can create/update CC but cannot revise.
+This is the version given to JT. It can handle only one OAGIS release. Limited CC editing, i.e., The user can create/update CC but cannot revise. The profile BOD, Context, and Code List managements are stable. The user can only extend a profile BOD using OAGIS CCs and end user defined CCs.
 
 # Tag: 20180126
 * CC revision was added.
