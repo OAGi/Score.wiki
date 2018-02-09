@@ -19,4 +19,22 @@
 
 Maybe we cannot allow multiple revisions during a release. Or revisions that are not release should be deleted. 
 
+# 2018-02-09 Discussion with Hakju
+## XML schema expression generation
+* Hakju has to check out whether the current version on Giotto needs an update to the expression generation.
+## Association continue
+* Hakju will adopt the ACC UoC, i.e., revising an ACC results in revising all of its associations.
+* In order to solve the issue about the ambiguity associated with unreleased component revision -
+   1. We will apply a new logic to update the foreign key of the history record of the (dependent) component to point to the history record of the associated (dependee) component, when the dependent component is changed to the published state. For example, an ASCCP is a dependent component of dependee ACC that the ASCCP uses.
+   2. The import logic has to be updated to reflect the logic in #1 in the history record.
+   3. The logic to pull the content of a CC may not need update, Hakju will review that. However, an update may be still warrant b/c of the performance benefit. Similarly, the BIE content rendering may need the same update.
+   4. All these changes will be prototyped on a different branch.
+## UDCC
+* We made sure that we are on the same page for the 3 options discussed in the working group.
+* Option 1 is the simplest but not that great because no backward incompatible change can be done on the revision. A new component with different GUID has to be created.
+* Option 2 is confusing in Hakju opinion b/c different rules apply to UEGCC and UDCC. 
+* Option 3. We like this the most because the logic sounds consistent, there is a clear traceability. The drawback is the user cannot go back an revise the previous revision for older BIEs. In other words, this option assumes that the end user does not have a strong requirement to keep more than one releases of the BIEs active, once BIEs using a newer release has been started, the previous BIE release is immediately assumed to be in a maintenance state. 
 
+One Question just pop up to my mind, can there be two revisions of a UDCC with the same release_ID?
+## Development priority
+* UDCC, import of AIA EBO and search, and JSON schema generation are equally important. But for the later 2 we still need further design details and UDCC editng depends on 
