@@ -22,7 +22,7 @@ Maybe we cannot allow multiple revisions during a release. Or revisions that are
 # 2018-02-09 Discussion with Hakju
 ## XML schema expression generation
 * Hakju has to check out whether the current version on Giotto needs an update to the expression generation.
-## Association continue
+## <a id='revisionIssue1'/> Association continue => Generally Revision issue
 * Hakju will adopt the ACC UoC, i.e., revising an ACC results in revising all of its associations.
 * In order to solve the issue about the ambiguity associated with unreleased component revision -
    1. We will apply a new logic to update the foreign key of the history record of the (dependent) component to point to the history record of the associated (dependee) component, when the dependent component is changed to the published state. For example, an ASCCP is a dependent component of dependee ACC that the ASCCP uses.
@@ -37,4 +37,5 @@ Maybe we cannot allow multiple revisions during a release. Or revisions that are
 
 One Question just pop up to my mind, can there be two revisions of a UDCC with the same release_ID?
 ## Development priority
-* UDCC, import of AIA EBO and search, and JSON schema generation are equally important. But for the later 2 we still need further design details and UDCC editng depends on 
+
+* UDCC, import of AIA EBO and search, and JSON schema generation are equally important. But for the later 2 we still need further design details and UDCC editng depends on the [revision issue](#revisionIssue1), so Hakju will work on the UDCC first and then UDCC. OTOH, if we are done with the design details of the AIA EBO import/search and JSON schema, we may preempt the UDCC development.
