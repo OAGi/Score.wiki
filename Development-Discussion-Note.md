@@ -17,6 +17,6 @@
 * We spent a lot of time talking about changing the location of the association. We found that if we only allow R1 of the association that is in editing state to be moved, we should be able to support that without creating revisions of unmoved associations.
 * We also took into consideration the need for association deletion, which may occur even with the backward compatibility change intention such as the case of refactoring an association to a based ACC. We thought that there is no way to support this without revising the ACC and its associations altogether. I.e., how do we know, in which ACC revision the association was deleted. But it seems like this can cause the problem even when an association or ASCCP or BCCP is revised multiple time during the release as well - and just checking out all the associations along with an ACC is not gonna solve this situation. We still need to think more about this.
 
-Maybe we cannot allow multiple revisions during a release. Or revisions that are not release should be deleted.
+Maybe we cannot allow multiple revisions during a release. Or revisions that are not release should be deleted. 
 
 
