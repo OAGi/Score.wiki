@@ -1,3 +1,7 @@
+# 2018-02-15
+## CCTS-to-XML DataType Mappings
+* Token <-> xsd:language
+* String <-> xsd:anyURI
 
 # 2018-02-08 
 ## Module Management
