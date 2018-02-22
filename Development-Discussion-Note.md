@@ -1,3 +1,6 @@
+# 2018-02-22
+Issue priority #500, #486, #487, #488
+
 # 2018-02-15
 ## CCTS-to-XML DataType Mappings
 * Token <-> xsd:language
