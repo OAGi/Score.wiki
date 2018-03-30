@@ -1,3 +1,10 @@
+# 2018-03-30
+* Going forward we should tag docker image with .x convention, e.g., 2.x.
+* Hakju will look into fixing the last part of docker installation guide about cleaning up data volume.
+  * Why don't we just tell the user to delete the VM.
+* Serm will work more on classifying issues into milestones. We will have another 1.x milestone and we have created 2.x project. 
+
+
 # 2018-02-22
 Issue priority #500, #486, #487, #488
 
