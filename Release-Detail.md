@@ -1,6 +1,6 @@
 From latest to oldest.
 
-# Tag: 20180126
+# Tag: 20180126. This tag is synonymous with 1.0 tag
 * CC revision was added.
 * Release management was added, although still not quite stable.
 * User management was added.
