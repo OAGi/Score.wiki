@@ -1,1 +1,3 @@
-Follow this link to the OAGi Google Drive for the installation guide - https://docs.google.com/document/d/14S7j8Nl1Yf68ewp71qZYRezP1tceTVbuq7z7r2Cg_Z4/edit#heading=h.fah8ves6rsdr.
+Follow this link to the OAGi Google Drive for the installation guide using Docker Toolbox - https://docs.google.com/document/d/14S7j8Nl1Yf68ewp71qZYRezP1tceTVbuq7z7r2Cg_Z4/edit#heading=h.fah8ves6rsdr.
+
+There is no installation guide for Docker for Windows, etc.
