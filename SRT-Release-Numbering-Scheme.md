@@ -1,10 +1,12 @@
-We will use 3 numbering fields to number the releases.
+We will use 4 numbering fields to number the releases. The first three are separated by a dot and the last field is separated an under bar.
 
 * The first number indicates significant improvements or changes that may contain backward incompatibility changes to the application logic and/or database schema. The term 'significant' is fuzzy. The release may indeed contain no database change. When the first number increases we'll always provide a new database docker image, a new application docker image, and a data migration script.
 
 * The second number indicates changes that involve database updates within the first number. When this second number increases, we'll always provide a new  database docker image, a new application docker image, and a data migration script.
 
 * The third number indicates changes only to the application within the first and second number combination. When this third number increases, only a new application docker image is provided. If this last number is not present, assume 0.
+
+* The fourth number indicates a patch/quick-fix release. The intention of patch release is only to prevent disruption to the development of the next dot release when there is a high-priority bug. In other words, we will only create patch releases against the latest dot release (while we are working on the next release).  For example, if the latest release is 1.2.3, the previous release 1.2.2, and we are currently working on 1.2.3, we will only create patches against 1.2.2. There may or may not be database change occurring with the patch release, if there is a data migration script will be provided.
 
 Example A.
 * Release 1.0.0 => the first release. Database image and tag 1.0.0 and application docker image with tag 1.0.0 are available.
