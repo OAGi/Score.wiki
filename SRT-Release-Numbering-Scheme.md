@@ -13,7 +13,9 @@ Example A.
 * Release 1.0.1 => minor bug fixes, enhancements to the first release. No database upgrade. Application docker image with tag 1.0.1 will be available. It is supposed to use the database image with tag 1.0.0.
 * Release 1.2.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.2.0 will be available. A data migration script from 1.0.0 to 1.2.0 will be available.
 * Release 1.2.1 => minor bug fixes, enhancements to the 1.2.0 release. No database upgrade. Application docker image with tag 1.0.1 will be available. It is supposed to use the database image with tag 1.2.0.
+* Release 1.2.1_1 => There is an an urgent bug fix needed in 1.2.1 while developing 1.3.0. There is no change to the database therefore only the docker application image is provided. It uses the database image with tag 1.2.0. 
 * Release 1.3.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.3.0 will be available. A data migration script from 1.2.0 to 1.3.0 will be available.
+* Release 1.3.0_1 => There is an an urgent bug fix needed in 1.3.0 while developing 2.0.0. There is a change to the database therefore the docker application and database images with the 1.3.0_1 tag will be provided. 
 * Release 2.0.0 => There are some changes determined to be significant improvements. Database docker image and application docker image with tag 2.0.0 will be available. A data migration script from 1.3.0 to 2.0.0 will be available.
 
 
