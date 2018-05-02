@@ -1,6 +1,6 @@
 We will use 3 numbering fields to number the releases.
 
-* The first number indicates significant improvements or changes that may contain backward incompatibility changes to the database schema. The term 'significant' is fuzzy. The release may indeed contain no database change. When the first number increases we'll always provide a new database docker image, a new application docker image, and a data migration script.
+* The first number indicates significant improvements or changes that may contain backward incompatibility changes to the application logic and/or database schema. The term 'significant' is fuzzy. The release may indeed contain no database change. When the first number increases we'll always provide a new database docker image, a new application docker image, and a data migration script.
 
 * The second number indicates changes that involve database updates within the first number. When this second number increases, we'll always provide a new  database docker image, a new application docker image, and a data migration script.
 
