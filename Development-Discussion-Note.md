@@ -1,3 +1,6 @@
+# 2018-05-03
+* 
+
 # 2018-03-30
 * Going forward we should tag docker image with .x convention, e.g., 2.x.
 * Hakju will look into fixing the last part of docker installation guide about cleaning up data volume.
