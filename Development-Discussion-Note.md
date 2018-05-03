@@ -1,5 +1,13 @@
 # 2018-05-03
-* 
+* We can create link between tags in the dockerhub so that the user does not have to change the tag in the YAML file. This is only good for the application image. For example, if the tag in the YAML file is 1.2, it can keep pulling 1.2.1, 1.2.2, 1.2.3 application image, etc.
+* Switching the database in the future make the data migration between versions more complicated.
+* We talked about MySQL database switch. It is concluded that the application does not rely on any Oracle specific feature anymore. And going forward, it does not look like we need Oracle DB specific feature for future functionalities.
+** MySQL does not have hierarchical query. Postgres has hierarchical query.
+** Postgres does not have CLOB search but we don't use it now.
+** I may not be easy do multi-tenant using MySQL.
+** Data migration with MySQL is easier because it can ignore foreign key constraints. Oracle cannot.
+** Hukju will research more about multi-tenant with MySQL to see if there is a plausible path. 
+
 
 # 2018-03-30
 * Going forward we should tag docker image with .x convention, e.g., 2.x.
