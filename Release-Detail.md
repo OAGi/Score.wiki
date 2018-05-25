@@ -7,7 +7,7 @@ It is also IMPORTANT to note that this release has no database change (and hence
 
 Other minor fixes and enhancements are also included. Check the "1.0.1 Milestone" in the Issues log.  
 
-We have created a link between 1.0.1 tag and 1.0 tag of the srt-web docker images. In this way, the user who pull 1.0 tag will automatically get 1.0.1 tag of the srt-web and going forward the latest 1.0.x releases. 
+We have created a link between 1.0.1 tag and 1.0 tag of the srt-web docker images. In this way, the user who pull 1.0 tag will automatically get 1.0.1 tag of the srt-web and going forward the latest 1.0.x releases. This is described in more detail in the [OAGIS SRT Environment Installation Guide using Docker](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/OAGIS-SRT-Environment-Installation-Guide-using-Docker)
 
 # 1.0-mysql
 This is the release 1.0 but with MySQL database backend. It is IMPORTANT to note that this is a development test to use MySQL as the backend database. It has not received much testing. 
