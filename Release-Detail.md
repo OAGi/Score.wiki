@@ -3,8 +3,7 @@ From latest to oldest.
 # 1.1.0
 This release has a beta JSON schema generation function. It is beta because OAGi JSON/Mobile working group has not finalized the JSON schema Naming and Design Rules and respectively the necessary production rules to generate JSON schema from the SRT repository. Please read below if you are not doing a clean docker-based installation of 1.1.0.
 
-**IMPORTANT** Please note that there are database changes in this release. For docker-based deployment, if you would like to retain data in the existing 1.0.x release installation, you MUST NOT pull the `oagi1docker/srt-repo:1.1.0` tag. In other words, the 'docker-compose.yml' file MUST retain the line `image: oagi1docker/srt-repo:1.0.1`. Instead, you MUST use Oracle SQL client to execute the database upgrade script. Below is the guide to execute the database script for docker-based deployment.
-
+**IMPORTANT** Please note that there are database changes in this release. For the docker-based deployment, if you have used the prior version of the docker image with a specific [volume](https://docs.docker.com/storage/volumes/) and try to update by changing the tag to 1.1.0, it does not affect any changes to the existing schema and data, because the `oagi1docker/srt-repo` image designed that the initial script only will be executed when the volume is empty. Thus, in that case, you MUST alter your schema and data by executing the [migration script](https://drive.google.com/open?id=1AyP9tstCbDH4xIn5HtLkwIHzXqnoDa1M) in which contains DDL and DML statements for updating database [1.0.0 to 1.1.0](https://drive.google.com/open?id=1kvmNsvmtI9F6wXNXLW0pJmTzl4aBsXLKD6Q4NNHmRpg). 
 
 
 # 1.0.1
