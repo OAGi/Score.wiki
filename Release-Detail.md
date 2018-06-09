@@ -1,5 +1,12 @@
 From latest to oldest.
 
+# 1.1.0
+This release has a beta JSON schema generation function. It is beta because OAGi JSON/Mobile working group has not finalized the JSON schema Naming and Design Rules and respectively the necessary production rules to generate JSON schema from the SRT repository. Please read below if you are not doing a clean docker-based installation of 1.1.0.
+
+**IMPORTANT** Please note that there are database changes in this release. For docker-based deployment, if you would like to retain data in the existing 1.0.x release installation, you MUST NOT pull the `oagi1docker/srt-repo:1.1.0` tag. In other words, the 'docker-compose.yml' file MUST retain the line `image: oagi1docker/srt-repo:1.0.1`. Instead, you MUST use Oracle SQL client to execute the database upgrade script. Below is the guide to execute the database script for docker-based deployment.
+
+
+
 # 1.0.1
 The significant change in this release is the UI update. Menus have been changed to consistently use Core Component terminology as the main label while standard specific (such as OAGIS) terms are in the UI component's tool tip and parenthesis of form labels. To display tool tips, the user click on the username drop down menu and select the specific terminology.
 
