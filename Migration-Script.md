@@ -12,6 +12,9 @@ When we announce the updated release in need of updating the database schema and
 ### Oracle XE 11g
 1.0 to 1.1: [mig_1.0_to_1.1_oracle.sql](https://drive.google.com/open?id=1AyP9tstCbDH4xIn5HtLkwIHzXqnoDa1M)
 
+### MySQL 5.7
+1.0 to 1.1: [mig_1.0_to_1.1_mysql.sql](https://drive.google.com/open?id=1Ki9Hf-A2izFHYLbDkj62VYUT6MD_ihCq)
+
 ## How to execute the migration script
 Note that if you have an experience executing the migration script, you can skip this section.
 
