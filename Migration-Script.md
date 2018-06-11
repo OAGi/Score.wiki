@@ -27,9 +27,9 @@ You can execute the migration script using SQL clients such as the [Oracle SQL D
 
 * Username: oagi
 * Password: oagi
-* Hostname: localhost (if you use the Docker CE, a newer Docker distributed binary)  
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-192.168.99.100 (if you use the Docker Toolbox, it might be different under your circumstances)
+* Hostname:  
+&nbsp;&nbsp;&nbsp; localhost (if you use the Docker CE, a newer Docker distributed binary)  
+&nbsp;&nbsp;&nbsp; 192.168.99.100 (if you use the Docker Toolbox, but it might be different under your circumstances)
 * Port    : 1521
 * SID     : XE
 
