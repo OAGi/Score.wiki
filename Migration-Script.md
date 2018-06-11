@@ -10,10 +10,11 @@ Thus, we provide the method to keep consistency with updated releases by a file 
 When we announce the updated release in need of updating the database schema and data, we will update the script location in this page.
 
 ### Oracle XE 11g
-1.0 to 1.1: [mig_1.0_to_1.1_oracle.sql](https://drive.google.com/open?id=1AyP9tstCbDH4xIn5HtLkwIHzXqnoDa1M)
+* Justransform_08212017 to 1.0: [mig_ Justransform_08212017_to_1.0_oracle.sql](https://drive.google.com/open?id=1gTNJZezUSZ91833q3XN3Apv6c-UFoQjl)  
+* 1.0 to 1.1: [mig_1.0_to_1.1_oracle.sql](https://drive.google.com/open?id=1AyP9tstCbDH4xIn5HtLkwIHzXqnoDa1M)
 
 ### MySQL 5.7
-1.0 to 1.1: [mig_1.0_to_1.1_mysql.sql](https://drive.google.com/open?id=1Ki9Hf-A2izFHYLbDkj62VYUT6MD_ihCq)
+* 1.0 to 1.1: [mig_1.0_to_1.1_mysql.sql](https://drive.google.com/open?id=1Ki9Hf-A2izFHYLbDkj62VYUT6MD_ihCq)
 
 ## How to execute the migration script
 Note that if you have an experience executing the migration script, you can skip this section.
