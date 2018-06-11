@@ -24,8 +24,10 @@ You can execute the migration script using SQL clients such as the [Oracle SQL D
 
 1. Open Oracle SQL Developer and create a connection to SRT database within the docker container. If a connection already exists simply make the connection and skip the rest of this step.
 
-![Create Connection Menu](https://drive.google.com/file/d/1BHRCbJgqqd9q_NUlulG_Hlw8wgbTlq98/view?usp=sharing)
+[Create Connection Menu]  
+![Create Connection Menu](https://user-images.githubusercontent.com/16102116/41252809-493b7ed2-6d8c-11e8-9637-dd35ed5aa66e.png)
 
+[New / Select Database Connection]  
 ![](https://user-images.githubusercontent.com/16102116/41205763-a40f65dc-6cc7-11e8-8e95-f8edd63d0827.png)
 
 * Username: oagi
