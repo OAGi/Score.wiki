@@ -1,5 +1,10 @@
 From latest to oldest.
 
+# 1.1.0.1
+This release contains a bug fix of the JSON Schema Expression which does not reflect changes of BBIE and BBIE_SC primitive types. See the [Issue #532](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/532).
+
+By this release published, the prior docker image's tag name changes to 1.1.0.0 and the tag 1.1.0 is now pointed to 1.1.0.1 as an alias. This release does not relevant with `srt-repo` docker images by the [SRT release scheme](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/SRT-Release-Numbering-Scheme).
+
 # 1.1.0
 This release has a beta JSON schema generation function. It is beta because OAGi JSON/Mobile working group has not finalized the JSON schema Naming and Design Rules and respectively the necessary production rules to generate JSON schema from the SRT repository. Please make sure that your `docker-compose.yml` file points to the image tags 1.1.0 for both the `oagi1docker/srt-repo` and `oagi1docker/srt-web`. Please read below if you are not doing a clean docker-based installation of 1.1.0. 
 
