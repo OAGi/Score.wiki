@@ -1,5 +1,8 @@
 From latest to oldest.
 
+# 1.1.0.2
+This release contains a bug fix related to the code list. Check out the issues fixed in the [1.1.0.2 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/31).
+
 # 1.1.0.1
 This release contains a bug fix of the JSON Schema Expression which does not reflect changes of BBIE and BBIE_SC primitive types. See the [Issue #532](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/532).
 
