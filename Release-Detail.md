@@ -1,5 +1,8 @@
 From latest to oldest.
 
+# 1.1.0_3d
+This release contains a schema fix of the `srt-repo` v1.1.0_0 for MySQL, which contains incorrect unique key on `abie` table.
+
 # 1.1.0.2
 This release contains a bug fix related to the code list. Check out the issues fixed in the [1.1.0.2 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/31).
 
