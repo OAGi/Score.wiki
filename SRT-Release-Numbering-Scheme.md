@@ -9,15 +9,15 @@ We will use 4 numbering fields to number the releases. The first three are separ
 * The fourth number indicates a patch/quick-fix release. The intention of patch release is only to prevent disruption to the development of the next dot release when there is a high-priority bug. In other words, we will only create patch releases against the latest dot release (while we are working on the next release).  For example, if the next release that we are working on is 1.2.3, the previous release 1.2.2, we will only create patches against 1.2.2. There may or may not be database change occurring with the patch release and if there is, the release will be suffixed with 'd' and a data migration script will be provided.
 
 Example.
-* Release 1.0.0 => the first release. Database image and tag 1.0.0 and application docker image with tag 1.0.0 are available.
+* Release 1.0.0 => the first release. Database image with tag 1.0.0 and application docker image with tag 1.0.0 are available.
 * Release 1.0.1 => minor bug fixes, enhancements to the first release. No database upgrade. Application docker image with tag 1.0.1 will be available. It is supposed to use the database image with tag 1.0.0.
-* Release 1.1.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.2.0 will be available. A data migration script from 1.0.0 to 1.2.0 will be available.
-* Release 1.1.1 => minor bug fixes, enhancements to the 1.2.0 release. No database upgrade. Application docker image with tag 1.2.1 will be available. It is supposed to use the database image with tag 1.2.0.
-* Release 1.1.1_1 => There is an an urgent bug fix needed in 1.2.1 while developing 1.3.0. In this example, there is no change to the database; therefore, only the docker application image is provided. It uses the database image with tag 1.1.0. 
-* Release 1.3.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.3.0 will be available. A data migration script from 1.2.0 to 1.3.0 will be available.
-* Release 1.3.0_1d => There is an an urgent bug fix needed in 1.3.0 while developing 2.0.0. In this example, suppose there is a change to the database therefore the docker application and database images with the 1.3.0_1d tag will be provided along with a data migration script. Hopefully, we don't have a lot of this. 
-* Release 1.3.0_2 => There is an an urgent bug fix needed in 1.3.0 (technically 1.3.0_1d) while developing 2.0.0. In this example, suppose there is no change to the database therefore only the docker application with the 1.3.0_2 tag will be provided. Hopefully, we don't have a lot of this. 
-* Release 2.0.0 => There are some changes determined to be significant improvements. Database docker image and application docker image with tag 2.0.0 will be available. A data migration script from 1.3.0_1d to 2.0.0 will be available.
+* Release 1.1.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.1.0 will be available. A data migration script from 1.0.0 to 1.1.0 will be available.
+* Release 1.1.1 => minor bug fixes, enhancements to the 1.1.0 release. No database upgrade. Application docker image with tag 1.1.1 will be available. It is supposed to use the database image with tag 1.1.0.
+* Release 1.1.1_1 => There is an an urgent bug fix needed in 1.1.1 while developing 1.2.0. In this example, there is no change to the database; therefore, only the docker application image is provided. It uses the database image with tag 1.1.0. 
+* Release 1.2.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.2.0 will be available. A data migration script from 1.1.0 to 1.2.0 will be available.
+* Release 1.2.0_1d => There is an an urgent bug fix needed in 1.2.0 while developing 2.0.0. In this example, suppose there is a change to the database therefore the docker application and database images with the 1.2.0_1d tag will be provided along with a data migration script. Hopefully, we don't have a lot of this. 
+* Release 1.2.0_2 => There is an an urgent bug fix needed in 1.2.0_1d while developing 2.0.0. In this example, suppose there is no change to the database therefore only the docker application with the 1.2.0_2 tag will be provided. Hopefully, we don't have a lot of this. 
+* Release 2.0.0 => There are some changes determined to be significant improvements. Database docker image and application docker image with tag 2.0.0 will be available. A data migration script from 1.2.0_1d to 2.0.0 will be available.
 
 
 
