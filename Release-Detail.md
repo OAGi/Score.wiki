@@ -3,10 +3,10 @@ From latest to oldest.
 # 1.1.0_3d
 This release contains a schema fix of the `srt-repo` v1.1.0_0 for MySQL, which contains incorrect unique key on `abie` table.
 
-# 1.1.0.2
+# 1.1.0_2
 This release contains a bug fix related to the code list. Check out the issues fixed in the [1.1.0.2 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/31).
 
-# 1.1.0.1
+# 1.1.0_1
 This release contains a bug fix of the JSON Schema Expression which does not reflect changes of BBIE and BBIE_SC primitive types. See the [Issue #532](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/532).
 
 By this release published, the prior docker image's tag name changes to 1.1.0.0 and the tag 1.1.0 is now pointed to 1.1.0.1 as an alias. This release does not relevant with `srt-repo` docker images by the [SRT release scheme](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/SRT-Release-Numbering-Scheme).
