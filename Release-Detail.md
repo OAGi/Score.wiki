@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 1.1.1
+This release contains updating JSON schema generation rules, bug fixes, and user guide documentations for beginners.
+### Features
+* [Issue #543](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/543),
+  [Issue #562](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/562),
+  [Issue #564](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/564) Revise JSON Scheme Generation Rules.
+* [Issue #566](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/566) Changes generate scheme filename rules.
+
+### Bug Fixes
+* [Issue #565](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/548)
+ Disappearing scroll-bar on the drop-down list
+* [Issue #570](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/570) Disappeared buttons for BIE Ownership Transfer
+
+### User-Guide
+* [Issue #544](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/544) Add user-guide documentations.
+
+See details at [here](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/33).
 # 1.1.0_3d
 This release contains a schema fix of the `srt-repo` v1.1.0_0 for MySQL, which contains incorrect unique key on `abie` table. See the [Issue #548](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/548).
 
