@@ -1,5 +1,13 @@
 From latest to oldest.
 
+# 1.1.1.1
+This release contains few bug fixes.
+
+* [Issue #575](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/575) Missing "items" properties for generating JSON schema as an array.
+* [Issue #576](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/576) Failing to update user-defined core-components' data.
+
+See [SRT 1.1.1.1 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/35).
+
 # 1.1.1
 This release contains updating JSON schema generation rules, bug fixes, and user guide documentations for beginners. 
 ### Below is highlights of feature enhancements
