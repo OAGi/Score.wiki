@@ -37,9 +37,9 @@ FLUSH PRIVILEGES;
 
 The following step must be executed as a `oagi` user.
 
-* Execute a [schema script](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/v1.1.0_3d/srt-import/src/main/resources/schema-mysql.sql) for creating table
+* Execute a [schema script](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/srt-import/src/main/resources/schema-mysql.sql) for creating table
 
-* Execute a [data script](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/v1.1.0_3d/srt-import/src/main/resources/data-mysql.sql) for initial data
+* Execute a [data script](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/srt-import/src/main/resources/data-mysql.sql) for initial data
 
 2. Install Apache Tomcat 8
 
