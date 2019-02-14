@@ -69,7 +69,7 @@ See details at [here](https://dev.mysql.com/doc/connector-j/5.1/en/).
 cp srt-webapp-1.1.1.2d.war <your_tomcat_path>/webapp/ROOT.war
 ```
 
-* (Optional) Deploying [_docs.tar.gz_](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/docker-images/srt-web/mysql/docs.tar.gz) for the [User Guide](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/544
+* (Optional) Deploying [_docs.tar.gz_](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/docker-images/srt-web/mysql/docs.tar.gz) for the [User Guide](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/544)
 ```
 rm -rf /<your_tomcat_path>/webapps/docs/*
 tar -xzf docs/docs.tar.gz -C /<your_tomcat_path>/webapps/docs"
