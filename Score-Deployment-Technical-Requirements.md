@@ -1,4 +1,4 @@
-This is documented as of release 1.1.1.1
+This is documented as of release 1.1.1.2d
 
 # Major software components
 ## Tomcat
@@ -43,7 +43,7 @@ The following step must be executed as a `oagi` user.
 
 2. Install Apache Tomcat 8
 
-* Setting _<user_tomcat_path>/conf/context.xml_ for linking database resources
+* Setting _<your_tomcat_path>/conf/context.xml_ for linking database resources
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <Context>
@@ -58,13 +58,22 @@ The following step must be executed as a `oagi` user.
 
 * Install MySQL JDBC Driver
 
-See [here](https://dev.mysql.com/doc/connector-j/5.1/en/).
-
-* Deploying _srt-webapp-<version>.war_ package file for a ROOT('/') path
+Download [MySQL Connector/J](http://central.maven.org/maven2/mysql/mysql-connector-java/5.1.47/mysql-connector-java-5.1.47.jar) and copying MySQL Connector/J into Tomcat shared library directory
 ```
-cp srt-webapp-<version>.war <user_tomcat_path>/webapp/ROOT.war
+cp mysql-connector-java-5.1.47.jar <your_tomcat_path>/lib
+```
+See details at [here](https://dev.mysql.com/doc/connector-j/5.1/en/).
+
+* Deploying [_srt-webapp-1.1.1.2d.war_](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/docker-images/srt-web/mysql/srt-webapp-1.1.1.2d.war) package file for a ROOT('/') path
+```
+cp srt-webapp-1.1.1.2d.war <your_tomcat_path>/webapp/ROOT.war
 ```
 
+* (Optional) Deploying [_docs.tar.gz_](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/docker-images/srt-web/mysql/docs.tar.gz) for the [User Guide](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/544
+```
+rm -rf /<your_tomcat_path>/webapps/docs/*
+tar -xzf docs/docs.tar.gz -C /<your_tomcat_path>/webapps/docs"
+```
 
 ## Docker containerization
 See [here](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/OAGIS-SRT-Environment-Installation-Guide-using-Docker).
