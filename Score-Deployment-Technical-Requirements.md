@@ -14,66 +14,13 @@ We chose the [MySQL](https://www.mysql.com/) relational database management syst
 Users can deploy SRT on the local machine using either a standalone deployment by a WAR packaging file or containerization by Docker containers. The following describes these two options.
 
 ## Standalone
-1. Install MySQL 5.7
+What software components are needed.
 
-The following steps must be executed as a `root` user.
-
-* [Create database](https://dev.mysql.com/doc/refman/5.7/en/create-database.html)
-```
-CREATE DATABASE IF NOT EXISTS oagi DEFAULT CHARACTER SET = utf8;
-```
-* [Create user](https://dev.mysql.com/doc/refman/5.7/en/create-user.html)
-```
-CREATE USER 'oagi'@'%' IDENTIFIED BY 'oagi';
-```
-* [Grant privileges](https://dev.mysql.com/doc/refman/5.7/en/grant.html)
-```
-GRANT ALL PRIVILEGES ON oagi.* TO 'oagi'@'%';
-```
-* [Reload privileges](https://dev.mysql.com/doc/refman/5.7/en/flush.html#flush-privileges)
-```
-FLUSH PRIVILEGES;
-```
-
-The following step must be executed as a `oagi` user.
-
-* Execute a [schema script](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/srt-import/src/main/resources/schema-mysql.sql) for creating table
-
-* Execute a [data script](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/srt-import/src/main/resources/data-mysql.sql) for initial data
-
-2. Install Apache Tomcat 8
-
-* Setting _<your_tomcat_path>/conf/context.xml_ for linking database resources
-```
-<?xml version="1.0" encoding="UTF-8"?>
-<Context>
-    <Resource
-        name="jdbc/oagiDB" type="javax.sql.DataSource"
-        url="jdbc:mysql://127.0.0.1:3306/oagi?useSSL=false"
-        driverClassName="com.mysql.jdbc.Driver"
-        username="oagi" password="oagi"
-    />
-</Context>
-```
-
-* Install MySQL JDBC Driver
-
-Download [MySQL Connector/J](http://central.maven.org/maven2/mysql/mysql-connector-java/5.1.47/mysql-connector-java-5.1.47.jar) and copying MySQL Connector/J into Tomcat shared library directory
-```
-cp mysql-connector-java-5.1.47.jar <your_tomcat_path>/lib
-```
-See details at [here](https://dev.mysql.com/doc/connector-j/5.1/en/).
-
-* Deploying [_srt-webapp-1.1.1.2d.war_](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/docker-images/srt-web/mysql/srt-webapp-1.1.1.2d.war) package file for a ROOT('/') path
-```
-cp srt-webapp-1.1.1.2d.war <your_tomcat_path>/webapp/ROOT.war
-```
-
-* (Optional) Deploying [_docs.tar.gz_](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/blob/release/1.1.1.2d/docker-images/srt-web/mysql/docs.tar.gz) for the [User Guide](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/544)
-```
-rm -rf /<your_tomcat_path>/webapps/docs/*
-tar -xzf docs/docs.tar.gz -C /<your_tomcat_path>/webapps/docs
-```
+What are other recommended software components, e.g., MySQL Workbench.
+What is the minimum hardware environment.
 
 ## Docker containerization
+What software components are needed.
+What is the minimum hardware environment.
+
 See [here](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/OAGIS-SRT-Environment-Installation-Guide-using-Docker).
