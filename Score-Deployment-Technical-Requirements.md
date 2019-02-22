@@ -18,12 +18,13 @@ Users can deploy SRT on the local machine using either a standalone deployment b
 
 ## Standalone
 - JDK 1.8.x.x.x
+The below configuration has been shown to support at least a couple of concurrent users without distributed installations of the database and the application.
 - (v) CPU = 2 min cores, 4 recommended
 - Memory = 16G
 - Disk = 2G (the DB is tiny, most is OS and code dependencies)
 
 ## Docker containerization
-
+The below configuration has been shown to support at least a couple of concurrent users without distributed installations of the database and the application.
 - (v) CPU = 2 min cores, 4 recommended
 - Memory = 16G
 - Disk = 2G (the DB is tiny, most is OS and code dependencies)
