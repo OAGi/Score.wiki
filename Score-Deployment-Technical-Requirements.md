@@ -20,7 +20,12 @@ What are other recommended software components, e.g., MySQL Workbench.
 What is the minimum hardware environment.
 
 ## Docker containerization
-What software components are needed.
-What is the minimum hardware environment.
+
+(v)CPU = 2 min cores, 4 recommended
+Memory = 16G
+Disk = 2G (the DB is tiny, most is OS and code dependencies)
+OS= RedHat (supported), or CentOS (unsupported RedHat)
+Docker (latest and greatest) 
+
 
 See [here](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/OAGIS-SRT-Environment-Installation-Guide-using-Docker).
