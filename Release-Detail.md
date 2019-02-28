@@ -1,5 +1,13 @@
 From latest to oldest.
 
+# 1.1.1.2d
+This release contains upgrading OAGIS 10.4 to 10.5 and new features of the JSON schema generation.
+
+* [Issue #590](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/590) Upgrade OAGIS 10.4 to 10.5.
+* [Issue #603](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/603) 'MetaHeader' and 'PaginationResponse' profiling for JSON schema.
+
+See more at [SRT 1.1.1.2d milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/36).
+
 # 1.1.1.1
 This release contains few bug fixes.
 
