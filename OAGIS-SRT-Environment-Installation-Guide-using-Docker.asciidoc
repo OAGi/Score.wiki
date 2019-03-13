@@ -1,3 +1,5 @@
+Note: As of now 3/13/2019, we recommend that a native docker such as docker for windows is used because Docker Toolbox has been deprecated. However, we have not got the time to come around and provide a guide for native docker. If you still want to go with Docker Toolbox, the link below takes you to the guide.
+
 Follow this link to the OAGi Google Drive for the installation guide using Docker Toolbox - https://docs.google.com/document/d/14S7j8Nl1Yf68ewp71qZYRezP1tceTVbuq7z7r2Cg_Z4/edit#heading=h.fah8ves6rsdr.
 
-There is no installation guide for Docker for Windows, etc.
+
