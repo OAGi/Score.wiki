@@ -8,6 +8,8 @@ This release contains upgrading OAGIS 10.4 to 10.5 and new features of the JSON 
 
 See more at [SRT 1.1.1.2d milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/36).
 
+This release contains a database change. Please see the [Migration Scrip Page](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Migration-Script), if you are upgrading (not a clean install).
+
 # 1.1.1.1
 This release contains few bug fixes.
 
@@ -30,6 +32,8 @@ This release contains updating JSON schema generation rules, bug fixes, and user
 See details about all bugs and enhancements [here](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/33).
 # 1.1.0_3d
 This release contains a schema fix of the `srt-repo` v1.1.0_0 for MySQL, which contains incorrect unique key on `abie` table. See the [Issue #548](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/548).
+
+This release contains a database change. Please see the [Migration Scrip Page](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Migration-Script), if you are upgrading (not a clean install).
 
 # 1.1.0_2
 This release contains a bug fix related to the code list. Check out the issues fixed in the [1.1.0.2 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/31).
