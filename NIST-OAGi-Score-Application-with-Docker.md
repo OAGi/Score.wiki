@@ -19,7 +19,7 @@ services:
   frontend:
     image: oagi1docker/srt-web:1.1.2
     ports:
-      - "4200:4200"
+      - "4200:80"
     links:
       - backend
     environments:
@@ -29,7 +29,7 @@ services:
   backend:
     image: oagi1docker/srt-http-gateway:1.1.2
     ports:
-      - "9000:9000"
+      - "9000:8080"
     links:
       - repo
       - redis
