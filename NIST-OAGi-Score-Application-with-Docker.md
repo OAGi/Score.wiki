@@ -57,5 +57,13 @@ From the directory with the compose file, start up the application by executing 
 
 ```
 $ docker-compose up
-
+Creating network "srt_default" with the default driver
+Creating srt_db_1    ... done
+Creating srt_redis_1 ... done
+Creating srt_backend_1 ... done
+Creating srt_web_1     ... done
+Attaching to srt_redis_1, srt_db_1, srt_backend_1, srt_web_1
+redis_1    | 1:M 25 Apr 18:32:23.679 * The server is now ready to accept connections on port 6379
+db_1       | [Entrypoint] Initializing database
+backend_1  | 25-Apr-2019 18:33:01.499 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 34220 ms
 ```
