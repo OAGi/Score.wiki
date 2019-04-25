@@ -24,7 +24,7 @@ services:
       - 4200:80
     links:
       - backend
-    environments:
+    environment:
       - GATEWAY_HOST=backend
       - GATEWAY_PORT=9000
 
