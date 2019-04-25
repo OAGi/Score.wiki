@@ -112,7 +112,7 @@ services:
 +      - DB_HOST=db
 +      - DB_PORT=3306
 +      - REDIS_HOST=redis
-+      - REDIS_PORT=3306
++      - REDIS_PORT=6379
 
 +  redis:
 +    image: redis:3
