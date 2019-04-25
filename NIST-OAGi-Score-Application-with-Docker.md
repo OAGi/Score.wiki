@@ -14,12 +14,12 @@ As of this writing, Docker CE supports most operating systems for desktop users 
 ## Deployment
 
 ```
-version: '3'
+version: "3.0"
 services:
   frontend:
     image: oagi1docker/srt-web:1.1.2
     ports:
-      - "4200:80"
+      - 4200:80
     links:
       - backend
     environments:
@@ -29,7 +29,7 @@ services:
   backend:
     image: oagi1docker/srt-http-gateway:1.1.2
     ports:
-      - "9000:8080"
+      - 9000:8080
     links:
       - db
       - redis
@@ -42,11 +42,11 @@ services:
   db:
     image: oagi1docker/srt-repo:1.1.1.2d-mysql
     ports:
-      - "3306:3306"
+      - 3306:3306
 
   redis:
     image: redis:3
     ports:
-      - "6379:6379"
+      - 6379:6379
 ```
 > The `docker-compose.yml` compose file.
