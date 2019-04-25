@@ -31,15 +31,15 @@ services:
     ports:
       - "9000:8080"
     links:
-      - repo
+      - db
       - redis
     environment:
-      - REPO_HOST=repo
-      - REPO_PORT=3306
+      - DB_HOST=db
+      - DB_PORT=3306
       - REDIS_HOST=redis
       - REDIS_PORT=3306
 
-  repo:
+  db:
     image: oagi1docker/srt-repo:1.1.1.2d-mysql
     ports:
       - "3306:3306"
