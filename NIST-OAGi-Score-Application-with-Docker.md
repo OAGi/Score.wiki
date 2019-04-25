@@ -11,6 +11,10 @@ If the account does not have permission to access the repository, there are no r
 
 As of this writing, Docker CE supports most operating systems for desktop users such as Windows, Mac, and popular Linux distributions. However, there are other options; [Docker Toolbox](https://docs.docker.com/toolbox/overview), and [Docker EE (Enterprise Edition)](https://docs.docker.com/ee/supported-platforms/). Docker Toolbox is a legacy solution for older operating systems that do not meet the requirements of Docker CE, and Docker EE (Enterprise Edition) is designed for enterprise development. See [Docker Docs](https://docs.docker.com) for details.
 
+## Structure
+
+![Structure of NIST/OAGi Score Application](https://user-images.githubusercontent.com/16102116/56764494-ccb72c80-6772-11e9-8ce5-b31da483623d.png)
+
 ## Deployment
 
 The simple approach to handle with multiple containers in the same context is to use the [`docker-compose`](https://docs.docker.com/compose/) tool. The following is an example of the compose file for deploying NIST/OAGi Score Application.
