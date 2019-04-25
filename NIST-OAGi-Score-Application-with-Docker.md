@@ -13,6 +13,8 @@ As of this writing, Docker CE supports most operating systems for desktop users 
 
 ## Deployment
 
+The simple approach to manage multiple containers in the same context is to use the [`docker-compose`](https://docs.docker.com/compose/) tool. The following is an example of the compose file for deploying NIST/OAGi Score Application.
+
 ```
 version: "3.0"
 services:
@@ -49,4 +51,11 @@ services:
     ports:
       - 6379:6379
 ```
-> The `docker-compose.yml` compose file.
+> An example of the `docker-compose.yml` compose file.
+
+From the directory with the compose file, start up the application by executing `docker-compose up` command.
+
+```
+$ docker-compose up
+
+```
