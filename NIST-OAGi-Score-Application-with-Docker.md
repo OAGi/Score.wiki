@@ -43,7 +43,7 @@ services:
       - DB_HOST=db
       - DB_PORT=3306
       - REDIS_HOST=redis
-      - REDIS_PORT=3306
+      - REDIS_PORT=6379
 
   db:
     image: oagi1docker/srt-repo:1.1.1.2d-mysql
