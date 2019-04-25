@@ -115,7 +115,6 @@ services:
 +    ports:
 +      - 6379:6379
 ```
-> An example in order to update the compose file.
 
 Another strategy is to create two different compose files and use `--file` option to `docker-compose`.
 ```
