@@ -31,6 +31,8 @@ services:
     environment:
       - GATEWAY_HOST=backend
       - GATEWAY_PORT=9000
+    depends_on:
+      - backend
 
   backend:
     image: oagi1docker/srt-http-gateway:1.1.2
@@ -44,6 +46,9 @@ services:
       - DB_PORT=3306
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+    depends_on:
+      - db
+      - redis
 
   db:
     image: oagi1docker/srt-repo:1.1.1.2d-mysql
