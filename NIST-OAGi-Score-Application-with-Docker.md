@@ -30,14 +30,14 @@ services:
       - backend
     environment:
       - GATEWAY_HOST=backend
-      - GATEWAY_PORT=9000
+      - GATEWAY_PORT=8080
     depends_on:
       - backend
 
   backend:
     image: oagi1docker/srt-http-gateway:1.1.2
     ports:
-      - 9000:8080
+      - 8080:8080
     links:
       - db
       - redis
@@ -54,11 +54,19 @@ services:
     image: oagi1docker/srt-repo:1.1.1.2d-mysql
     ports:
       - 3306:3306
+    volumes:
+      - db-volume:/var/lib/mysql
 
   redis:
     image: redis:3
     ports:
       - 6379:6379
+    volumes:
+      - redis-volume:/data
+
+volumes:
+  db-volume:
+  redis-volume:
 ```
 > An example of the `docker-compose.yml` compose file.
 
@@ -81,7 +89,7 @@ Type http://localhost:4200 in your browser to check the application is running.
 
 ## Updating
 
-You might need to update your existing compose file if you have been working with prior releases. All you have to do is just put new images in your compose file as follows:
+You might need to update your existing compose file if you want to preserve data created in prior releases. To do so, all you have to do is just put new images in your compose file as follows:
 
 ```diff
 version: "3.0"
@@ -90,39 +98,51 @@ services:
     image: oagi1docker/srt-repo:1.1.1.2d-mysql
     ports:
       - 3306:3306
++   volumes:
++     - db-volume:/var/lib/mysql
 
   web:
--    image: oagi1docker/srt-web:1.1.1.2d-mysql
-+    image: oagi1docker/srt-web:1.1.2
+-   image: oagi1docker/srt-web:1.1.1.2d-mysql
++   image: oagi1docker/srt-web:1.1.2
     ports:
--       - 8080:8080
-+       - 4200:80
+-     - 8080:8080
++     - 4200:80
     links:
--      - db:srt-repo
-+      - backend
--    depends_on:
--      - db
-+    environment:
-+      - GATEWAY_HOST=backend
-+      - GATEWAY_PORT=9000
+-     - db:srt-repo
++     - backend
+-   depends_on:
+-     - db
++     - backend
++   environment:
++     - GATEWAY_HOST=backend
++     - GATEWAY_PORT=8080
 
-+  backend:
-+    image: oagi1docker/srt-http-gateway:1.1.2
-+    ports:
-+      - 9000:8080
-+    links:
-+      - db
-+      - redis
-+    environment:
-+      - DB_HOST=db
-+      - DB_PORT=3306
-+      - REDIS_HOST=redis
-+      - REDIS_PORT=6379
++ backend:
++   image: oagi1docker/srt-http-gateway:1.1.2
++   ports:
++     - 8080:8080
++   links:
++     - db
++     - redis
++   environment:
++     - DB_HOST=db
++     - DB_PORT=3306
++     - REDIS_HOST=redis
++     - REDIS_PORT=6379
++   depends_on:
++     - db
++     - redis
 
-+  redis:
-+    image: redis:3
-+    ports:
-+      - 6379:6379
++ redis:
++   image: redis:3
++   ports:
++     - 6379:6379
++   volumes:
++     - redis-volume:/data
+
++ volumes:
++   db-volume:
++   redis-volume:
 ```
 
 Another strategy is to create two different compose files and use `--file` option to `docker-compose`.
