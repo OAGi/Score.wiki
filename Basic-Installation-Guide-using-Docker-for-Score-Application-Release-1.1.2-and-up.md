@@ -9,10 +9,10 @@ If the account does not have permission to access the repository, this link [oag
 
 * [Docker CE (Community Edition)](https://docs.docker.com/install)
 
-As of this writing, the free Docker CE supports most host operating systems for desktop users such as Windows, Mac, and popular Linux distributions. However, there are other options; [Docker Toolbox](https://docs.docker.com/toolbox/overview), and [Docker EE (Enterprise Edition)](https://docs.docker.com/ee/supported-platforms/). Docker Toolbox is a legacy solution for older operating systems that do not meet the requirements of Docker CE; and Docker EE (Enterprise Edition) is designed for enterprise development. See [Docker Docs](https://docs.docker.com) for details. It is recommended that Docker Toolbox be avoided as it has been deprecated.
+As of this writing, the free Docker CE supports most host operating systems for desktop users such as Windows, Mac, and popular Linux distributions. However, there are other options; [Docker Toolbox](https://docs.docker.com/toolbox/overview), and [Docker EE (Enterprise Edition)](https://docs.docker.com/ee/supported-platforms/). Docker Toolbox is a legacy solution for older operating systems that do not meet the requirements of Docker CE, and Docker EE (Enterprise Edition) is designed for enterprise development. See [Docker Docs](https://docs.docker.com) for details. It is recommended that Docker Toolbox be avoided as it has been deprecated.
 
 ## Deployment Structure
-Release 1.2 of the application uses four containers that interact as shown in the figure below.
+Release 1.1.2 of the application uses four containers that interact as shown in the figure below.
 
 ![Structure of NIST/OAGi Score Application](https://user-images.githubusercontent.com/16102116/56764494-ccb72c80-6772-11e9-8ce5-b31da483623d.png)
 
@@ -70,9 +70,9 @@ volumes:
   redis-volume:
 ```
 
-Using a text editor, create a file named docker-compose.yml with the content above. Start your Docker Engine. Change directory to where your yml file is. From that directory, start up the application by executing `docker-compose up` command.
+Using a text editor, create a file named `docker-compose.yml` with the content above. Start your [Docker Engine](https://www.docker.com/products/container-runtime). Change directory to where your yml file is. From that directory, start up the application by executing `docker-compose up` command.
 
-**Note:** Score release 1.2 database is compatible with the prior release 1.1.1.2d. In other words, switching between release 1.2 and 1.1.2.d web applications is possible. This is possibly useful if the new 1.2 release prevented you from completing tasks you were able to do with 1.1.1.2d.  If you expect to switch between the releases, please read the next Updating section before executing the docker-compose. 
+**Note:** Score release 1.1.2 database is compatible with the prior release 1.1.1.2d. In other words, switching between release 1.1.2 and 1.1.1.2d web applications is possible. This is possibly useful if the new 1.1.2 release prevented you from completing tasks you were able to do with 1.1.1.2d.  If you expect to switch between the releases, please read the next Updating section before executing the docker-compose. 
 
 ```
 $ docker-compose up
@@ -91,11 +91,11 @@ Type http://localhost:4200 in your browser to check the application is running.
 
 ## Updating
 
-Release 1.2 and 1.1.1.2d uses the same database schema, so you can switch the web applications between the two releases. If you are running release 1.1.1.2d and would like to be able to run it again, there are two strategies. 1) Use only one yml file with the default name docker-compose.yml. 2) Uses two yml files, one for starting 1.2 and the other for starting 1.1.1.2d. 
+Release 1.1.2 and 1.1.1.2d uses the same database schema, so you can switch the web applications between the two releases. If you are running release 1.1.1.2d and would like to be able to run it again, there are two strategies. 1) Use only one yml file with the default name docker-compose.yml. 2) Uses two yml files, one for starting 1.2 and the other for starting 1.1.1.2d. 
 
 In the case of using one yml file, you need to keep updating yml file when switching between the releases as shown in the diff file below assuming you are starting from the yml file for 1.1.1.2d. In this case, you can use `docker-compose up` command to start the application.
 
-In the case of keeping two yml file, you may name the yml file containing release 1.2 compose script above as `docker-compose-v1.1.2.yml`, and rename the existing yml file for the 1.1.1.2d release as docker-compose-v1.1.1.2d.yml. Then to start the application in specific release, execute `docker-compose` with the `--file` option as.
+In the case of keeping two yml file, you may name the yml file containing release 1.1.2 compose script above as `docker-compose-v1.1.2.yml`, and rename the existing yml file for the 1.1.1.2d release as docker-compose-v1.1.1.2d.yml. Then to start the application in a specific release, execute `docker-compose` with the `--file` option as.
 ```
 $ docker-compose --file docker-compose-v1.1.1.2d.yml up
 ...
