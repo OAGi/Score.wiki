@@ -125,7 +125,7 @@ services:
     links:
 -     - db:srt-repo
 +     - backend
--   depends_on:
+    depends_on:
 -     - db
 +     - backend
 +   environment:
