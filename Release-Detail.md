@@ -3,7 +3,7 @@ From latest to oldest.
 
 * This is the release that changed from JSF to Angular framework. See [Basic Installation Guide using Docker for Score Application Release 1.1.2 and up](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for Docker deployment instruction. The application logic is intended to be exactly the same as 1.1.1.2d release with no database change. Switching the web application component between the two releases was designed to be possible to reduce the risk of up taking the Angular framework.  
 
-* Always make sure that you back up data before upgrading.
+* Always make sure that the data is backed up before upgrading.
 
 # 1.1.1.2d
 This release contains upgrading OAGIS 10.4 to 10.5 and new features of the JSON schema generation.
