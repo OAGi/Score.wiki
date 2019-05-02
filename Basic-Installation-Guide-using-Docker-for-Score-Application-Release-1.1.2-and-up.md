@@ -163,3 +163,5 @@ services:
 **Caveat**: 
 1. It is recommended that you don't have two web applications running at the same time and switching them during creating or updating an entity. 
 2. `docker-compose` creates containers with the default prefix using the working directory name. For example, if the compose file is located at the `srt` directory, every container's name has the `srt_` prefix. If you do not have knowledge of managing volumes or naming containers, we recommend that you never change the directory location and its name where the compose files locate.
+
+For some other tips on starting, ending, or deleting containers, visit the [previous deployment guide.](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/OAGIS-SRT-Environment-Installation-Guide-using-Docker).
