@@ -91,7 +91,7 @@ Type http://localhost:4200 in your browser to check the application is running.
 
 ## Updating
 
-Release 1.1.2 and 1.1.1.2d uses the same database schema, so you can switch the web applications between the two releases. If you are running release 1.1.1.2d and would like to be able to run it again, there are two strategies. 1) Use only one yml file with the default name docker-compose.yml. 2) Uses two yml files, one for starting 1.2 and the other for starting 1.1.1.2d. 
+Release 1.1.2 and 1.1.1.2d uses the same database schema, so you can switch the web applications between the two releases. If you are running release 1.1.1.2d and would like to be able to run it again, there are two strategies. 1) Use only one yml file with the default name docker-compose.yml. 2) Uses two yml files, one for starting 1.1.2 and the other for starting 1.1.1.2d. 
 
 In the case of using one yml file, you need to keep updating yml file when switching between the releases as shown in the diff file below assuming you are starting from the yml file for 1.1.1.2d. In this case, you can use `docker-compose up` command to start the application.
 
