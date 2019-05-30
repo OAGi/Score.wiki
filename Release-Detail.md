@@ -1,4 +1,13 @@
 From latest to oldest.
+
+# 1.1.2.1
+Released ....
+
+- SRT-Web got updated to 1.1.2.1
+- http-gateway got updated to 1.1.2.1
+Please update your docker-compose file accordingly.
+See this link for basic installation guide using docker.
+
 # 1.1.2 
 * Released 05/07/2019
 
