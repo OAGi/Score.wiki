@@ -3,7 +3,7 @@ From latest to oldest.
 # 1.1.2.1
 Released 05/30/2019
 
-- This release addressed JSON schema generation and other issues logged in [Score 1.1.2.1 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/37)
+This release addressed JSON schema generation and other issues logged in [Score 1.1.2.1 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/37).
 The following docker images got updated. Please update your docker-compose file to point to these new images accordingly.
 - `srt-web` image got updated to 1.1.2.1
     ```diff
