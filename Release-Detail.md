@@ -1,12 +1,14 @@
 From latest to oldest.
 
 # 1.1.2.1
-Released ....
+Released 05/30/2019
 
+- This release addressed JSON schema generation and other issues logged in [Score 1.1.2.1 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/37)
+The following docker images got updated. Please update your docker-compose file to point to these new images accordingly.
 - SRT-Web got updated to 1.1.2.1
 - http-gateway got updated to 1.1.2.1
-Please update your docker-compose file accordingly.
-See this link for basic installation guide using docker.
+
+See this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
 
 # 1.1.2 
 * Released 05/07/2019
