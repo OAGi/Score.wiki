@@ -1,6 +1,6 @@
-This document provides a deployment guide of Score Application using [Docker](https://www.docker.com).
+This document is a deployment guide for Score using [Docker](https://www.docker.com).
  
-This guide is designed for novice users who need basic deployment configuration. 
+This guide is targeted at novice users who need basic deployment configuration. 
 
 ## Prerequisites
 * [Docker Hub](https://hub.docker.com) Account granted to access [oagi1docker](https://hub.docker.com/u/oagi1docker) repositories.
