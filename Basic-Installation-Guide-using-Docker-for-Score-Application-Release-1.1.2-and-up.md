@@ -9,6 +9,8 @@ If the account does not have permission to access the repositories, this link [o
 
 * To install Score using Docker, the user needs to have [Docker CE (Community Edition)](https://docs.docker.com/install) installed on the computer in which they want to install Score.
 
+(Jim's comment: Need to advise novice users how to check whether or not they have Docker CE installed. Also, if they do, should they upgrade? If so, how?)
+
 As of June 2019, the free Docker CE supports most host operating systems for desktop users such as Windows, Mac, and popular Linux distributions. However, there are other options; [Docker Toolbox](https://docs.docker.com/toolbox/overview), and [Docker EE (Enterprise Edition)](https://docs.docker.com/ee/supported-platforms/). Docker Toolbox is a legacy solution for older operating systems that do not meet the requirements of Docker CE, and Docker EE (Enterprise Edition) is designed for enterprise development. See [Docker Docs](https://docs.docker.com) for details. It is recommended that Docker Toolbox be avoided as it has been deprecated.
 
 ## Deployment Structure
