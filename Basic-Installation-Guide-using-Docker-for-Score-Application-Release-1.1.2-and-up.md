@@ -89,7 +89,7 @@ db_1       | [Entrypoint] Initializing database
 backend_1  | 25-Apr-2019 18:33:01.499 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 34220 ms
 ```
 
-Type http://localhost:4200 in your browser to check the application is running.
+Type http://localhost:4200 in your browser to check the application is running. The default credentials are Username = "oagis" and Password = "oagis".
 
 ## Updating
 
