@@ -1,4 +1,22 @@
 From latest to oldest.
+# 1.1.2.2
+Released 07/26/2019
+
+In this release, we fixed major bugs in regards to the editing and generating expression BIEs and added 'About' page to recognize which release currently operates on the user system. See the details at the [Score 1.1.2.2 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/38?closed=1) page.
+
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.1.2.2` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+
+- `srt-web` image got updated to 1.1.2.2
+    ```diff
+    -    image: oagi1docker/srt-web:1.1.2
+    +    image: oagi1docker/srt-web:1.1.2.2
+    ```
+
+- `srt-http-gateway` image got updated to 1.1.2.2
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.1.2
+    +    image: oagi1docker/srt-http-gateway:1.1.2.2
+    ```
 
 # 1.1.2.1
 Released 05/30/2019
