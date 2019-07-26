@@ -17,7 +17,7 @@ In this release, we fixed major bugs in regards to the editing and generating ex
     -    image: oagi1docker/srt-http-gateway:1.1.2
     +    image: oagi1docker/srt-http-gateway:1.1.2.2
     ```
-In case you are still not familiar with the 1.1.2 and up release, please see this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
+In case you are still not familiar with the 1.1.2 and up releases, please see this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
 
 # 1.1.2.1
 Released 05/30/2019
