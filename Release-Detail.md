@@ -1,6 +1,7 @@
 From latest to oldest.
-# 1.1.2.2
+# 1.1.2.2 (retired)
 Released 07/26/2019
+09/05/2019 This release is retired. User should use/upgrade to 1.1.2.3 directly due to issue #693 involving duplicated data.
 
 In this release, we fixed major bugs in regards to the editing and generating expression BIEs and added 'About' page to recognize which release currently operates on the user system. See the details at the [Score 1.1.2.2 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/38?closed=1) page.
 
@@ -19,8 +20,9 @@ In this release, we fixed major bugs in regards to the editing and generating ex
     ```
 In case you are still not familiar with the 1.1.2 and up releases, please see this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
 
-# 1.1.2.1
+# 1.1.2.1 (retired)
 Released 05/30/2019
+09/05/2019 This release is retired. User should use/upgrade to 1.1.2.3 directly due to issue #693 involving duplicated data.
 
 This release addressed JSON schema generation and other issues logged in [Score 1.1.2.1 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/37).
 The following docker images got updated. Please update your docker-compose file to point to these new images accordingly.
@@ -38,8 +40,9 @@ The following docker images got updated. Please update your docker-compose file 
 
 See this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
 
-# 1.1.2 
+# 1.1.2 (retired)
 * Released 05/07/2019
+09/05/2019 This release is retired. User should use/upgrade to 1.1.2.3 directly due to issue #693 involving duplicated data.
 
 * This is the release that changed from JSF to Angular framework. See [Basic Installation Guide using Docker for Score Application Release 1.1.2 and up](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for Docker deployment instruction. The application logic is intended to be exactly the same as 1.1.1.2d release with no database change. Switching the web application component between the two releases was designed to be possible to reduce the risk of up taking the Angular framework.  
 
