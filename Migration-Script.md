@@ -17,6 +17,8 @@ When we announce the updated release in need of updating the database schema and
 * 1.0.0 to 1.1.0: [mig_1.0_to_1.1_mysql.sql](https://drive.google.com/open?id=1Ki9Hf-A2izFHYLbDkj62VYUT6MD_ihCq)
 * 1.1.0_0 to 1.1.0_3d: [mig_1.1.0_0_to_1.1.0_3d_mysql.sql](https://drive.google.com/open?id=1ZnndNKg0tlPURYW-eVf9t9RaN7NVxzBA)
 * 1.1.0_3d to 1.1.1.2d: [mig_1.1.0.3d_to_1.1.1.2d_mysql.sql](https://drive.google.com/open?id=1xryO4W-43SDF79a41hFFyedh9CEQzNW8)
+* 1.1.2.x to 1.1.2.3: [mig_1.1.2_to_1.1.2.3_mysql.sql](https://drive.google.com/file/d/1VmrPXA1eUTDlXU-BrdxvorklEXIRrQ0h/view?usp=sharing)
+
 ## How to execute the migration script
 Note that if you have an experience executing the migration script, you can skip this section.
 
