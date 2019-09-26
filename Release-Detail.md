@@ -3,7 +3,7 @@ From latest to oldest.
 # 1.1.2.3
 Released 09/25/2019
 
-This release has focused on a bug fix in regard to the issue [#693](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/693), that the generated schema may contain duplicate elements. Affected releases by this release are from 1.1.2 to 1.1.2.2. At the same time, users also should execute the [migration script](https://drive.google.com/file/d/1VmrPXA1eUTDlXU-BrdxvorklEXIRrQ0h/view?usp=sharing) to restore data in DB. See the details at the [Score 1.1.2.3 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/40?closed=1) page.
+This release has focused on a bug fix in regard to the issue [#693](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/693), that the generated schema may contain duplicate elements. Affected releases by this release are from 1.1.2 to 1.1.2.2. At the same time, users also should execute the [migration script](https://drive.google.com/file/d/1VmrPXA1eUTDlXU-BrdxvorklEXIRrQ0h/view?usp=sharing) to clear duplicate data in DB. See the details of all the issues addressed in this release at the [Score 1.1.2.3 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/40?closed=1) page.
 
 [`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.1.2.3` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
 
