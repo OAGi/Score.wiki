@@ -1,5 +1,26 @@
 From latest to oldest.
 
+# 1.2.0
+Released 10/20/2019
+
+This release contains several enhancements and bug fixes. The user now can create the context scheme by importing code list data ([#531](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/531)) and assign multiple business contexts to BIE ([#671](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/671)). See [Score 1.2.0 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/41?closed=1) for more details. By the changes of database schema, the user who has a demand of preserving existing data needs to execute the migration script ([mig_1.1.2.3_to_1.2.0.sql](https://drive.google.com/open?id=1yjX5CwO2Ng9nuCXw-PShDvDf7Uez4fog)). Furthermore, OAGIS 10.6 migration script ([oagis_10_5_to_10_6.sql](https://drive.google.com/open?id=1obPP_C64u1NK1_Nq465tQfqebQXmGx5x)) also is ready. Note that `oagis_10_5_to_10_6.sql` script **MUST** be executed before `mig_1.1.2.3_to_1.2.0.sql` executes. Please make sure to back up data before executing the scripts.
+
+[`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo), [`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.2.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+
+- `srt-web` image got updated to 1.2.0
+    ```diff
+    -    image: oagi1docker/srt-web:1.1.2.3
+    +    image: oagi1docker/srt-web:1.2.0
+    ```
+
+- `srt-http-gateway` image got updated to 1.2.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.1.2.3
+    +    image: oagi1docker/srt-http-gateway:1.2.0
+    ```
+In case you are still not familiar with the 1.1.2 and up releases, please see this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
+
+
 # 1.1.2.3
 Released 09/25/2019
 
