@@ -1,5 +1,25 @@
 From latest to oldest.
 
+# 1.3.0
+Release 01/31/2020
+
+This release mainly focused on introducing an expression schema using OpenAPI Specification ([#700](https://github.com/OAGi/Score/issues/700)), improving BIE and Code List functions for usability ([#673](https://github.com/OAGi/Score/issues/673), [#737](https://github.com/OAGi/Score/issues/737), [#755](https://github.com/OAGi/Score/issues/755)), and bug fixes. See [Score 1.3.0 milestone](https://github.com/OAGi/Score/milestone/24?closed=1) for more details. The migration script ([mig_1.2.0_to_1.3.0.sql](https://drive.google.com/open?id=1uFTmoR41UyDg4OmOl2kIHXxi7PQ_Oi-0)) may need to be executed to update the database schema for this release if you want to preserve existing data. Note that make a backup data before executing the migration script.
+
+[`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo), [`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.3.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+
+- `srt-web` image got updated to 1.3.0
+    ```diff
+    -    image: oagi1docker/srt-web:1.2.0
+    +    image: oagi1docker/srt-web:1.3.0
+    ```
+
+- `srt-http-gateway` image got updated to 1.3.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.2.0
+    +    image: oagi1docker/srt-http-gateway:1.3.0
+    ```
+In case you are still not familiar with the 1.1.2 and up releases, please see this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
+
 # 1.2.0
 Released 10/20/2019
 
