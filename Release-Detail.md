@@ -18,7 +18,7 @@ This release mainly focused on introducing an expression schema using OpenAPI Sp
     -    image: oagi1docker/srt-http-gateway:1.2.0
     +    image: oagi1docker/srt-http-gateway:1.3.0
     ```
-In case you are still not familiar with the 1.1.2 and up releases, please see this [link](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
+In case you are still not familiar with the 1.1.2 and up releases, please see this [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) for basic installation guide using docker.
 
 # 1.2.0
 Released 10/20/2019
