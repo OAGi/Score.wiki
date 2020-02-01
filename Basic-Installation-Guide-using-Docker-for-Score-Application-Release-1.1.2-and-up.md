@@ -151,7 +151,7 @@ services:
 +     - redis
 
 + redis:
-+   image: redis:3
++   image: redis:4
 +   ports:
 +     - 6379:6379
 +   volumes:
