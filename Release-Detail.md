@@ -1,22 +1,22 @@
 From latest to oldest.
 
-# 1.3.1
+# 1.3.0.1
 Release 02/07/2020
 
-This release contains bug fixes that changed primitive types in BIE wouldn't be able to revert ([#762](https://github.com/OAGi/Score/issues/762)) in 1.3.0. If you have not updated to 1.3.0 from 1.2.0 yet, the migration script ([mig_1.2.0_to_1.3.0.sql](https://drive.google.com/open?id=1uFTmoR41UyDg4OmOl2kIHXxi7PQ_Oi-0)) MUST need to be executed. Note that you need to take a look at 1.3.0 release note before updating. Also see [Score 1.3.1 hotfix milestone](https://github.com/OAGi/Score/milestone/48?closed=1) for more details. 
+This release contains bug fixes that changed primitive types in BIE wouldn't be able to revert ([#762](https://github.com/OAGi/Score/issues/762)) in 1.3.0. If you have not updated to 1.3.0 from 1.2.0 yet, the migration script ([mig_1.2.0_to_1.3.0.sql](https://drive.google.com/open?id=1uFTmoR41UyDg4OmOl2kIHXxi7PQ_Oi-0)) MUST need to be executed. Note that you need to take a look at 1.3.0 release note before updating. Also see [Score 1.3.0.1 milestone](https://github.com/OAGi/Score/milestone/48?closed=1) for more details. 
 
-[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.3.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.3.0.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
 
-- `srt-web` image got updated to 1.3.1
+- `srt-web` image got updated to 1.3.0.1
     ```diff
     -    image: oagi1docker/srt-web:1.3.0
-    +    image: oagi1docker/srt-web:1.3.1
+    +    image: oagi1docker/srt-web:1.3.0.1
     ```
 
-- `srt-http-gateway` image got updated to 1.3.1
+- `srt-http-gateway` image got updated to 1.3.0.1
     ```diff
     -    image: oagi1docker/srt-http-gateway:1.3.0
-    +    image: oagi1docker/srt-http-gateway:1.3.1
+    +    image: oagi1docker/srt-http-gateway:1.3.0.1
     ```
 
 # 1.3.0
