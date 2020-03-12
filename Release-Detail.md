@@ -1,5 +1,24 @@
 From latest to oldest.
 
+# 1.3.1
+Release 03/12/2020
+
+This release has bug fixes including [sign-in failed issue](https://github.com/OAGi/Score/issues/771) by applying [a secure-by-default model for Cookies in Chrome 80+ browser](https://www.chromestatus.com/feature/5633521622188032) and [enhancements for searching](https://github.com/OAGi/Score/issues/774). See [Score 1.3.1 milestone](https://github.com/OAGi/Score/milestone/49?closed=1) for more details. As we mentioned in 1.3.0.1 release, this release is properly working on `srt-repo` 1.3.0 and you might need to execute the migration script ([mig_1.2.0_to_1.3.0.sql](https://drive.google.com/open?id=1uFTmoR41UyDg4OmOl2kIHXxi7PQ_Oi-0)).
+
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.3.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+
+- `srt-web` image got updated to 1.3.1
+    ```diff
+    -    image: oagi1docker/srt-web:1.3.0.1
+    +    image: oagi1docker/srt-web:1.3.1
+    ```
+
+- `srt-http-gateway` image got updated to 1.3.1
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.3.0.1
+    +    image: oagi1docker/srt-http-gateway:1.3.1
+    ```
+
 # 1.3.0.1
 Release 02/07/2020
 
