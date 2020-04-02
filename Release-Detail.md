@@ -3,11 +3,11 @@ From latest to oldest.
 # 1.3.1.1
 Released 04/01/2020
 
-This is a patch release that contains bug fixes such as [not working some actions in multiple selection of checkboxes](https://github.com/OAGi/Score/issues/783) and enhancements for OAS schema generation such as [premoving GUID from the path in generated OAS schema](https://github.com/OAGi/Score/issues/782) and [relocate a position of examples](https://github.com/OAGi/Score/issues/785). See [Score 1.3.1.1 milestone](https://github.com/OAGi/Score/milestone/50?closed=1) for more details. 
+This is a patch release that contains bug fixes such as [incorrect behavior associated with selection of multiple checkboxes](https://github.com/OAGi/Score/issues/783) and enhancements for OAS schema generation such as [removing GUID from the path in generated OAS schema](https://github.com/OAGi/Score/issues/782) and [relocate a position of examples](https://github.com/OAGi/Score/issues/785). See [Score 1.3.1.1 milestone](https://github.com/OAGi/Score/milestone/50?closed=1) for more details. 
 
 As we mentioned in 1.3.1 release, this release is needs `srt-repo` 1.3.0 and you might need to execute the migration script if you have data in the older version of the repo ([mig_1.2.0_to_1.3.0.sql](https://drive.google.com/open?id=1uFTmoR41UyDg4OmOl2kIHXxi7PQ_Oi-0)).
 
-[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.3.1.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web) and [`srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) Docker images for this release has also been updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.3.1.1` tag. If you are using a `docker-compose.yml` file, you might modify it as follows,
 
 - `srt-web` image got updated to 1.3.1.1
     ```diff
