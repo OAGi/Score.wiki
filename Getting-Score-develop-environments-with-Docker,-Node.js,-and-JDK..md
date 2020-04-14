@@ -1,4 +1,4 @@
-Here's simple step-by-step guide to getting Score develop environments with Docker, Node.js, JDK, and Visual Studio Code.
+Here's simple step-by-step guide to getting Score develop environments with Docker, Node.js, and JDK.
 
 ### Docker
 1. Install Docker Desktop with default settings for MySQL and Redis.
