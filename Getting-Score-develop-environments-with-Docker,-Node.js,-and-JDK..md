@@ -6,45 +6,24 @@ Here's simple step-by-step guide to getting Score develop environments with Dock
    https://www.docker.com/products/docker-desktop
 
 2. Pulling `srt-repo` (MySQL 5.7 with an initial data) and `redis` images down.
+   * Note that you should connect to docker hub on a shell by `docker login` command with Docker ID and password. Also, you MUST have a permission to access `oagi1docker` Docker Hub repository.
 
-   ```shell
-   $ docker image pull oagi1docker/srt-repo:1.3.0
-   1.3.0: Pulling from oagi1docker/srt-repo
-   ...
-
-   $ docker image pull redis:4
-   4: Pulling from library/redis
-   ...
-   ```
+   1. Run `docker image pull oagi1docker/srt-repo:1.3.0` command on a shell to pull `srt-repo` image.
+   2. Run `docker image pull redis:4` command on a shell to pull `redis` image.
 
 3. Run `srt-repo` and `redis` containers
 
-   ```shell
-   $ docker run --name srt-repo -d -p 3306:3306 oagi1docker/srt-repo:1.3.0
-   ...
-
-   $ docker run --name redis -d -p 6379:6379 redis:4
-   ...
-   ```
+   1. Run `docker run --name srt-repo -d -p 3306:3306 oagi1docker/srt-repo:1.3.0` command on a shell.
+   2. Run `docker run --name redis -d -p 6379:6379 redis:4` command on a shell.
 
 ### Node.js
 1. Install Node.js with default settings for `score-web`.
    
    https://nodejs.org/en/download/
 
-2. Execute `npm install` command on `score-web`.
+2. Execute `npm install` command on `score-web` directory.
 
-   ```shell
-   score-web $ npm install
-   ⸨ ░░░░░░░░░░░░░░░░░⸩ ⠋ preinstall:score-web: info lifecycle score-web@1.3.1-rc1~preinstall: score-web@1.3.1-rc1
-   ...
-   ```
-
-3. Run `npm start` for deploying a server.
-   ```shell
-   score-web $ npm start
-   ...
-   ```
+3. Run `npm start` on `score-web` directory for deploying a server.
 
 ### JDK
 1. Install AdoptOpenJDK 11+ with default settings for `score-http`.
@@ -75,8 +54,4 @@ Here's simple step-by-step guide to getting Score develop environments with Dock
      EOF
      ```
 
-3. Run `mvnw spring-boot:run` for deploying a server.
-   ```shell
-   score-http $ ./mvnw spring-boot:run
-   ...
-   ```
+3. Run `mvnw spring-boot:run` on `score-http` directory for deploying a server.
