@@ -1,5 +1,32 @@
 From latest to oldest.
 
+# 1.4.0
+Released 05/31/2020
+
+This release contains several enhancements such as [Updating a landing page with a summary of BIEs and Extensions](https://github.com/OAGi/Score/issues/766) and [Changing default mappings of Date, Time, and DateTime](https://github.com/OAGi/Score/issues/809) and bug fixes such as [Unable to show revised extension components up](https://github.com/OAGi/Score/issues/823). See [Score 1.4.0 milestone](https://github.com/OAGi/Score/milestone/47?closed=1) for more details.
+
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway), and [`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.4.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+
+- `srt-web` image got updated to 1.4.0
+    ```diff
+    -    image: oagi1docker/srt-web:1.3.1.1
+    +    image: oagi1docker/srt-web:1.4.0
+    ```
+
+- `srt-http-gateway` image got updated to 1.4.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.3.1.1
+    +    image: oagi1docker/srt-http-gateway:1.4.0
+    ```
+
+- `srt-repo` image got updated to 1.4.0
+    ```diff
+    -    image: oagi1docker/srt-repo:1.3.0
+    +    image: oagi1docker/srt-repo:1.4.0
+    ```
+
+Note that the migration script ([mig_1.3.0_to_1.4.0.sql](https://drive.google.com/file/d/16oFJtAzmoPqwANEkVRaetUexFjaw6oUD/view?usp=sharing)) may need to be executed to update the database schema for this release if you want to preserve existing data. Note that make a backup data before executing the migration script.
+
 # 1.3.1.1
 Released 04/01/2020
 
