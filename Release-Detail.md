@@ -25,7 +25,7 @@ This release contains several enhancements such as [Updating a landing page with
     +    image: oagi1docker/srt-repo:1.4.0
     ```
 
-Note that the migration script ([mig_1.3.0_to_1.4.0.sql](https://drive.google.com/file/d/16oFJtAzmoPqwANEkVRaetUexFjaw6oUD/view?usp=sharing)) may need to be executed to update the database schema for this release if you want to preserve existing data. Note that make a backup data before executing the migration script.
+Note that the migration script ([mig_1.3.0_to_1.4.0.sql](https://drive.google.com/file/d/16oFJtAzmoPqwANEkVRaetUexFjaw6oUD/view?usp=sharing)) should execute to update the database schema and to remove inaccurately generated BIE data for this release if you have existing data. Note that make a backup data before executing the migration script.
 
 # 1.3.1.1
 Released 04/01/2020
