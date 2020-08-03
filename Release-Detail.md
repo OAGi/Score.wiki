@@ -1,11 +1,36 @@
 From latest to oldest.
 
+# 1.5.0
+Released 08/03/2020
+
+In this release, we introduce the BIE reusability by [reusing of previously profiled BIEs](https://github.com/OAGi/Score/issues/821) so that it allows profiling BIEs in a bottom-up fashion. Moreover, the reference of top-level BIEs changes from ABIE to ASBIEP. As a result, users who want to preserve data from the 1.4 release have to execute the migration script [mig_1.4.0_to_1.5.0.sql](https://drive.google.com/file/d/1BJPEOH-qfT7kn6pifUaxNE957SEi0MEy/view?usp=sharing) for this release. Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this. You also can look at [Score 1.5.0 milestone](https://github.com/OAGi/Score/milestone/51?closed=1) for more details.
+
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway), and [`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.5.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
+
+- `srt-web` image got updated to 1.5.0
+    ```diff
+    -    image: oagi1docker/srt-web:1.4.0
+    +    image: oagi1docker/srt-web:1.5.0
+    ```
+
+- `srt-http-gateway` image got updated to 1.5.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.4.0
+    +    image: oagi1docker/srt-http-gateway:1.5.0
+    ```
+
+- `srt-repo` image got updated to 1.5.0
+    ```diff
+    -    image: oagi1docker/srt-repo:1.4.0
+    +    image: oagi1docker/srt-repo:1.5.0
+    ```
+
 # 1.4.0
 Released 05/31/2020
 
-This release contains several enhancements such as [Updating a landing page with a summary of BIEs and Extensions](https://github.com/OAGi/Score/issues/766). The most important enhancement to note is the [Defaulting of the primitives on the BBIEP & Supplementary Component (i.e., fields and attributes) whose data type term is date time, date, and time to the respective primitives] (https://github.com/OAGi/Score/issues/808).  Some major bug fixes include [Correct default mappings of Date, Time, and DateTime](https://github.com/OAGi/Score/issues/809) and [Unable to show revised extension components up](https://github.com/OAGi/Score/issues/823). See [Score 1.4.0 milestone](https://github.com/OAGi/Score/milestone/47?closed=1) for more details.
+This release contains several enhancements such as [Updating a landing page with a summary of BIEs and Extensions](https://github.com/OAGi/Score/issues/766). The most important enhancement to note is the [Defaulting of the primitives on the BBIEP & Supplementary Component (i.e., fields and attributes) whose data type term is date time, date, and time to the respective primitives] (https://github.com/OAGi/Score/issues/808). Some major bug fixes include [Correct default mappings of Date, Time, and DateTime](https://github.com/OAGi/Score/issues/809) and [Unable to show revised extension components up](https://github.com/OAGi/Score/issues/823). See [Score 1.4.0 milestone](https://github.com/OAGi/Score/milestone/47?closed=1) for more details.
 
-If you have existing data, the database migration script ([mig_1.3.0_to_1.4.0.sql](https://drive.google.com/file/d/16oFJtAzmoPqwANEkVRaetUexFjaw6oUD/view?usp=sharing)) should be executed to update the database schema and to remove inaccurately generated BIE data (due to [#823](https://github.com/OAGi/Score/issues/823)) . Make a backup data before executing the migration script.
+If you have existing data, the database migration script ([mig_1.3.0_to_1.4.0.sql](https://drive.google.com/file/d/16oFJtAzmoPqwANEkVRaetUexFjaw6oUD/view?usp=sharing)) should be executed to update the database schema and to remove inaccurately generated BIE data (due to [#823](https://github.com/OAGi/Score/issues/823)). Make a backup data before executing the migration script.
 
 [`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway), and [`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo) Docker images for this release also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.4.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as follows,
 
