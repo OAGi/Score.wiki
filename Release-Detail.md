@@ -25,6 +25,17 @@ In this release, we introduce the BIE reusability by [reusing of previously prof
     +    image: oagi1docker/srt-repo:1.5.0
     ```
 
+Plus, the cached data in redis should be deleted with the following command:
+1) Access to redis through `redis-cli`
+```
+$ redis-cli -h localhost -p 6379
+```
+2) Execute `FLUSHALL` command
+```
+localhost:6379> FLUSHALL
+OK
+```
+
 # 1.4.0
 Released 05/31/2020
 
