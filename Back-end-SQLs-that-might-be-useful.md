@@ -1,7 +1,7 @@
 # 1.5
 - Purge unwanted published top-level BIE
 
-```
+```sql
 SET FOREIGN_KEY_CHECKS = 0;
 
 DELETE FROM `abie` WHERE `owner_top_level_asbiep_id` IN (?);
