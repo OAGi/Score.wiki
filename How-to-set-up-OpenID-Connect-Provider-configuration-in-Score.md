@@ -12,7 +12,7 @@ b.	Authorization Endpoint, Token Endpoint, User Info Endpoint, and JSON Web Key 
 8.	Disable Indicator (`oauth2_app`.`is_disabled` column) – If this column sets to 1 (true), the UI button for this provider will not be exposed. Default is 0 (false).
 9.	Scope(s) (`oauth2_app_scope`.`scope` column) – OpenID Connect supports several scopes such as ‘openid’, ‘profile’, ‘email’, and ‘phone’. These scopes for the application should insert into `oauth2_app_scope` table.
 
-Note that all fields are mandatory except Prompt Parameter. Regarding of IdP Endpoint(s), either a) or b) should be configured. The following is an example query to insert these properties.
+Note that all fields are mandatory except Prompt Parameter. Regarding of IdP Endpoint(s), either a) or b) should be configured. Whenever the property is changed in DB, the application, especially `http-gateway`, must restart to load changed information. The following is an example query to insert these properties.
 
 ```sql
 INSERT INTO `oauth2_app`
