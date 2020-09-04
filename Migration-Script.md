@@ -22,6 +22,7 @@ When we announce the updated release in need of updating the database schema and
 * 1.2.0 to 1.3.0: [mig_1.2.0_to_1.3.0.sql](https://drive.google.com/open?id=1uFTmoR41UyDg4OmOl2kIHXxi7PQ_Oi-0)
 * 1.3.0 to 1.4.0: [mig_1.3.0_to_1.4.0.sql](https://drive.google.com/file/d/16oFJtAzmoPqwANEkVRaetUexFjaw6oUD/view?usp=sharing)
 * 1.4.0 to 1.5.0: [mig_1.4.0_to_1.5.0.sql](https://drive.google.com/file/d/1poq294W9c4H3fNg0Pf_DJE9IrXOnKhXV/view?usp=sharing)
+* 1.5.0 to 1.6.0: [mig_1.5.0_to_1.6.0.sql](https://drive.google.com/file/d/1kevSnJ2mA6fUjrJbpJquj6yiCre9mEDA/view?usp=sharing)
 
 ### OAGIS
 * 10.5 to 10.6: [oagis_10_5_to_10_6.sql](https://drive.google.com/open?id=1obPP_C64u1NK1_Nq465tQfqebQXmGx5x)
