@@ -1,9 +1,45 @@
 From latest to oldest.
 
+# 1.6.0
+Released 09/03/2020
+
+In this release, we focus on the [integrating SSO issue](https://github.com/OAGi/Score/issues/728) to support [OpenID Connect 1.0 authentication protocol](https://openid.net/connect/) which allows separating an authentication process from Score. Please see [the instruction](https://github.com/OAGi/Score/wiki/How-to-set-up-OpenID-Connect-Provider-configuration-in-Score) to set up SSO configurations. Also, it has bug fixes including [occurring an unexpected error during expressing BIE with Meta Header](https://github.com/OAGi/Score/issues/871). Please see [1.6 milestone](https://github.com/OAGi/Score/milestone/52?closed=1) for more details. The users who want to keep the database schema in sync with this release must execute the migration script [mig_1.5.0_to_1.6.0.sql](https://drive.google.com/file/d/1kevSnJ2mA6fUjrJbpJquj6yiCre9mEDA/view?usp=sharing). Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this.
+
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway), and [`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo) Docker images for this release are also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.6.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below. Note that if `srt-repo` container has already a data volume in local, it will not be updated by changing the tag. In this case, apply the database migration script to use existing data with the new release; or remove the volume to initialize fresh data for clean installation (note: remove the volume will wipe out all existing data).
+
+- `srt-web` image got updated to 1.6.0
+    ```diff
+    -    image: oagi1docker/srt-web:1.5.0
+    +    image: oagi1docker/srt-web:1.6.0
+    ```
+
+- `srt-http-gateway` image got updated to 1.6.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.5.0
+    +    image: oagi1docker/srt-http-gateway:1.6.0
+    ```
+
+- `srt-repo` image got updated to 1.6.0
+    ```diff
+    -    image: oagi1docker/srt-repo:1.5.0
+    +    image: oagi1docker/srt-repo:1.6.0
+    ```
+
+Plus, the cached data in redis should be deleted with the following command:
+1) Access to redis through `redis-cli`
+```
+$ redis-cli -h localhost -p 6379
+```
+2) Execute `FLUSHALL` command
+```
+localhost:6379> FLUSHALL
+OK
+```
+
 # 1.5.0
 Released 08/03/2020
 
-In this release, we introduce the BIE reusability by [reusing of previously profiled BIEs](https://github.com/OAGi/Score/issues/821) so that it allows profiling BIEs in a bottom-up fashion. Moreover, the reference of top-level BIEs changes from ABIE to ASBIEP. As a result, users who want to preserve data from the 1.4 release can executes the migration script [mig_1.4.0_to_1.5.0.sql](https://drive.google.com/file/d/1poq294W9c4H3fNg0Pf_DJE9IrXOnKhXV/view?usp=sharing) instead of initializing database schema from scratch. Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this. You also can look at [Score 1.5.0 milestone](https://github.com/OAGi/Score/milestone/51?closed=1) for more details.
+In this release, we introduce the BIE reusability by [reusing of previously profiled BIEs](https://github.com/OAGi/Score/issues/821) so that it allows profiling BIEs in a bottom-up fashion. Moreover, the reference of top-level BIEs changes from ABIE to ASBIEP. As a result, users who want to preserve data from the 1.4 release can execute the migration script [mig_1.4.0_to_1.5.0.sql](https://drive.google.com/file/d/1poq294W9c4H3fNg0Pf_DJE9IrXOnKhXV/view?usp=sharing) instead of initializing database schema from scratch. Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this. You also can look at [Score 1.5.0 milestone](https://github.com/OAGi/Score/milestone/51?closed=1) for more details.
 
 [`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway), and [`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo) Docker images for this release are also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.5.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below. Note that if `srt-repo` container has already a data volume in local, it will not be updated by changing the tag. In this case, apply the database migration script to use existing data with the new release; or remove the volume to initialize fresh data for clean installation (note: remove the volume will wipe out all existing data).
 
