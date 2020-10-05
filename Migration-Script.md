@@ -27,7 +27,7 @@ When we announce the updated release in need of updating the database schema and
 
 ### OAGIS
 * 10.5 to 10.6: [oagis_10_5_to_10_6.sql](https://drive.google.com/open?id=1obPP_C64u1NK1_Nq465tQfqebQXmGx5x)
-** Patch 10.5 to 10.6: [patch_oagis_10_5_to_10_6.sql](https://drive.google.com/file/d/1dmetmZg4N33x99KBOiVQwBrPOe6MezWj/view?usp=sharing)
+* Patch 10.5 to 10.6: [patch_oagis_10_5_to_10_6.sql](https://drive.google.com/file/d/1dmetmZg4N33x99KBOiVQwBrPOe6MezWj/view?usp=sharing)
 
 ## How to execute the migration script
 Note that if you have an experience executing the migration script, you can skip this section.
