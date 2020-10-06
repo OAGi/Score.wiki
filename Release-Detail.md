@@ -1,5 +1,48 @@
 From latest to oldest.
 
+# 1.7.0
+Released 09/06/2020
+
+This release focuses on two new features to improve the application usability. [Synchronizing Version information with Version Identifier in BOD](https://github.com/OAGi/Score/issues/844) provides an efficient way to use version metadata in expressed BIEs. [Account lock feature](https://github.com/OAGi/Score/issues/892) also allows to control accounts access control by switching the account status to be enabled or disabled. Furthermore, there are several bug fixes for security concerns in this release. Please see [1.7 milestone](https://github.com/OAGi/Score/milestone/53?closed=1) for more details. The users who want to keep the database schema in sync with this release must execute the migration script [mig_1.6.0_to_1.7.0.sql](https://drive.google.com/file/d/14SN0KCiqqzR3cmHhBjCZsPXYNnrwyJbJ/view?usp=sharing). Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this.
+
+For the user who upgraded OAGIS 10.5 data to 10.6 by the migration script [oagis_10.5_to_10.6.sql](https://drive.google.com/open?id=1obPP_C64u1NK1_Nq465tQfqebQXmGx5x), we strongly recommended to execute [patch_oagis_10.5_to_10.6.sql](https://drive.google.com/file/d/1dmetmZg4N33x99KBOiVQwBrPOe6MezWj/view?usp=sharing) to fix [incorrectly migrated OAGIS 10.6 data](https://github.com/OAGi/Score/issues/913). This script would be able to get executed at any time.
+
+[`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway), and [`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo) Docker images for this release are also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.7.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below. Note that if `srt-repo` container has already a data volume in local, it will not be updated by changing the tag. In this case, apply the database migration script to use existing data with the new release; or remove the volume to initialize fresh data for clean installation (note: remove the volume will wipe out all existing data).
+
+- `srt-web` image got updated to 1.7.0
+    ```diff
+    -    image: oagi1docker/srt-web:1.6.0
+    +    image: oagi1docker/srt-web:1.7.0
+    ```
+
+- `srt-http-gateway` image got updated to 1.7.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.6.0
+    +    image: oagi1docker/srt-http-gateway:1.7.0
+    ```
+
+- `srt-repo` image got updated to 1.7.0
+    ```diff
+    -    image: oagi1docker/srt-repo:1.6.0
+    +    image: oagi1docker/srt-repo:1.7.0
+    ```
+
+Plus, the cached data in redis should be deleted with the following command:
+1) Access to redis through `redis-cli`
+```
+$ redis-cli -h localhost -p 6379
+```
+2) Execute `FLUSHALL` command
+```
+localhost:6379> FLUSHALL
+OK
+```
+
+In case of that you don't have `redis-cli`, you can remove docker volume for `redis` container by the following command:
+```
+$ docker volume ls | grep redis | awk '{print $2;}' | xargs docker volume rm
+```
+
 # 1.6.0
 Released 09/03/2020
 
