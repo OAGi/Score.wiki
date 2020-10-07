@@ -1,7 +1,7 @@
 From latest to oldest.
 
 # 1.7.0
-Released 09/06/2020
+Released 10/06/2020
 
 This release focuses on two new features to improve the application usability. [Synchronizing Version information with Version Identifier in BOD](https://github.com/OAGi/Score/issues/844) provides an efficient way to use version metadata in expressed BIEs. [Account lock feature](https://github.com/OAGi/Score/issues/892) also allows to control accounts access control by switching the account status to be enabled or disabled. Furthermore, security audits were performed using [OWASP ZAP](https://www.zaproxy.org/) and the application security has been strengthened, respectively. Please see [1.7 milestone](https://github.com/OAGi/Score/milestone/53?closed=1) for more details. The users who want to keep the database schema in sync with this release must execute the migration script [mig_1.6.0_to_1.7.0.sql](https://drive.google.com/file/d/14SN0KCiqqzR3cmHhBjCZsPXYNnrwyJbJ/view?usp=sharing). Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this.
 
