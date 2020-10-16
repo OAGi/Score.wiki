@@ -1,5 +1,18 @@
 From latest to oldest.
 
+# 1.7.0.1
+Released 10/16/2020
+
+This patch release contains one urgent bug fix of a [BIE expression failure in case of using nested reuse BIEs](https://github.com/OAGi/Score/issues/985). Unlike other major/minor releases, there is no need to migrate data.
+
+[`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) docker image for this release have also been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.7.0.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
+
+- `srt-http-gateway` image got updated to 1.7.0.1
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.7.0
+    +    image: oagi1docker/srt-http-gateway:1.7.0.1
+    ```
+
 # 1.7.0
 Released 10/06/2020
 
