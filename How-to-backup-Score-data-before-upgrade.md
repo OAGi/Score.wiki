@@ -3,7 +3,7 @@ We recommend that you back up your current data before upgrading your Score.
 Backs up data using [Workbench](https://www.mysql.com/products/workbench/) software based on Mysql, which is currently in use by the Score by default.
 Workbench is available on Windows and Mac, and on Linux you can back it up using the [mysqldump](https://dev.mysql.com/doc/refman/5.7/en/mysqldump.html) command.
 
-## 1.Mysql connect
+## 1.Connect to Score Database 
 
 Connect to mysql on the host where the DB of the Score is installed.
 
@@ -19,9 +19,9 @@ Connect to mysql on the host where the DB of the Score is installed.
 
 ## 2. Export
 
-You can access the Export/Import screen through the top menu of the Workbench.
+You can access the Export/Import screen through the menu of the Workbench.
 
-Select the "oagi" scheme on the screen and all tables and proceed to Start Export.
+Select the "oagi" schema on the screen and all tables and proceed to Start Export.
 
 ![menu_import_export](https://user-images.githubusercontent.com/10194354/96602275-d7e40d80-12c0-11eb-9d88-18308a7baa4e.png)
 
