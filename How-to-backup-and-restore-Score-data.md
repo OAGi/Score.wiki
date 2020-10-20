@@ -16,7 +16,7 @@ Connect to mysql on the host where Score database is installed.
 
 ![host](https://user-images.githubusercontent.com/10194354/96602574-298c9800-12c1-11eb-9839-cad0e6217d22.png)
 
-## 2. Data Export
+## 2. Use `Data Export` to back up.
 
 - Go to *Server > Data Export* menu.
 - Select the `oagi` schema for the target database schema and check all checkboxes for tables.
@@ -29,7 +29,7 @@ Connect to mysql on the host where Score database is installed.
 
 ![export](https://user-images.githubusercontent.com/10194354/96602270-d74b7700-12c0-11eb-9cd9-6b695d1ba19e.png)
 
-## 3. Import
+## 3. Use `Data Import` to restore
 
 - Go to *Server > Data Import* menu.
 - Choose `Import from Self-Contained File` import option and select the dump file you exported before.
