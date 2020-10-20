@@ -6,9 +6,9 @@ The following instructions describe how to create Score backups to keep data for
 
 Connect to mysql on the host where Score database is installed.
 
-> Host: "{user_host_domain}"
+> Host: "127.0.0.1" (default)
 >
-> User: "oagi"
+> User: "oagi" (default)
 >
 > Password: "oagi" (default)
 >
@@ -47,13 +47,13 @@ The general syntax of mysqldump command is in the following,
 > shell> mysqldump [options] db_name
 
 - Options
-   - -h: hostname
-   - -u: username
-   - -p: password
-   - db_name: `oagi`
+   - -h: Hostname, "127.0.0.1" (default)
+   - -u: Username, "oagi" (default)
+   - -p: Password, "oagi" (default)
+   - db_name: Database name, "oagi" (default)
 
 ## 1. Export
-> mysqldump -h0.0.0.0 -uoagi -poagi oagi > score_dump.sql
+> mysqldump -h127.0.0.1 -uoagi -poagi oagi > score_dump.sql
 
 ## 2. Import
-> mysqldump -h0.0.0.0 -uoagi -poagi oagi < score_dump.sql
+> mysqldump -h127.0.0.1 -uoagi -poagi oagi < score_dump.sql
