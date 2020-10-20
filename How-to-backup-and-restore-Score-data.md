@@ -1,6 +1,6 @@
 The following instructions describe how to create Score backups to keep data for purposes such as preparing Score upgrade. If you are familiar with making a dump from database schemas, you can skip this. 
 
-Although there are a lot of SQL client programs supported MySQL database, we recommend to use [MySQL Workbench](https://www.mysql.com/products/workbench/), a visual SQL development software powered by MySQL development team and it is available on Windows, Linux, and Mac OS X environments. If you are familiar with the command prompt, you also can use [mysqldump](https://dev.mysql.com/doc/refman/5.7/en/mysqldump.html) command in MySQL client programs.
+Although there are a lot of SQL client programs supported MySQL database, we recommend to use [MySQL Workbench](https://www.mysql.com/products/workbench/), a visual SQL development software powered by MySQL development team and it is available on Windows, Linux, and Mac OS X environments. If you are familiar with the command prompt, instead, you can use [mysqldump](https://dev.mysql.com/doc/refman/5.7/en/mysqldump.html) command in MySQL client programs.
 
 # Using MySQL Workbench
 
