@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 1.7.0.2
+Released 11/13/2020
+
+This patch release contains one urgent bug fix, [Transfer Ownership Bug with SSO Accounts](https://github.com/OAGi/Score/issues/1016). There is no need to migrate data. Consequently, only [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway) docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `1.7.0.2` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
+
+- `srt-web` image got updated to 1.7.0.2
+    ```diff
+    -    image: oagi1docker/srt-web:1.7.0
+    +    image: oagi1docker/srt-web:1.7.0.2
+    ```
+
+- `srt-http-gateway` image got updated to 1.7.0.2
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:1.7.0.1
+    +    image: oagi1docker/srt-http-gateway:1.7.0.2
+    ```
+
 # 1.7.0.1
 Released 10/16/2020
 
