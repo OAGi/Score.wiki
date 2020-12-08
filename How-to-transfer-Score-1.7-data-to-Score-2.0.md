@@ -3,7 +3,78 @@ Check the data in Score 1.7 for accurate data transfer.
  
 You can connect to the data base in Score 1.7 and use the following query to determine if there is any invalid data.
 
-put select and upadte queries in here.
+
+- This query updates the ASBIEP that references deduplicated ASCCP in Oagis 10.6. 
+```
+-- Check
+SELECT 
+	`asbiep`.`guid`, `ascc`.`den`, `target_asccp`.`asccp_id`
+FROM
+	`asbiep`
+	JOIN `asbie` ON `asbiep`.`asbiep_id` = `asbie`.`to_asbiep_id`
+	JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
+	JOIN `asccp` AS `target_asccp` ON `ascc`.`to_asccp_id` = `target_asccp`.`current_asccp_id`
+    LEFT JOIN `asccp` ON `asbiep`.`based_asccp_id` = `asccp`.`asccp_id`;
+
+-- Fix
+UPDATE `asbiep` SET `based_asccp_id` =  {`target_asccp`.`asccp_id`} WHERE `guid` = '{`asbiep`.`guid`}';
+
+-- Example 
+UPDATE `asbiep` SET `based_asccp_id` =  7468 WHERE `guid` = 'oagis-id-35553cae45db42b5a07234dff2d18fc0';
+```
+
+- If 'Value Domain Restriction' is not specified in BBIE_SC, update to default value.
+```
+-- Check
+SELECT
+    `dt_sc`.`guid`, `dt_sc`.`property_term`, `dt_sc`.`representation_term`
+FROM
+    `bbie_sc`
+    JOIN `dt_sc` ON `bbie_sc`.`dt_sc_id` = `dt_sc`.`dt_sc_id`
+WHERE
+    `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
+
+-- Fix to default value
+UPDATE
+    `bbie_sc` 
+     JOIN `dt_sc` ON `bbie_sc`.`dt_sc_id` = `dt_sc`.`dt_sc_id`
+     JOIN `bdt_sc_pri_restri` ON `bdt_sc_pri_restri`.`bdt_sc_id` = `dt_sc`.`dt_sc_id` AND `bdt_sc_pri_restri`.`is_default` = 1
+SET
+    `bbie_sc`.`dt_sc_pri_restri_id`  = `bdt_sc_pri_restri`.`bdt_sc_pri_restri_id`
+WHERE
+    `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
+```
+
+- 'mig_1.1.2_to_1.1.2.3_mysql.sql' was not executed.
+```
+-- Check
+SELECT
+    `acc`.`guid`, `acc`.`object_class_term`
+FROM
+    `abie`
+    JOIN `acc` ON `abie`.`based_acc_id` = `acc`.`acc_id`
+WHERE
+    `acc`.`oagis_component_type` = 3;
+```
+For this case you can download the [migration file](https://drive.google.com/file/d/1CC_NeCmpbm2WiY1pcAdx417yUrSDLK-F/view?usp=sharing) and import this to Score 1.7 DB to fix.
+
+- 'Carrier Route Base. Status. Status' remains in BIE. It should be removed in 'Oagis_10_5_to_10_6.sql'.
+```
+SELECT
+	`asbie`.`guid`, `ascc`.`den`, `asbie`.`is_used`
+FROM
+	`asbie`
+	JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
+WHERE
+	`ascc`.`den` = 'Carrier Route Base. Status. Status';
+	
+-- Remove association in BIE.
+DELETE FROM `asbie` WHERE `guid` = '{`asbie`.`guid`}';	
+-- E.g.
+DELETE FROM `asbie` WHERE `guid` = 'oagis-id-94468137bb3d44638afad6c682f1cedc';
+```
+
+
 
 ### 1. Copy and create new docker-compose file
 
