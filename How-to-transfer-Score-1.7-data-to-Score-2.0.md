@@ -1,42 +1,38 @@
+The following instructions only work for Score 1.7.x. Thus, if you are not working on it, please see [Release Detail page](https://github.com/OAGi/Score/wiki/Release-Detail) to make it up-to-date. Also, you should know how to connect the database through MySQL client programs.
+
 ### 0. Pre-Data Verification
-Check the data in Score 1.7 for accurate data transfer.
- 
-You can connect to the data base in Score 1.7 and use the following query to determine if there is any invalid data.
 
+This is a data validation step to make sure that current data in Score 1.7.x are correct. When you execute the following queries, the results should be empty if your data are valid.
 
-- This query updates the ASBIEP that references deduplicated ASCCP in Oagis 10.6. 
-```
--- Check
-SELECT 
-	`asbiep`.`guid`, `ascc`.`den`, `target_asccp`.`asccp_id`
-FROM
-	`asbiep`
-	JOIN `asbie` ON `asbiep`.`asbiep_id` = `asbie`.`to_asbiep_id`
-	JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
-	JOIN `asccp` AS `target_asccp` ON `ascc`.`to_asccp_id` = `target_asccp`.`current_asccp_id`
-    LEFT JOIN `asccp` ON `asbiep`.`based_asccp_id` = `asccp`.`asccp_id`
-WHERE
-    `asccp`.`asccp_id` IS NULL;
-
--- Fix
-UPDATE `asbiep` SET `based_asccp_id` =  {`target_asccp`.`asccp_id`} WHERE `guid` = '{`asbiep`.`guid`}';
-
--- Example 
-UPDATE `asbiep` SET `based_asccp_id` =  7468 WHERE `guid` = 'oagis-id-35553cae45db42b5a07234dff2d18fc0';
+- Check if there is a referential integrity problem in ASBIEP.
+```sql
+SELECT `asbiep`.`guid`, `ascc`.`den`, `target_asccp`.`asccp_id`
+FROM `asbiep`
+JOIN `asbie` ON `asbiep`.`asbiep_id` = `asbie`.`to_asbiep_id`
+JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
+JOIN `asccp` AS `target_asccp` ON `ascc`.`to_asccp_id` = `target_asccp`.`current_asccp_id`
+LEFT JOIN `asccp` ON `asbiep`.`based_asccp_id` = `asccp`.`asccp_id`
+WHERE `asccp`.`asccp_id` IS NULL;
 ```
 
-- If 'Value Domain Restriction' is not specified in BBIE_SC, update to default value.
+If you found rows in results, please execute the queries using the results as below,
+```sql
+UPDATE `asbiep` SET `based_asccp_id` = {`target_asccp`.`asccp_id`} WHERE `guid` = '{`asbiep`.`guid`}';
+-- Example
+-- UPDATE `asbiep` SET `based_asccp_id` = 7468 WHERE `guid` = 'oagis-id-35553cae45db42b5a07234dff2d18fc0';
 ```
--- Check
-SELECT
-    `dt_sc`.`guid`, `dt_sc`.`property_term`, `dt_sc`.`representation_term`
-FROM
-    `bbie_sc`
-    JOIN `dt_sc` ON `bbie_sc`.`dt_sc_id` = `dt_sc`.`dt_sc_id`
-WHERE
-    `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
 
--- Fix to default value
+- Check if there is a null reference to the primitives in BBIE_SC
+```sql
+SELECT `dt_sc`.`guid`, `dt_sc`.`property_term`, `dt_sc`.`representation_term`
+FROM `bbie_sc`
+JOIN `dt_sc` ON `bbie_sc`.`dt_sc_id` = `dt_sc`.`dt_sc_id`
+WHERE `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
+```
+
+If you found rows in results, please execute the following query,
+
+```sql
 UPDATE
     `bbie_sc` 
      JOIN `dt_sc` ON `bbie_sc`.`dt_sc_id` = `dt_sc`.`dt_sc_id`
@@ -47,35 +43,32 @@ WHERE
     `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
 ```
 
-- 'mig_1.1.2_to_1.1.2.3_mysql.sql' was not executed.
-```
--- Check
+- Check the case of that there is ABIEs refers to ACC whose `component_type` is a group.
+```sql
 SELECT
     `acc`.`guid`, `acc`.`object_class_term`
-FROM
-    `abie`
-    JOIN `acc` ON `abie`.`based_acc_id` = `acc`.`acc_id`
+FROM `abie`
+JOIN `acc` ON `abie`.`based_acc_id` = `acc`.`acc_id`
 WHERE
     `acc`.`oagis_component_type` = 3;
 ```
-For this case you can download the [migration file](https://drive.google.com/file/d/1CC_NeCmpbm2WiY1pcAdx417yUrSDLK-F/view?usp=sharing) and import this to Score 1.7 DB to fix.
 
-- 'Carrier Route Base. Status. Status' remains in BIE. It should be removed in 'Oagis_10_5_to_10_6.sql'.
+If you found rows in results, please execute [mig_1.1.2_to_1.1.2.3_mysql.sql](https://drive.google.com/file/d/1CC_NeCmpbm2WiY1pcAdx417yUrSDLK-F/view?usp=sharing).
+
+- Check the case that there is 'Carrier Route Base. Status. Status' ASBIEP.
+```sql
+SELECT `asbie`.`guid`, `ascc`.`den`, `asbie`.`is_used`
+FROM `asbie`
+JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
+WHERE `ascc`.`den` = 'Carrier Route Base. Status. Status';
 ```
-SELECT
-	`asbie`.`guid`, `ascc`.`den`, `asbie`.`is_used`
-FROM
-	`asbie`
-	JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
-WHERE
-	`ascc`.`den` = 'Carrier Route Base. Status. Status';
-	
+
+```
 -- Remove association in BIE.
 DELETE FROM `asbie` WHERE `guid` = '{`asbie`.`guid`}';	
 -- E.g.
 DELETE FROM `asbie` WHERE `guid` = 'oagis-id-94468137bb3d44638afad6c682f1cedc';
 ```
-
 
 
 ### 1. Copy and create new docker-compose file
@@ -166,29 +159,27 @@ Enter the information to access the Score 1.7 database.
 The default settings for the Score are as follows.
 
 Host: `db`
-
 Username: `oagi`
-
 Password: `oagi`
-
 Database Schema: `oagi`
-
 Port: `3306`
 
-After entering the information, click `Save & Next` button to move on to the next step.
+After filling the information out, click `Save & Next` button to move to the next step.
 
 ![transfer-source](https://user-images.githubusercontent.com/10194354/101513376-181f4e00-394a-11eb-8dd8-169c790e28f7.png)
 
 #### Exporting Score 1.7 data
-At this stage, you can export the data by click the `Start` button.
+At this stage, you can export the data by clicking the `Start` button.
 
 When exporting is complete, the browser automatically starts downloading the `score.xml` file.
 
 ![transfer-export](https://user-images.githubusercontent.com/10194354/101513374-1786b780-394a-11eb-8fe5-d6bec8ea608b.png)
 
-You have completed all required tasks in Score 1.7.
+Now, exporting step is over. If you want to launch Score 2.0 in the same machine, you should stop docker containers via the following command,
 
-If you launch Score 2.0 from the same instance, you can press Ctrl+C to stop the Score 1.7 on terminal.
+```bash
+shell> docker-compose down
+```
 
 ### 4. Run Score 2.0 
 Run Score 2.0 with the Transfer service with the following settings:
@@ -276,22 +267,19 @@ Upload the `score.xml` file that you received from Score 1.7.
 
 ![transfer-upload](https://user-images.githubusercontent.com/10194354/101513370-1786b780-394a-11eb-96c8-721d7b0c83a0.png)
 
-#### Setup a non-standard Namespace
+#### Setup a non-standard namespace
 
-In Score 2.0, Namespace must be specified for all Core components. 
-Create a non-standard Namespace to use as the default of End-user Core components. 
-Non-standard namespace can only be created by End-user, so we need at least one End-user account.
-You can enter the URI and it must follow the [URI format](https://tools.ietf.org/html/rfc3986).
+In Score 2.0, every core component including user extensions and code lists should have a namespace. Thus, a namespace for those should be created before the importing gets started. To do so, choose any end-user account to specify the owner of the namespace and put URI (mandatory, must follow the [URI format](https://tools.ietf.org/html/rfc3986)). You also can put prefix and description for the namespace.
 
 ![transfer-namespace](https://user-images.githubusercontent.com/10194354/101513368-16ee2100-394a-11eb-870b-84912739db66.png)
 
 #### Import data to Score 2.0
 
-You can import the data by click the `Start` button.
+You can import the data by clicking the `Start` button.
 
-Once the import is complete, validation proceeds and automatically downloads the `Diff.txt` file.
+Once the import process is completed, validation procedure will proceed and it automatically downloads the `Diff.txt` file.
 
-If there is data different from 1.7 and 2.0, it will be show up in the diff file.
+If there is a differential in between 1.7 and 2.0, it will be showed up in the diff file.
 
 ![transfer-import](https://user-images.githubusercontent.com/10194354/101513364-16558a80-394a-11eb-90bb-6c5b9ec45946.png)
 
