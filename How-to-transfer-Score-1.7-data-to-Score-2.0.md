@@ -77,4 +77,9 @@ You can now access http://{your host name}:{your port number} through a browser.
 
 Based on localhost, the connection address is http://localhost:5000.
 
-![Transfer source page](https://drive.google.com/file/d/1iy5qO5eFMBUmgkdXP-iP-8eNwpxGw4mP/view?usp=sharing)
+![Transfer source page](https://drive.google.com/file/d/1iy5qO5eFMBUmgkdXP-iP-8eNwpxGw4mP/preview)
+![Transfer export page](https://drive.google.com/file/d/107sTw5dWLraCspKAiSg-Z9E2_CYQwTje/preview)
+![Transfer destination page](https://drive.google.com/file/d/1F5BenTgT_SwWo9yJueD5nXKn5itKycMr/preview)
+![Transfer upload page](https://drive.google.com/file/d/1awaTcb9LVXcehzCgtGVhI2EBfyVXC5J1/preview)
+![Transfer namespace page](https://drive.google.com/file/d/1WbIdO5Zr4LGySVRfItD5jK8FWkJTUuJv/preview)
+![Transfer download page](https://drive.google.com/file/d/18dtQ830FVvapNTATE9vt58R859Fl9S-w/preview)
