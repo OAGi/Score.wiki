@@ -279,7 +279,7 @@ You can import the data by clicking the `Start` button.
 
 Once the import process is completed, validation procedure will proceed and it automatically downloads the `Diff.txt` file.
 
-If there is a differential in between 1.7 and 2.0, it will be showed up in the diff file.
+If there are differences in between 1.7 and 2.0, it will be showed up in the diff file.
 
 ![transfer-import](https://user-images.githubusercontent.com/10194354/101513364-16558a80-394a-11eb-90bb-6c5b9ec45946.png)
 
