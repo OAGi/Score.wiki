@@ -63,12 +63,7 @@ JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
 WHERE `ascc`.`den` = 'Carrier Route Base. Status. Status';
 ```
 
-```
--- Remove association in BIE.
-DELETE FROM `asbie` WHERE `guid` = '{`asbie`.`guid`}';	
--- E.g.
-DELETE FROM `asbie` WHERE `guid` = 'oagis-id-94468137bb3d44638afad6c682f1cedc';
-```
+If you found rows in results, please execute [patch_oagis_10.5_to_10.6.sql](https://drive.google.com/file/d/1dmetmZg4N33x99KBOiVQwBrPOe6MezWj/view?usp=sharing).
 
 
 ### 1. Copy and create new docker-compose file
