@@ -14,7 +14,9 @@ FROM
 	JOIN `asbie` ON `asbiep`.`asbiep_id` = `asbie`.`to_asbiep_id`
 	JOIN `ascc` ON `asbie`.`based_ascc_id` = `ascc`.`ascc_id`
 	JOIN `asccp` AS `target_asccp` ON `ascc`.`to_asccp_id` = `target_asccp`.`current_asccp_id`
-    LEFT JOIN `asccp` ON `asbiep`.`based_asccp_id` = `asccp`.`asccp_id`;
+    LEFT JOIN `asccp` ON `asbiep`.`based_asccp_id` = `asccp`.`asccp_id`
+WHERE
+    `asccp`.`asccp_id` IS NULL;
 
 -- Fix
 UPDATE `asbiep` SET `based_asccp_id` =  {`target_asccp`.`asccp_id`} WHERE `guid` = '{`asbiep`.`guid`}';
