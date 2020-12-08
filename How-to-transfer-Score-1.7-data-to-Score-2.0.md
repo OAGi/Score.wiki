@@ -77,9 +77,10 @@ You can now access http://{your host name}:{your port number} through a browser.
 
 Based on localhost, the connection address is http://localhost:5000.
 
-![Transfer source page](https://imgur.com/PHmSucp)
-![Transfer export page](https://drive.google.com/file/d/107sTw5dWLraCspKAiSg-Z9E2_CYQwTje)
-![Transfer destination page](https://drive.google.com/file/d/1F5BenTgT_SwWo9yJueD5nXKn5itKycMr)
-![Transfer upload page](https://drive.google.com/file/d/1awaTcb9LVXcehzCgtGVhI2EBfyVXC5J1)
-![Transfer namespace page](https://drive.google.com/file/d/1WbIdO5Zr4LGySVRfItD5jK8FWkJTUuJv)
-![Transfer download page](https://drive.google.com/file/d/18dtQ830FVvapNTATE9vt58R859Fl9S-w)
+![transfer-import](https://user-images.githubusercontent.com/10194354/101513364-16558a80-394a-11eb-90bb-6c5b9ec45946.png)
+![transfer-namespace](https://user-images.githubusercontent.com/10194354/101513368-16ee2100-394a-11eb-870b-84912739db66.png)
+![transfer-upload](https://user-images.githubusercontent.com/10194354/101513370-1786b780-394a-11eb-96c8-721d7b0c83a0.png)
+![transfer-destination](https://user-images.githubusercontent.com/10194354/101513371-1786b780-394a-11eb-96e0-a6bd781ab42e.png)
+![transfer-export](https://user-images.githubusercontent.com/10194354/101513374-1786b780-394a-11eb-8fe5-d6bec8ea608b.png)
+![transfer-source](https://user-images.githubusercontent.com/10194354/101513376-181f4e00-394a-11eb-8dd8-169c790e28f7.png)
+
