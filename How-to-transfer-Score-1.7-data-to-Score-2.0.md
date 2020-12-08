@@ -1,10 +1,10 @@
 The following instructions only work for Score 1.7.x. Thus, if you are not working on it, please see [Release Detail page](https://github.com/OAGi/Score/wiki/Release-Detail) to make it up-to-date. Also, you should know how to connect the database through MySQL client programs.
 
-### 0. Pre-Data Verification
+### 0. Pre-Data Validation
 
 This is a data validation step to make sure that current data in Score 1.7.x are correct. When you execute the following queries, the results should be empty if your data are valid.
 
-- Check if there is a referential integrity problem in ASBIEP.
+#### 1. Check if there is a referential integrity problem in ASBIEP.
 ```sql
 SELECT `asbiep`.`guid`, `ascc`.`den`, `target_asccp`.`asccp_id`
 FROM `asbiep`
@@ -22,7 +22,7 @@ UPDATE `asbiep` SET `based_asccp_id` = {`target_asccp`.`asccp_id`} WHERE `guid` 
 -- UPDATE `asbiep` SET `based_asccp_id` = 7468 WHERE `guid` = 'oagis-id-35553cae45db42b5a07234dff2d18fc0';
 ```
 
-- Check if there is a null reference to the primitives in BBIE_SC
+#### 2. Check if there is a null reference to the primitives in BBIE_SC
 ```sql
 SELECT `dt_sc`.`guid`, `dt_sc`.`property_term`, `dt_sc`.`representation_term`
 FROM `bbie_sc`
@@ -43,7 +43,7 @@ WHERE
     `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
 ```
 
-- Check the case of that there is ABIEs refers to ACC whose `component_type` is a group.
+#### 3. Check the case of that there is ABIEs refers to ACC whose `component_type` is a group.
 ```sql
 SELECT
     `acc`.`guid`, `acc`.`object_class_term`
@@ -55,7 +55,7 @@ WHERE
 
 If you found rows in results, please execute [mig_1.1.2_to_1.1.2.3_mysql.sql](https://drive.google.com/file/d/1CC_NeCmpbm2WiY1pcAdx417yUrSDLK-F/view?usp=sharing).
 
-- Check the case that there is 'Carrier Route Base. Status. Status' ASBIEP.
+#### 4. Check the case that there is 'Carrier Route Base. Status. Status' ASBIEP.
 ```sql
 SELECT `asbie`.`guid`, `ascc`.`den`, `asbie`.`is_used`
 FROM `asbie`
@@ -73,9 +73,8 @@ DELETE FROM `asbie` WHERE `guid` = 'oagis-id-94468137bb3d44638afad6c682f1cedc';
 
 ### 1. Copy and create new docker-compose file
 
-Add a Transfer service to the existing Score 1.7 services and save it as `docker-compose-1-7.yml`.
-
-```
+- Add `transfer` service into `docker-compose.yml`
+```diff
 version: "3.1"
 services:
   frontend:
@@ -139,15 +138,17 @@ The default port for the Score transfer service is 5000.
 The network where Score 1.7 is being serviced must be accessible as port 5000.
 Or change it to an available port.
 
-### 2. Stop current running Score 1.7 and restart with the `docker-compose-1-7.yml`
+### 2. Restart docker containers
 
-Turn on the terminal to exit the existing Score 1.7 docker-compose.
+- Stop docker containers
+```bash
+shell> docker-compose down
+```
 
-`docker-compose stop`
-
-Restart Score 1.7 with the new settings.
-
-`docker-conpose -f docker-compose-1-7.yml up`
+- Restart Score 1.7 with the new settings.
+```bash
+shell> docker-compose up -d
+```
 
 ### 3. Score 1.7 data export
 You can now access http://{your host name}:{your port number} through a browser.
@@ -156,7 +157,7 @@ Based on localhost, the connection address is http://localhost:5000.
 
 #### Connect to Score 1.7 database
 Enter the information to access the Score 1.7 database.
-The default settings for the Score are as follows.
+The default settings for the Score are as follows,
 
 Host: `db`
 Username: `oagi`
@@ -182,7 +183,7 @@ shell> docker-compose down
 ```
 
 ### 4. Run Score 2.0 
-Run Score 2.0 with the Transfer service with the following settings:
+Run Score 2.0 with the Transfer service with the following settings,
 ```
 version: "3.1"
 services:
@@ -241,29 +242,25 @@ volumes:
   db-volume:
   redis-volume:
 ```  
-Same as in Score 1.7, the Transfer service running at port 5000. Connect to the Transfer service with the hostname of Score 2.0 and port number.
+Same as Score 1.7, the transfer service running at port 5000. Connect to the Transfer service with the hostname of Score 2.0 and port number.
 
-Based on localhost, the connection address also same as http://localhost:5000.
+Based on localhost, the connection address is also same as http://localhost:5000.
 
 #### Connect to Score 2.0 database
-Same as Score 1.7, the default settings of 2.0 are as follows.
+Same as Score 1.7, the default settings of 2.0 are as follows,
 
 Host: `db`
-
 Username: `oagi`
-
 Password: `oagi`
-
 Database Schema: `oagi`
-
 Port: `3306`
 
-After entering the information, click `Save & Next` button to move on to the next step.
+After filling the information out, click `Save & Next` button to move to the next step.
 
 ![transfer-destination](https://user-images.githubusercontent.com/10194354/101513371-1786b780-394a-11eb-96e0-a6bd781ab42e.png)
 
 #### Update the `score.xml` file
-Upload the `score.xml` file that you received from Score 1.7.
+Upload the `score.xml` file that you received from the exporting procedure.
 
 ![transfer-upload](https://user-images.githubusercontent.com/10194354/101513370-1786b780-394a-11eb-96c8-721d7b0c83a0.png)
 
