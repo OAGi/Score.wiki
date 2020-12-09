@@ -235,7 +235,6 @@ Same as Score 1.7, the transfer service running at port 5000. Connect to the Tra
 Based on localhost, the connection address is also same as http://localhost:5000.
 
 #### Connect to Score 2.0 database
-Same as Score 1.7, the default settings of 2.0 are as follows,
 
 After filling the information out, click `Save & Next` button to move to the next step.
 
