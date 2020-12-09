@@ -260,7 +260,7 @@ You can import the data by clicking the `Start` button.
 
 Once the import process is completed, validation procedure will proceed and the `Diff.txt` file will be automatically downloaded at the completion.
 
-If there are differences in between 1.7 and 2.0, they will show up in the diff file. Contact the Score development team hakju.oh@nist.gov to help resolve issues.
+If there are differences in between 1.7 and 2.0, they will show up in the diff file. Contact the Score development team hakju.oh@nist.gov to help resolve issues. Differences due to ordering of SSO account are expected.
 
 ![transfer-import](https://user-images.githubusercontent.com/10194354/101513364-16558a80-394a-11eb-90bb-6c5b9ec45946.png)
 
