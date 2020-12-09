@@ -153,6 +153,8 @@ Based on localhost, the connection address is http://localhost:5000.
 #### Connect to Score 1.7 database
 Enter the information to access the Score 1.7 database.
 
+Hostname should be service name of the docker image which is `db`.
+
 After filling the information out, click `Save & Next` button to move to the next step.
 
 ![transfer-source](https://user-images.githubusercontent.com/10194354/101513376-181f4e00-394a-11eb-8dd8-169c790e28f7.png)
@@ -238,6 +240,8 @@ Same as Score 1.7, the transfer service running at port 5000. Connect to the Tra
 Based on localhost, the connection address is also same as http://localhost:5000.
 
 #### Connect to Score 2.0 database
+
+Hostname should be service name of the docker image which is `db`.
 
 After filling the information out, click `Save & Next` button to move to the next step.
 
