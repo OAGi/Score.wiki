@@ -170,6 +170,9 @@ Now, exporting step is over. If you want to launch Score 2.0 in the same machine
 shell> docker-compose down
 ```
 
+### Export 1.7 BIE data for validation.
+Express BIEs using the BIEExpress.jar using the binary and instruction provided [here](https://oagiscore.atlassian.net/wiki/spaces/SCORE/pages/970457089/BIE+Expression+Tool). The tool will download BIE XML schema files to your local system. Note: If you do not have large number of BIE, you can export all BIEs into a single schema file making it easier to compare in Step 5.
+
 ### 4. Run Score 2.0 
 Run Score 2.0 with the Transfer service with the following settings,
 ```
@@ -261,11 +264,11 @@ If there are differences in between 1.7 and 2.0, they will show up in the diff f
 
 ![transfer-import](https://user-images.githubusercontent.com/10194354/101513364-16558a80-394a-11eb-90bb-6c5b9ec45946.png)
 
-### 5. Validate BIE data
-As additional data transfer assurance, express BIEs using the BIEExpress.jar provided [here](https://oagiscore.atlassian.net/wiki/spaces/SCORE/pages/970457089/BIE+Expression+Tool). Use it to express BIEs from 1.7 and 2.0. Use your available diff tool to compare BIE XML schema files. If there are any differences, Contact the Score development team hakju.oh@nist.gov to help resolve issues.
+### 5. Validate BIE data, as an additional data transfer assurance.
+Express BIEs from Score 2.0 using the BIEExpress.jar provided [here](https://oagiscore.atlassian.net/wiki/spaces/SCORE/pages/970457089/BIE+Expression+Tool). Use your available diff tool to compare BIE XML schema files from Step 3. If there are any differences, Contact the Score development team hakju.oh@nist.gov to help resolve issues.
 
 ### 6. Disable the oagis developer accounts
-Because OAGIS standard is built using Score. The OAGIS standard is contributed by OAGIS members. Therefore, Score 2.0 data have those member accounts in the developer role. Although your Score instance maybe behind the firewall, you can use the Admin menu on the Score tool to disable those accounts if you would like.
+Because new releases of OAGIS standard are developed using Score. The standard is contributed by OAGIS members. Therefore, Score 2.0 data have those member accounts in the developer role. Although your Score instance maybe behind the firewall and they should not be able to log in, you can use the Admin menu on the Score tool to disable those accounts if you would like.
 
 
 
