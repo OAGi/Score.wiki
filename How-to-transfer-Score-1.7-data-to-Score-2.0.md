@@ -1,10 +1,10 @@
-The following instructions only work for Score 1.7.x. Thus, if you are not working on it, please see [Release Detail page](https://github.com/OAGi/Score/wiki/Release-Detail) to make it up-to-date. Also, you should know how to connect the database through MySQL client programs.
+The following instructions only work for Score 1.7.x. Thus, if you are not using 1.7.x, please see [Release Detail page](https://github.com/OAGi/Score/wiki/Release-Detail) to upgrade to 1.7.x. Also, you should know how to connect the database through MySQL client programs.
 
 ### 0. Pre-Data Validation
 
-This is a data validation step to make sure that current data in Score 1.7.x are correct. When you execute the following queries, the results should be empty if your data are valid.
+Over the course of upgrades OAGIS versions and Score versions, there might be some issues with data due to for example missing applications of database upgrade/fixes. This is a data validation step helps ensure that current data in Score 1.7.x are correct based on upgrading tests on various Score data sets the development team has access to. When you execute the following queries, the results should be empty if your data are valid.
 
-#### 1. Check if there is a referential integrity problem in ASBIEP.
+#### 1. Check if there is a referential integrity problem in ASBIEP, i.e., ASBIEP has no link to ASCCP.
 ```sql
 SELECT `asbiep`.`guid`, `ascc`.`den`, `target_asccp`.`asccp_id`
 FROM `asbiep`
@@ -15,7 +15,7 @@ LEFT JOIN `asccp` ON `asbiep`.`based_asccp_id` = `asccp`.`asccp_id`
 WHERE `asccp`.`asccp_id` IS NULL;
 ```
 
-If you found rows in results, please execute the queries using the results as below,
+If you found rows in results, consider execute queries like below based on the results from the above query.
 ```sql
 UPDATE `asbiep` SET `based_asccp_id` = {`target_asccp`.`asccp_id`} WHERE `guid` = '{`asbiep`.`guid`}';
 -- Example
@@ -30,7 +30,7 @@ JOIN `dt_sc` ON `bbie_sc`.`dt_sc_id` = `dt_sc`.`dt_sc_id`
 WHERE `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
 ```
 
-If you found rows in results, please execute the following query,
+If you found rows in results, the following query fixes them to use default primitive based on the CC data. However, you may want to consult the users/owners of the top-level BIE whether it should be updated to something else, if that BBIE_SC node is used. If it is not used, the update query below is good to go.
 
 ```sql
 UPDATE
@@ -43,7 +43,7 @@ WHERE
     `bbie_sc`.`dt_sc_pri_restri_id` IS NULL AND `bbie_sc`.`code_list_id` IS NULL AND `bbie_sc`.`agency_id_list_id` IS NULL;
 ```
 
-#### 3. Check the case of that there is ABIEs refers to ACC whose `component_type` is a group.
+#### 3. Check whether there is ABIEs refers to ACC whose `component_type` is a group. These are redundant records.
 ```sql
 SELECT
     `acc`.`guid`, `acc`.`object_class_term`
@@ -55,7 +55,7 @@ WHERE
 
 If you found rows in results, please execute [mig_1.1.2_to_1.1.2.3_mysql.sql](https://drive.google.com/file/d/1CC_NeCmpbm2WiY1pcAdx417yUrSDLK-F/view?usp=sharing).
 
-#### 4. Check the case that there is 'Carrier Route Base. Status. Status' ASBIEP.
+#### 4. Check whether there is 'Carrier Route Base. Status. Status' ASBIEP. This shouldn't exist since the Status was removed in OAGIS 10.6 due to refactoring the based ACC of the Carrier Route Base ACC.
 ```sql
 SELECT `asbie`.`guid`, `ascc`.`den`, `asbie`.`is_used`
 FROM `asbie`
@@ -146,19 +146,12 @@ shell> docker-compose up -d
 ```
 
 ### 3. Score 1.7 data export
-You can now access http://{your host name}:{your port number} through a browser.
+You can now access the transfer service at http://{your host name}:{your port number} through a browser.
 
 Based on localhost, the connection address is http://localhost:5000.
 
 #### Connect to Score 1.7 database
 Enter the information to access the Score 1.7 database.
-The default settings for the Score are as follows,
-
-Host: `db`
-Username: `oagi`
-Password: `oagi`
-Database Schema: `oagi`
-Port: `3306`
 
 After filling the information out, click `Save & Next` button to move to the next step.
 
@@ -244,24 +237,18 @@ Based on localhost, the connection address is also same as http://localhost:5000
 #### Connect to Score 2.0 database
 Same as Score 1.7, the default settings of 2.0 are as follows,
 
-Host: `db`
-Username: `oagi`
-Password: `oagi`
-Database Schema: `oagi`
-Port: `3306`
-
 After filling the information out, click `Save & Next` button to move to the next step.
 
 ![transfer-destination](https://user-images.githubusercontent.com/10194354/101513371-1786b780-394a-11eb-96e0-a6bd781ab42e.png)
 
-#### Update the `score.xml` file
+#### Upload the `score.xml` file
 Upload the `score.xml` file that you received from the exporting procedure.
 
 ![transfer-upload](https://user-images.githubusercontent.com/10194354/101513370-1786b780-394a-11eb-96c8-721d7b0c83a0.png)
 
 #### Setup a non-standard namespace
 
-In Score 2.0, every core component including user extensions and code lists should have a namespace. Thus, a namespace for those should be created before the importing gets started. To do so, choose any end-user account to specify the owner of the namespace and put URI (mandatory, must follow the [URI format](https://tools.ietf.org/html/rfc3986)). You also can put prefix and description for the namespace.
+In Score 2.0, every core component including user extensions and code lists should have a namespace. Thus, a namespace for those should be created before the import. To do so, choose any end-user account to specify the owner of the namespace and put URI (mandatory, must follow the [URI format](https://tools.ietf.org/html/rfc3986)). You also can put prefix and description for the namespace. This information can be updated afterward.
 
 ![transfer-namespace](https://user-images.githubusercontent.com/10194354/101513368-16ee2100-394a-11eb-870b-84912739db66.png)
 
@@ -269,11 +256,14 @@ In Score 2.0, every core component including user extensions and code lists shou
 
 You can import the data by clicking the `Start` button.
 
-Once the import process is completed, validation procedure will proceed and it automatically downloads the `Diff.txt` file.
+Once the import process is completed, validation procedure will proceed and the `Diff.txt` file will be automatically downloaded at the completion.
 
-If there are differences in between 1.7 and 2.0, it will be showed up in the diff file.
+If there are differences in between 1.7 and 2.0, they will show up in the diff file. Contact the Score development team hakju.oh@nist.gov to help resolve issues.
 
 ![transfer-import](https://user-images.githubusercontent.com/10194354/101513364-16558a80-394a-11eb-90bb-6c5b9ec45946.png)
+
+### 5. Validate BIE data
+As additional data transfer assurance, express BIEs using the BIEExpress.jar provided [here](https://oagiscore.atlassian.net/wiki/spaces/SCORE/pages/970457089/BIE+Expression+Tool). Use it to express BIEs from 1.7 and 2.0. Use your available diff tool to compare BIE XML schema files. If there are any differences, Contact the Score development team hakju.oh@nist.gov to help resolve issues.
 
 
 
