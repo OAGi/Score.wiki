@@ -264,6 +264,8 @@ If there are differences in between 1.7 and 2.0, they will show up in the diff f
 ### 5. Validate BIE data
 As additional data transfer assurance, express BIEs using the BIEExpress.jar provided [here](https://oagiscore.atlassian.net/wiki/spaces/SCORE/pages/970457089/BIE+Expression+Tool). Use it to express BIEs from 1.7 and 2.0. Use your available diff tool to compare BIE XML schema files. If there are any differences, Contact the Score development team hakju.oh@nist.gov to help resolve issues.
 
+### 6. Disable the oagis developer accounts
+Because OAGIS standard is built using Score. The OAGIS standard is contributed by OAGIS members. Therefore, Score 2.0 data have those member accounts in the developer role. Although your Score instance maybe behind the firewall, you can use the Admin menu on the Score tool to disable those accounts if you would like.
 
 
 
