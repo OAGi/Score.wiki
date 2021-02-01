@@ -3,21 +3,20 @@ From latest to oldest.
 # 2.0
 Released 02/01/2021
 
-Score 2.0 is a major milestone. The whole core component (CC) management functionality, including release management, has been added allowing for making a new/revised release of a standard. It is the first time, OAGIS standard, specifically release 10.7, was made on the Score tool. Some parts of CC management functionality are yet to be completed including code list, agency ID list, business data type, module managements, and CC serialization. 
+Score 2.0 is a major milestone. The whole [core component (CC) management functionality](https://github.com/OAGi/Score/issues/658) including  [code list management for end-users](https://github.com/OAGi/Score/issues/815), [release management](https://github.com/OAGi/Score/issues/802), and [namespace management](https://github.com/OAGi/Score/issues/800), has been added (or revamped) allowing for making a new/revised release of a standard. It is the first time that OAGIS standard, specifically release 10.7, was made on the Score tool. Some parts of CC management functionality are yet to be completed including [code list management for developers](https://github.com/OAGi/Score/issues/781), [agency ID list management](https://github.com/OAGi/Score/issues/7), [business data type management](https://github.com/OAGi/Score/issues/493), [module management](https://github.com/OAGi/Score/issues/801), and [CC serialization](https://github.com/OAGi/Score/issues/524). 
 
-Score 2.0 also includes basic BIE uplift functionality that helps the user port BIEs that are based on prior OAGIS release to a newer release. As part of that the end user code list uplift functionality is also included. 
+Score 2.0 also includes a [basic BIE uplift functionality](https://github.com/OAGi/Score/issues/454) that helps the user port BIEs that are based on prior OAGIS releases to a newer release. As part of that the [end user code list uplift functionality](https://github.com/OAGi/Score/issues/1068) is also included. 
 
-Another significant enhancement includes enhanced performance of BIE and CC trees using Virtual Scroll. While trees may take a little longer to load for the first time, expanding it is much faster even when the node is deep. 
+Another significant enhancement includes enhanced performance of BIE and CC trees using [Virtual Scroll](https://material.angular.io/cdk/scrolling/overview#virtual-scrolling). While trees may take a little longer to load for the first time, expanding it is much faster even when the node is deep [without a lag](https://github.com/OAGi/Score/issues/1048).
 
 The user will also enjoy the ability to search within both CC and BIE trees to locate the desire property. Simple path based search is also supported with the forward slash.
 
-These are just major enhancements. There are many more including addition of OAS Tag in the API specification expression. For details about all changes, check all closed issues in [Milestone 2.0](https://github.com/OAGi/Score/milestone/29). 
+These are just major enhancements. There are many more including addition of OAS Tag in the API specification expression. For details about all changes, check all closed issues in [Milestone 2.0](https://github.com/OAGi/Score/milestone/29?closed=1). 
 
 
-Score 2.0 database schema has a very significant change. Therefore, instead of a database upgrade script, a [data transfer tool](https://github.com/OAGi/Score/wiki/How-to-transfer-Score-1.7-data-to-Score-2.0) is provided. It is a browser-based tool and has a separate docker image. While the data transfer tool includes a validation step, as an additional layer of assurance a tool to express all BIEs from the Score database is provided. The tool can be used against both 1.7.0.2 and 2.0 instances. Exported BIEs can then be diff/compared to find out if there is any error in the data transfer of the BIE. Both data transfer tool and the BIE expression tool are documented on the [data transfer tool wiki page](https://github.com/OAGi/Score/wiki/How-to-transfer-Score-1.7-data-to-Score-2.0).  
+Score 2.0 database schema has a very significant change. Therefore, instead of a database upgrade script, a [data transfer tool](https://github.com/OAGi/Score/wiki/How-to-transfer-Score-1.7-data-to-Score-2.0) is provided. It is a browser-based tool and has a [separate docker image](https://hub.docker.com/r/oagi1docker/srt-transfer). While the data transfer tool includes a validation step, as an additional layer of assurance a tool to express all BIEs from the Score database is provided. The tool can be used against both 1.7.0.2 and 2.0 instances. Exported BIEs can then be diff/compared to find out if there is any error in the data transfer of the BIE. Both data transfer tool and the BIE expression tool are documented on the [data transfer tool wiki page](https://github.com/OAGi/Score/wiki/How-to-transfer-Score-1.7-data-to-Score-2.0).  
 
-To deploy Score 2.0 use the following docker-compose file.
-
+To deploy Score 2.0, please use the docker-compose file [here](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment).
 
 
 # 1.7.0.2
