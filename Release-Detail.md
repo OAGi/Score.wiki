@@ -1,5 +1,16 @@
 From latest to oldest.
 
+# 2.0
+Released 02/01/2021
+
+Score 2.0 is a major milestone. The whole core component (CC) management functionality, including release management, has been added allowing for making a new/revised release of a standard. It is the first time, OAGIS standard, specifically release 10.7, was made on the Score tool. Some parts of CC management functionality are yet to be completed including code list, agency ID list, business data type, module managements, and CC serialization. Score 2.0 also includes basic BIE uplift functionality that helps the user port BIEs that are based on prior OAGIS release to a newer release. As part of that the end user code list uplift functionality is also included.
+
+Score 2.0 database schema has a very significant change. Therefore, instead of a database upgrade script, a [data transfer tool](https://github.com/OAGi/Score/wiki/How-to-transfer-Score-1.7-data-to-Score-2.0) is provided. It is a browser-based tool and has a separate docker image. While the data transfer tool includes a validation step, as an additional layer of assurance a tool to express all BIEs from the Score database is provided. The tool can be used against both 1.7.0.2 and 2.0 instances. Exported BIEs can then be diff/compared to find out if there is any error in the data transfer of the BIE. Both data transfer tool and the BIE expression tool are documented on the [data transfer tool wiki page](https://github.com/OAGi/Score/wiki/How-to-transfer-Score-1.7-data-to-Score-2.0).  
+
+To deploy Score 2.0 use the following docker-compose file.
+
+
+
 # 1.7.0.2
 Released 11/13/2020
 
