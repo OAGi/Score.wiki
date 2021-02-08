@@ -181,7 +181,7 @@ Run Score 2.0 with the Transfer service with the following settings,
 version: "3.1"
 services:
   frontend:
-    image: oagi1docker/srt-web:2.0.0b
+    image: oagi1docker/srt-web:2.0.0
     ports:
       - 80:80
     links:
@@ -193,7 +193,7 @@ services:
       - backend
 
   backend:
-    image: oagi1docker/srt-http-gateway:2.0.0b
+    image: oagi1docker/srt-http-gateway:2.0.0
     ports:
       - 8080:8080
     links:
@@ -218,7 +218,7 @@ services:
       - db
 
   db:
-    image: oagi1docker/srt-repo:2.0.0b
+    image: oagi1docker/srt-repo:2.0.0
     ports:
       - 3306:3306
     volumes:
