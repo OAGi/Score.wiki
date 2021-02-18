@@ -1,6 +1,22 @@
 From latest to oldest.
 
-# 2.0
+# 2.0.0.1 02/18/2021
+
+This hotfix release fixes bugs related to BIE reuse in the BIE Uplifting and other minor bugs. For details check [closed issues in Milestone 2.0.0.1](https://github.com/OAGi/Score/milestone/57?closed=1). There is no database change so there is no database update or data migration script. Consequently, only `oagidocker/srt-web` and `oagi1docker/srt-http-gateway` docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `2.0.0.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
+
+- `srt-web` image got updated to 2.0.0.1
+    ```diff
+    -    image: oagi1docker/srt-web:2.0.0
+    +    image: oagi1docker/srt-web:2.0.0.1
+    ```
+
+- `srt-http-gateway` image got updated to 2.0.0.1
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:2.0.0
+    +    image: oagi1docker/srt-http-gateway:2.0.0.1
+    ```
+
+# 2.0.0
 Released 02/01/2021
 
 Score 2.0 is a major milestone. The whole [core component (CC) management functionality](https://github.com/OAGi/Score/issues/658) including  [code list management for end-users](https://github.com/OAGi/Score/issues/815), [release management](https://github.com/OAGi/Score/issues/802), and [namespace management](https://github.com/OAGi/Score/issues/800), has been added (or revamped) allowing for making a new/revised release of a standard. It is the first time that OAGIS standard, specifically release 10.7, was made on the Score tool. Some parts of CC management functionality are yet to be completed including [code list management for developers](https://github.com/OAGi/Score/issues/781), [agency ID list management](https://github.com/OAGi/Score/issues/7), [business data type management](https://github.com/OAGi/Score/issues/493), [module management](https://github.com/OAGi/Score/issues/801), and [CC serialization](https://github.com/OAGi/Score/issues/524). 
