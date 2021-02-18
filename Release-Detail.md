@@ -1,6 +1,7 @@
 From latest to oldest.
 
-# 2.0.0.1 02/18/2021
+# 2.0.0.1
+Released 02/18/2021
 
 This hotfix release fixes bugs related to BIE reuse in the BIE Uplifting and other minor bugs. For details check [closed issues in Milestone 2.0.0.1](https://github.com/OAGi/Score/milestone/57?closed=1). There is no database change so there is no database update or data migration script. Consequently, only `oagidocker/srt-web` and `oagi1docker/srt-http-gateway` docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `2.0.0.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
 
