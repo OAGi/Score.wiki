@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 2.0.0.2
+Released 02/23/2021
+
+This hotfix release fixes bugs related to CodeList in the BIE editing and BIE expression. For details check [closed issues in Milestone 2.0.0.2](https://github.com/OAGi/Score/milestone/58?closed=1). There is no database change so there is no database update or data migration script. Consequently, only `oagidocker/srt-web` and `oagi1docker/srt-http-gateway` docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `2.0.0.2` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
+
+- `srt-web` image got updated to 2.0.0.2
+    ```diff
+    -    image: oagi1docker/srt-web:2.0.0.1
+    +    image: oagi1docker/srt-web:2.0.0.2
+    ```
+
+- `srt-http-gateway` image got updated to 2.0.0.2
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:2.0.0.1
+    +    image: oagi1docker/srt-http-gateway:2.0.0.2
+    ```
+
 # 2.0.0.1
 Released 02/18/2021
 
