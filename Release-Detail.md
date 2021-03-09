@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 2.0.0.3
+Released 03/09/2021
+
+This patch release contains several bug-fixes, especially [generating invalid BIE expression in case of having multiple reused BIEs](https://github.com/OAGi/Score/issues/1101) and [missing 'version' and 'status' properties after copying BIE](https://github.com/OAGi/Score/issues/1102). See [2.0.0.3 milestone](https://github.com/OAGi/Score/milestone/59?closed=1) for details. There is no database change so there is no database update or data migration script. Consequently, only `oagidocker/srt-web` and `oagi1docker/srt-http-gateway` docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `2.0.0.3` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
+
+- `srt-web` image got updated to 2.0.0.3
+    ```diff
+    -    image: oagi1docker/srt-web:2.0.0.2
+    +    image: oagi1docker/srt-web:2.0.0.3
+    ```
+
+- `srt-http-gateway` image got updated to 2.0.0.3
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:2.0.0.2
+    +    image: oagi1docker/srt-http-gateway:2.0.0.3
+    ```
+
 # 2.0.0.2
 Released 02/23/2021
 
