@@ -26,7 +26,7 @@ The simple approach to handle with multiple containers in the same context is to
 version: "3.0"
 services:
   frontend:
-    image: oagi1docker/srt-web:2.0.0
+    image: oagi1docker/srt-web:2.0.0.3
     ports:
       - 4200:80
     links:
@@ -38,7 +38,7 @@ services:
       - backend
 
   backend:
-    image: oagi1docker/srt-http-gateway:2.0.0
+    image: oagi1docker/srt-http-gateway:2.0.0.3
     ports:
       - 8080:8080
     links:
