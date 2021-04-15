@@ -12,7 +12,7 @@ If BIE exists using `Sales Lead Header Base. Party`, update state of BIE to the 
 And patch the 10.7 to 10.7.0.1 when all BIEs are not using `Sales Lead Header Base. Party`.
 
 ### 2. Migration
-You can start this program using command line.
+You can start this program using the command line.
 Make sure before running this program that [java](https://openjdk.java.net/install/) is available and able to access Score DB.
 
 ```
@@ -63,4 +63,4 @@ If you checked the replacement of 10.7 with 10.7.0.1, it is completed normally.
 
 ### 3. Update BIE to state
 
-If BIE are returned to WIP because there is 2-2 cases, please change BIE to the original state after all the work is completed.
+If BIEs are returned to WIP because there are 2-2 cases, please change BIE to the original state after all the work is completed.
