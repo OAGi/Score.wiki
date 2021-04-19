@@ -1,5 +1,73 @@
 From latest to oldest.
 
+# 2.0.0.4d
+
+This release fixes bug in the OAGIS 10.7. Sales Lead Header Base ACC has two associations to the Party ASCCP - one in the CRM Header Base ACC and one in the Sales Lead Header Base ACC itself. To fix OAGIS 10.7, the Party ASCCP in the Sales Lead Header Base has to be removed from the database. This changes results in OAGIS release 10.7.0.1 that replaces OAGIS 10.7 in the Score database. In addition, if there is any BIE depends on the `Sales Lead Header Base. Party`, it too has to be removed. This condition can exist only in the any BIE tree containing Sales Lead Header node. If the user open a Sales Lead Header node, he will see two Party children nodes, either one or both could be marked as used and has some user data. To prevent lost of data, the update script checks for whether there is any second Party node that is marked as used. If so the script directs the user to manually migrate/merge data from the second Party node to the first Party node manually. Then, the user has to execute the script again to finish the migration.
+
+The update script is a java command line program to patch Score data.
+
+[migration-10-7-0-1.jar.zip](https://drive.google.com/file/d/19KgCoktrYHdUJk10Mf0ZHZhJ_KPwnIzj/view?usp=sharing)
+
+##To execute the update script
+
+### 1. Make sure before running this program that [java](https://openjdk.java.net/install/) is available and able to access Score DB. Start this program using the command line.
+
+```
+shell> java -jar migration-10-7-0-1.jar
+```
+
+Enter the information to access the Score database.
+
+```
+--------------------------------------
+Migrate the OAGI 10.7 to OAGI 10.7.0.1
+--------------------------------------
+Step(1/3) Enter the Score database connection details
+Hostname(default: localhost)>localhost
+Port(default: 3306)>3306
+Username(default: oagi)>oagi
+Password> 
+```
+
+### 2. Migration
+
+The program will now connect to the Score DB and inspect the BIEs referring to the core component that need to be removed.
+If BIEs exist that use the second Party in the `Sales Lead Header` BIE node, they have to be manually fixed to un-use that second Party node and merge the data to the first node. The script will provide the URL path of the affected BIEs. If the affected BIEs are not in the WIP state, the script will ask the user to confirm updating the state of the affected BIE to WIP.
+
+Find the BIEs that need to be modified and display them with these information `URL`, `name`, `state`.
+```
+Step(2/3) Validating BIEs
+[domain]/profile_bie/edit/6	Get Sales Lead. Get Sales Lead	Production
+[domain]/profile_bie/edit/5	Acknowledge Sales Lead. Acknowledge Sales Lead	WIP
+There are 2 BIEs using the second Party node in the "Sales Lead Header". These BIEs must be manually edited to unused the second Party node and move/merge the BIE detail to the first Party node.
+
+Do you want to change the status of all BIEs to "WIP" for editing?(y/n)y
+State updated. Please edit the BIEs using Score and then re-run this script again after making correction. 
+```
+
+Case 2-1. If there are BIEs to be modified
+
+If there are BIEs to be modified, the program will change the BIEs to the WIP state. 
+You need to open your Score using the provided URL in browser and change the affected BIEs to do not use the second Party node under a Sales Leader Header node. Then re-run this program.
+
+
+Case 2-2. If there is no BIE to be modified. The program continue to update the OAGIS data and release number to 10.7.0.1. The script will show the following output.
+```
+Step(2/3) Validating BIEs
+No BIE is using "Sales Lead Header Base. Party. Party".
+Press Enter to continue 10.7.0.1 migration.
+
+Step(3/3) Migrate OAGI 10.7 to 10.7.0.1.
+10.7.0.1 migration successfully finished.
+```
+If there is no BIE to be modified, the program ends after patching the core component data.
+You can checked in Score that the 10.7 branch has now been replaced with 10.7.0.1. This indicates that the update is completed normally.
+
+### 3. Update the state of the affected BIEs
+
+If BIEs are returned to WIP because there are 2-1 cases, please make sure to change BIE to the original state after all the work is completed.
+
+
 # 2.0.0.3
 Released 03/09/2021
 
