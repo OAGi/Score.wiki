@@ -54,7 +54,7 @@ services:
       - redis
 
   db:
-    image: oagi1docker/srt-repo:2.0.0
+    image: oagi1docker/srt-repo:2.0.0.4d
     ports:
       - 3306:3306
     volumes:
