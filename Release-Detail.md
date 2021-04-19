@@ -2,11 +2,11 @@ From latest to oldest.
 
 # 2.0.0.4d
 
-This release fixes bug in the OAGIS 10.7. Sales Lead Header Base ACC has two associations to the Party ASCCP - one in the CRM Header Base ACC and one in the Sales Lead Header Base ACC itself. To fix OAGIS 10.7, the Party ASCCP in the Sales Lead Header Base has to be removed from the database. This changes results in OAGIS release 10.7.0.1 that replaces OAGIS 10.7 in the Score database. In addition, if there is any BIE depends on the `Sales Lead Header Base. Party`, it too has to be removed. This condition can exist only in the any BIE tree containing Sales Lead Header node. If the user open a Sales Lead Header node, he will see two Party children nodes, either one or both could be marked as used and has some user data. To prevent lost of data, the update script checks for whether there is any second Party node that is marked as used. If so the script directs the user to manually migrate/merge data from the second Party node to the first Party node manually. Then, the user has to execute the script again to finish the migration.
+This release fixes bug in the OAGIS 10.7. See [2.0.0.4 milestone](https://github.com/OAGi/Score/milestone/61?closed=1) for details. Sales Lead Header Base ACC has two associations to the Party ASCCP - one in the CRM Header Base ACC and one in the Sales Lead Header Base ACC itself. To fix OAGIS 10.7, the Party ASCCP in the Sales Lead Header Base has to be removed from the database. This changes results in OAGIS release 10.7.0.1 that replaces OAGIS 10.7 in the Score database. In addition, if there is any BIE depends on the `Sales Lead Header Base. Party`, it too has to be removed. This condition can exist only in the any BIE tree containing Sales Lead Header node. If the user open a Sales Lead Header node, he will see two Party children nodes, either one or both could be marked as used and has some user data. To prevent lost of data, the update script checks for whether there is any second Party node that is marked as used. If so the script directs the user to manually migrate/merge data from the second Party node to the first Party node manually. Then, the user has to execute the script again to finish the migration.
 
 The update script is a java command line program to patch Score data.
 
-[migration-10-7-0-1.jar.zip](https://drive.google.com/file/d/19KgCoktrYHdUJk10Mf0ZHZhJ_KPwnIzj/view?usp=sharing)
+[migration-10-7-0-1.jar.zip](https://github.com/OAGi/Score/files/6339401/migration-10-7-0-1.jar.zip)
 
 ##To execute the update script
 
