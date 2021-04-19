@@ -48,13 +48,13 @@ State updated. Please edit the BIEs using Score and then re-run this script agai
 Case 2-1. If there are BIEs to be modified
 
 If there are BIEs to be modified, the program will change the BIEs to the WIP state. 
-You need to open your Score using the provided URL in browser and change the affected BIEs to do not use the second Party node under a Sales Leader Header node. Then re-run this program.
+You need to open your Score using the provided URL in browser and change the affected BIEs to do not use the second Party node under a Sales Lead Header node. Then re-run this program.
 
 
 Case 2-2. If there is no BIE to be modified. The program continue to update the OAGIS data and release number to 10.7.0.1. The script will show the following output.
 ```
 Step(2/3) Validating BIEs
-No BIE is using "Sales Lead Header Base. Party. Party".
+No BIE is using the second Party node in the "Sales Lead Header".
 Press Enter to continue 10.7.0.1 migration.
 
 Step(3/3) Migrate OAGI 10.7 to 10.7.0.1.
