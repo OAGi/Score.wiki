@@ -2,15 +2,21 @@ From latest to oldest.
 
 # 2.0.0.4d
 
-This release fixes bug in the OAGIS 10.7. See [2.0.0.4 milestone](https://github.com/OAGi/Score/milestone/61?closed=1) for details. Sales Lead Header Base ACC has two associations to the Party ASCCP - one in the CRM Header Base ACC and one in the Sales Lead Header Base ACC itself. To fix OAGIS 10.7, the Party ASCCP in the Sales Lead Header Base has to be removed from the database. This changes results in OAGIS release 10.7.0.1 that replaces OAGIS 10.7 in the Score database. In addition, if there is any BIE depends on the `Sales Lead Header Base. Party`, it too has to be removed. This condition can exist only in the any BIE tree containing Sales Lead Header node. If the user open a Sales Lead Header node, he will see two Party children nodes, either one or both could be marked as used and has some user data. To prevent lost of data, the update script checks for whether there is any second Party node that is marked as used. If so the script directs the user to manually migrate/merge data from the second Party node to the first Party node manually. Then, the user has to execute the script again to finish the migration.
+This release fixes [bug in the OAGIS 10.7](https://github.com/OAGi/oagis/issues/332). See [2.0.0.4d milestone](https://github.com/OAGi/Score/milestone/61?closed=1) for details. Sales Lead Header Base ACC has two associations to the Party ASCCP - one in the CRM Header Base ACC and one in the Sales Lead Header Base ACC itself. To fix OAGIS 10.7, the Party ASCCP in the Sales Lead Header Base has to be removed from the database. This changes results in OAGIS release 10.7.0.1 that replaces OAGIS 10.7 in the Score database. 
 
-The update script is a java command line program to patch Score data.
+## Clean Installation via Docker
 
-[migration-10-7-0-1.jar.zip](https://github.com/OAGi/Score/files/6339401/migration-10-7-0-1.jar.zip)
+Follow the [installation instruction here](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up).
 
-##To execute the update script
+## Upgrade
 
-### 1. Make sure before running this program that [java](https://openjdk.java.net/install/) is available and able to access Score DB. Start this program using the command line.
+For upgrade, follow the following update instruction. If there is any BIE depends on the `Sales Lead Header Base. Party`, it too has to be manually removed. This condition can exist only in the any BIE tree containing a `Sales Lead Header` node. If the user open a `Sales Lead Header` node, he will see two Party children nodes, either one or both could be marked as used and has some user data. To prevent lost of data, the update script checks for whether there is any second Party node that is marked as used. If so, the script directs the user to manually migrate/merge data from the second Party node to the first Party node manually. Then, the user has to execute the script again to finish the migration which will delete the second Party node and corresponding CC.
+
+The update script is a java command line program to patch Score data. It can be access at [migration-10-7-0-1.jar.zip](https://github.com/OAGi/Score/files/6339401/migration-10-7-0-1.jar.zip)
+
+###To execute the update script
+
+#### 1. Make sure before running this program that [java](https://openjdk.java.net/install/) is available and able to access Score DB. Start this program using the command line.
 
 ```
 shell> java -jar migration-10-7-0-1.jar
@@ -29,7 +35,7 @@ Username(default: oagi)>oagi
 Password> 
 ```
 
-### 2. Migration
+#### 2. Migration
 
 The program will now connect to the Score DB and inspect the BIEs referring to the core component that need to be removed.
 If BIEs exist that use the second Party in the `Sales Lead Header` BIE node, they have to be manually fixed to un-use that second Party node and merge the data to the first node. The script will provide the URL path of the affected BIEs. If the affected BIEs are not in the WIP state, the script will ask the user to confirm updating the state of the affected BIE to WIP.
@@ -63,7 +69,7 @@ Step(3/3) Migrate OAGI 10.7 to 10.7.0.1.
 If there is no BIE to be modified, the program ends after patching the core component data.
 You can checked in Score that the 10.7 branch has now been replaced with 10.7.0.1. This indicates that the update is completed normally.
 
-### 3. Update the state of the affected BIEs
+#### 3. Update the state of the affected BIEs
 
 If BIEs are returned to WIP because there are 2-1 cases, please make sure to change BIE to the original state after all the work is completed.
 
