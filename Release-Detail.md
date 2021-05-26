@@ -1,5 +1,145 @@
 From latest to oldest.
 
+# 2.1.0
+
+Release detail - [2.1.0 milestone](https://github.com/OAGi/Score/milestone/60?closed=1)
+
+As always, before upgrade with database changes, [back up your data](https://github.com/OAGi/Score/wiki/How-to-backup-and-Restore-Score-data) first.
+
+## Update Score data using a program
+
+There are two updating data tasks in this release. For this, we have prepared the java command line program and the usage is as follows.
+
+[Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6539823/Fix_primitive_infos.jar.zip)
+
+```
+your console$ java -jar Score2.1.0-migration-program.jar -h
+Usage: scoremig [-hV] [--password[=<password>]]... [--host=<host>]
+                [--port=<port>] --type=<type> --user=<user>
+Score migration program.
+  -h, --help          Show this help message and exit.
+      --host=<host>   Host on which Score Repository is located. Default:
+                        localhost
+      --password[=<password>]
+                      Password to use when connecting to server.
+      --port=<port>   TCP/IP port number for connection. Default: 3306
+      --type=<type>   Task name to be executed. Available: 'oagis1071',
+                        'fixprimitive'.
+      --user=<user>   Score Repository user name to use when connecting to
+                        server.
+  -V, --version       Print version information and exit.
+```
+
+### Fix primitive info of 10.7.0.1 BIE uplifted from 10.6 BIE
+
+The first task is data correction. During BIE's Uplift process, we found that the BIE of 10.7 is referring to the code list of 10.6.
+This task finds incorrect references of 10.7.0.1 BIE and replaces them with a valid code list.
+ 
+Please use `--type=fixprimitive` to execute this task. An example for localhost is as follows.
+
+```
+your console$ java -jar Score2.1.0-migration-program.jar --type=fixprimitive --host=localhost --port=3306 --user=oagi --password
+Enter value for --password (Password to use when connecting to server.):
+```
+
+After connect to the database, If there is data that needs to be fixed, you will get the following message.
+If not, the program will be finished.
+
+```
+
+---------------------------------------------------------
+Fix primitive info of 10.7.0.1 BIE uplifted from 10.6 BIE
+Note: If your Score instance has only OAGIS 10.7 please upgrade it to 10.7.0.1 First.
+---------------------------------------------------------
+Database connected.
+Step(1/2) Search for 10.6 end-user code lists that are used by 10.7.0.1 BIEs.
+NAME	|	GUID	|	LIST ID	|	VERSION	|	AGENCY ID	|	OWNER
+CL_10.6_only	| dfe64a982c294cdaa17a5fda5b96273b	| 606caa5210c34b8d84efcfcb383b9a12	| 1	|	402	|	khlee
+CL_10.6_and_10.7.0.1	| bd595c4d31a24c59a20609b6527c3e0e	| c6a9aad078da456bbdf80864e6a33c57	| 1	|	402	|	khlee
+CL_duplicated_name_case	| 2b52f057adad44ac9fe3c4fc516ab5dd	| c14b81b45dd24d0fbce14eb32a117eb3	| 1	|	402	|	khlee
+3 code list(s) from 10.6 above have been found that are used in 10.7.0.1 BIEs.
+Please uplift these code lists to 10.7.0.1 before continuing otherwise they will be replaced with default primitives.
+Press Enter to continue.
+```
+
+Through this step, check the required code list in 10.7.0.1 and uplift the required code list through the Score. If all code lists are uplifted, press Enter to proceed to the next step.
+
+
+```
+Step(2/2) Fix the BIEs that use these 10.6 code lists to use the 10.7.0.1 code list.
+---------------------------------------------------------
+Attention! - The top-level BIE with `Get Item Master[248b94f07f884688ae77ae32a0c62935]` has the node `Get Item Master/Data Area/Item Master/Identifier` updated to its the default primitive from `CL_10.6_only` because there is no code list with the same name.
+---------------------------------------------------------
+Top Level BIE `Get Item Master[248b94f07f884688ae77ae32a0c62935]` has the node `Get Item Master/Application Area/Receiver/Sequence Number` that uses a 10.6 code list.
+There is a code list in 10.7.0.1 with the same name shown below. It will be used to replace the 10.6 code list ::
+NAME | GUID | LIST ID | VERSION | AGENCY ID | OWNER
+CL_10.6_and_10.7.0.1 | 370445aa79404bb68ea1e7cf08684be6 | 755f463bf4684324b1d1e3e446eaa162 | 1 | 402 | khlee
+---------------------------------------------------------
+Top Level BIE `Get Item Master[248b94f07f884688ae77ae32a0c62935]` has the node `Get Item Master/Application Area/Correlation Identifier` that uses a 10.6 code list. There are 2 code lists in 10.7 with the same name shown below. Please select one to replace.
+INDEX | NAME | GUID | LIST ID | VERSION | AGENCY ID | OWNER
+1. | CL_duplicated_name_case | 99565d68916344bf911375263f6e7ad0 | c58197f2ac844798add484ead608f83e | 1 | 402 | khlee
+2. | CL_duplicated_name_case | 7b3e2c46d8964ed1a28eef3e039ae4ed | 345526b3091c468b92c62a94066312dd | 1 | 402 | khlee
+Enter the index to select [1-2]:
+1
+Migration finished.
+```
+
+At this step, you can check which nodes of BIE have been fixed.
+There are three kinds of fixing cases.
+1. Can not found same name code list.
+    - The node will be updated to its default primitive.
+2. Only one code list found.
+    - The node will be updated to referring to found code list.
+3. Multiple code lists found.
+    - The matching list is displayed, selectable among them.
+    
+### Add OAGIS 10.7.1 release
+
+The second task is adding the OAGIS 10.7.1 release into your Score database.
+ 
+Please use `--type=oagis1071` for execute this task. An example for localhost is as follows.
+
+```
+your console$ java -jar Score2.1.0-migration-program.jar --type=oagis1071 --host=localhost --port=3306 --user=oagi --password
+Enter value for --password (Password to use when connecting to server.):
+```
+
+This test updates the user's database with the changed data from 10.7.1 and the latest information currently working on it.
+
+```
+
+-------------------------
+Add OAGIS 10.7.1 release.
+-------------------------
+Processing Core Components...
+Processing Logs...
+Publishing 10.7.1...
+Completed.
+```
+
+## Migrate Score 2.1.0 database schema
+
+Database schema change is required for Score 2.1.0. Please run the following migration script to change the schema.
+[mig_2.0.0.4d_to_2.1.0.sql.zip](https://github.com/OAGi/Score/files/6539847/mig_2.0.0.4d_to_2.1.0.sql.zip)
+
+
+## Update docker images to 2.1.0
+
+Finally, change the docker image of the Score.
+
+- `srt-web` image got updated to 2.1.0
+    ```diff
+    -    image: oagi1docker/srt-web:2.0.0.3
+    +    image: oagi1docker/srt-web:2.1.0
+    ```
+
+- `srt-http-gateway` image got updated to 2.1.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:2.0.0.3
+    +    image: oagi1docker/srt-http-gateway:2.1.0
+    ```
+
+
 # 2.0.0.4d
 
 This release fixes [bug in the OAGIS 10.7](https://github.com/OAGi/oagis/issues/332). See [2.0.0.4d milestone](https://github.com/OAGi/Score/milestone/61?closed=1) for details. Sales Lead Header Base ACC has two associations to the Party ASCCP - one in the CRM Header Base ACC and one in the Sales Lead Header Base ACC itself. To fix OAGIS 10.7, the Party ASCCP in the Sales Lead Header Base has to be removed from the database. This changes results in OAGIS release 10.7.0.1 that replaces OAGIS 10.7 in the Score database. 
