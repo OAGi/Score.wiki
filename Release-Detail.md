@@ -4,13 +4,19 @@ From latest to oldest.
 
 Release detail - [2.1.0 milestone](https://github.com/OAGi/Score/milestone/60?closed=1)
 
-As always, before upgrade with database changes, [back up your data](https://github.com/OAGi/Score/wiki/How-to-backup-and-Restore-Score-data) first.
+## Clean Installation via Docker
 
-## Update Score data using a program
+Follow the [installation instruction here](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up).
 
-There are two updating data tasks in this release. For this, we have prepared the java command line program and the usage is as follows.
+## For upgrade, follow the procedure below.
 
-[Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6539823/Fix_primitive_infos.jar.zip)
+As always, before upgrade with database changes, [back up your data](https://github.com/OAGi/Score/wiki/How-to-backup-and-Restore-Score-data) first. And you have to upgrade to the previous release before this upgrade, skipping releases is not allowed.
+
+There are three steps to this upgrade that has to be done in this specified sequence. 1) Update data which includes fixing some data and syncing OAGIS  data including 10.7.1 and working branch. 2) Update database schema. 3) Update and redeploy Score 2.1.0 docker-compose.yml file. 
+
+## 1. Update data using a Java command line program.
+
+Please download [Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6539823/Fix_primitive_infos.jar.zip) and execute it in an environment where Score database is accessible. We will use this program to accomplish two tasks **a)** fix BIE data and **b) **adding OAGIS 10.7.1 data. Instruction for each of these task is provide provided after the command line options below.  
 
 ```
 your console$ java -jar Score2.1.0-migration-program.jar -h
@@ -30,20 +36,20 @@ Score migration program.
   -V, --version       Print version information and exit.
 ```
 
-### Fix primitive info of 10.7.0.1 BIE uplifted from 10.6 BIE
+### a) Fix primitive info of 10.7.0.1 BIE uplifted from 10.6 BIE
 
 The first task is data correction. During BIE's Uplift process, we found that the BIE of 10.7 is referring to the code list of 10.6.
 This task finds incorrect references of 10.7.0.1 BIE and replaces them with a valid code list.
  
-Please use `--type=fixprimitive` to execute this task. An example for localhost is as follows.
+Please use `--type=fixprimitive` to execute this task. An example command line for localhost is as follows.
 
 ```
 your console$ java -jar Score2.1.0-migration-program.jar --type=fixprimitive --host=localhost --port=3306 --user=oagi --password
 Enter value for --password (Password to use when connecting to server.):
 ```
 
-After connect to the database, If there is data that needs to be fixed, you will get the following message.
-If not, the program will be finished.
+If the program found that there are data that need to be fixed, you will get the message like below.
+If not, the program exits and the task is finished (i.e., no data need to be corrected).
 
 ```
 
@@ -62,7 +68,14 @@ Please uplift these code lists to 10.7.0.1 before continuing otherwise they will
 Press Enter to continue.
 ```
 
-Through this step, check the required code list in 10.7.0.1 and uplift the required code list through the Score. If all code lists are uplifted, press Enter to proceed to the next step.
+Through this step, check the required code list in 10.7.0.1 and uplift the required code list through the Score. Once done with code lists uplift, press Enter to proceed to the next step. It is important to note that if there is no corresponding code list in 10.7.0.1, the troubling BIE nodes will be updated to point to its default primitive instead. After hitting Enter, the program proceeds to step 2 and you will see messages similar to the code block below based on the following three situations. For the the third situation, a user input is needed:
+
+1. Can not find same name code list.
+    - The node will be updated to its default primitive.
+2. Only one code list found.
+    - The node will be updated to referring to found code list.
+3. Multiple code lists found.
+    - The matching list is displayed, selectable among them.
 
 
 ```
@@ -83,21 +96,10 @@ Enter the index to select [1-2]:
 1
 Migration finished.
 ```
+  
+### b) Syncing OAGIS data including 10.7.1 release and working branch content
 
-At this step, you can check which nodes of BIE have been fixed.
-There are three kinds of fixing cases.
-1. Can not found same name code list.
-    - The node will be updated to its default primitive.
-2. Only one code list found.
-    - The node will be updated to referring to found code list.
-3. Multiple code lists found.
-    - The matching list is displayed, selectable among them.
-    
-### Add OAGIS 10.7.1 release
-
-The second task is adding the OAGIS 10.7.1 release into your Score database.
- 
-Please use `--type=oagis1071` for execute this task. An example for localhost is as follows.
+Please use `--type=oagis1071` in the command line to accomplish this task. A command line example for localhost is as follows.
 
 ```
 your console$ java -jar Score2.1.0-migration-program.jar --type=oagis1071 --host=localhost --port=3306 --user=oagi --password
@@ -117,15 +119,13 @@ Publishing 10.7.1...
 Completed.
 ```
 
-## Migrate Score 2.1.0 database schema
+## 2. Update Score 2.1.0 database schema
 
 Database schema change is required for Score 2.1.0. Please run the following migration script to change the schema.
 [mig_2.0.0.4d_to_2.1.0.sql.zip](https://github.com/OAGi/Score/files/6539847/mig_2.0.0.4d_to_2.1.0.sql.zip)
 
 
-## Update docker images to 2.1.0
-
-Finally, change the docker image of the Score.
+## 3) Update the docker-compose file point to Score 2.1.0 docker images
 
 - `srt-web` image got updated to 2.1.0
     ```diff
