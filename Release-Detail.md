@@ -16,7 +16,7 @@ There are three steps to this upgrade that has to be done in this specified sequ
 
 ## 1. Update data using a Java command line program.
 
-Please download [Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6539823/Fix_primitive_infos.jar.zip) and execute it in an environment where Score database is accessible. We will use this program to accomplish two tasks **a)** fix BIE data and **b) **adding OAGIS 10.7.1 data. Instruction for each of these task is provide provided after the command line options below.  
+Please download [Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6539823/Fix_primitive_infos.jar.zip) and execute it in an environment where Score database is accessible. We will use this program to accomplish two tasks **a)** fix BIE data and **b)**adding OAGIS 10.7.1 data. Instruction for each of these task is provide provided after the command line options below.  
 
 ```
 your console$ java -jar Score2.1.0-migration-program.jar -h
@@ -125,7 +125,7 @@ Database schema change is required for Score 2.1.0. Please run the following mig
 [mig_2.0.0.4d_to_2.1.0.sql.zip](https://github.com/OAGi/Score/files/6539847/mig_2.0.0.4d_to_2.1.0.sql.zip)
 
 
-## 3) Update the docker-compose file point to Score 2.1.0 docker images
+## 3. Update the docker-compose file point to Score 2.1.0 docker images
 
 - `srt-web` image got updated to 2.1.0
     ```diff
