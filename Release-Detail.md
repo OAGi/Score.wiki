@@ -107,6 +107,7 @@ Enter value for --password (Password to use when connecting to server.):
 ```
 
 This test updates the user's database with the changed data from 10.7.1 and the latest information currently working on it.
+After the data migration is done, update the schema for Score 2.1.0.
 
 ```
 
