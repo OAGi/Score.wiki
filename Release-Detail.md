@@ -122,13 +122,8 @@ Alter Score 2.1.0 schema...
 Completed.
 ```
 
-## 2. Update Score 2.1.0 database schema
 
-Database schema change is required for Score 2.1.0. Please run the following migration script to change the schema.
-[mig_2.0.0.4d_to_2.1.0.sql.zip](https://github.com/OAGi/Score/files/6539847/mig_2.0.0.4d_to_2.1.0.sql.zip)
-
-
-## 3. Update the docker-compose file point to Score 2.1.0 docker images
+## 2. Update the docker-compose file point to Score 2.1.0 docker images
 
 - `srt-web` image got updated to 2.1.0
     ```diff
