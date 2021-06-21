@@ -16,7 +16,13 @@ There are three steps to this upgrade that has to be done in this specified sequ
 
 ## 1. Update data using a Java command line program.
 
-Please download [Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6576972/Score2.1.0-migration-program.jar.zip) and execute it in an environment where Score database is accessible. We will use this program to accomplish two tasks **a)** fix BIE data and **b)**adding OAGIS 10.7.1 data. Instruction for each of these task is provide provided after the command line options below.  
+Please download
+
+[For java 11: Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6576972/Score2.1.0-migration-program.jar.zip)
+
+[For java 8: Score2.1.0-migration-program.jar](https://github.com/OAGi/Score/files/6687889/Score2.1.0-migration-program-java8.jar.zip) 
+
+And execute it in an environment where Score database is accessible. We will use this program to accomplish two tasks **a) fix BIE data and **b) adding OAGIS 10.7.1 data. Instruction for each of these task is provide provided after the command line options below.  
 
 ```
 your console$ java -jar Score2.1.0-migration-program.jar -h
