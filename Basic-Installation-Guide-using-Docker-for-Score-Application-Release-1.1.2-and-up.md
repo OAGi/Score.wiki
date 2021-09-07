@@ -89,7 +89,7 @@ db_1       | [Entrypoint] Initializing database
 backend_1  | 25-Apr-2019 18:33:01.499 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 34220 ms
 ```
 
-**After installation:** To continuously upgrade the developer core components, distinguish between end-user core components and developer core components. Download the [After installation script](https://github.com/OAGi/Score/files/7122739/migration_auto_increment_for_initial_data.sql.zip) and execute to the Score database.
+**After installation:** To continuously upgrade the developer core components, distinguish between end-user core components and developer core components. Download the [After installation script](https://github.com/OAGi/Score/files/7123236/migration_auto_increment_for_initial_data.sql.zip) and execute to the Score database.
 
 Here's the guide for [Connect to Score database](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data#1-connect-to-score-database).
 
