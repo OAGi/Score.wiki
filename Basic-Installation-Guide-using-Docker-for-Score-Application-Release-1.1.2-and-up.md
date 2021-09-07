@@ -89,6 +89,10 @@ db_1       | [Entrypoint] Initializing database
 backend_1  | 25-Apr-2019 18:33:01.499 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 34220 ms
 ```
 
+**After installation:** To continuously upgrade the developer core components, distinguish between end-user core components and developer core components. Connect to the Score database and execute the "[after installation script](https://github.com/OAGi/Score/files/7122739/migration_auto_increment_for_initial_data.sql.zip)".
+
+Please refer to [Connect to Score database](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data#1-connect-to-score-database).
+
 Type http://localhost:4200 in your browser to check the application is running. The default credentials are Username = "oagis" and Password = "oagis".
 
 ## Updating
