@@ -3,8 +3,8 @@ From latest to oldest.
 # 2.2.0
 
 
-This release contains not only new features but also OAGI 10.7.2 and DB schema.
-You can apply both the schema changes required for Score 2.2.0 and OAGI 10.7.2 with one database script. (Make sure your Score version is 2.1.0, if not you should upgrade your Score version to 2.1.0 before executing this.)
+This release contains not only new Score features and fixes but also the new OAGIS 10.7.2 release and Score DB schema update.
+You can apply both the DB schema changes required for Score 2.2.0 and OAGI 10.7.2 with one database script. (Make sure your Score version is 2.1.0, if not you should upgrade your Score version to 2.1.0 before executing this.)
 
 Please download the below database script and execute it to your Score database.
 
@@ -12,11 +12,11 @@ Please download the below database script and execute it to your Score database.
 
 The main changes to the core component(CC) are as follows.
  - `Where Used` functionality has been added. You can immediately see which CCs a particular node is related to in the tree. [See details](https://github.com/OAGi/Score/issues/820)
- - Supplementary components are excluded from the search as default. it turned on/off by checkbox UI. BIE also has it. [See details](https://github.com/OAGi/Score/issues/1054)
+ - Supplementary components can be excluded from the search with a CC tree as default. It can be turned on/off by a checkbox UI. Similar feature also available on the BIE tree. [See details](https://github.com/OAGi/Score/issues/1054)
 
 The main changes on the BIE are as follows.
- - You can make a BIE from End-User CCs. [See details](https://github.com/OAGi/Score/issues/1154)
- - The `Reset` button was added. It returns BIE data to CC's data. [See details](https://github.com/OAGi/Score/issues/568)
+ - You can create a BIE from an End-User CC. See user guide in the Help menu for some restrictions to ensure the consistency between the BIE and CCs as they can still be changed. [See details](https://github.com/OAGi/Score/issues/1154)
+ - The `Reset` button was added to the BIE detail pane. It returns BIE data to the initialized CC's data. [See details](https://github.com/OAGi/Score/issues/568)
  - Deprecated CCs are shown as gray background in the BIE tree.  [See details](https://github.com/OAGi/Score/issues/1018)
 
 In addition, UI improvement and bug fixes have been added. Please see [2.2.0 milestone](https://github.com/OAGi/Score/milestone/13?closed=1) for more details.
