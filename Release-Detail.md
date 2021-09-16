@@ -7,8 +7,20 @@ This release contains not only new Score features and fixes but also the new OAG
 You can apply both the DB schema changes required for Score 2.2.0 and OAGI 10.7.2 with one database script. (Make sure your Score version is 2.1.0, if not you should upgrade your Score version to 2.1.0 before executing this.)
 
 Please download the below database script and execute it to your Score database.
-
 [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7179337/mig_2.1.0_to_2.2.0.sql.zip)
+
+*If Score v2.1.0 was installed from the green field. Please execute [this java command line program](https://github.com/OAGi/Score/files/7179868/Score2.2.0-migration-program.jar.zip) before executing the migration database script. It will distinguish between end-user core components and developer core components.
+A command line example for localhost is as follows.*  
+```$bash
+$ java -jar Score2.2.0-migration-program.jar --host=localhost --user=oagi --password={YOUR PASSWORD}
+-------------------------
+Relocate User data.
+-------------------------
+Relocate user data...
+Update relative data...
+Completed.
+```
+
 
 The main changes to the core component(CC) are as follows.
  - `Where Used` functionality has been added. You can immediately see which CCs a particular node is related to in the tree. [See details](https://github.com/OAGi/Score/issues/820)
