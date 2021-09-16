@@ -1,5 +1,39 @@
 From latest to oldest.
 
+# 2.2.0
+
+
+This release contains not only new features but also OAGI 10.7.2 and DB schema.
+You can apply both the schema changes required for Score 2.2.0 and OAGI 10.7.2 with one database script. (Make sure your Score version is 2.1.0, if not you should upgrade your Score version to 2.1.0 before executing this.)
+
+Please download the below database script and execute it to your Score database.
+
+[mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7179337/mig_2.1.0_to_2.2.0.sql.zip)
+
+The main changes to the core component(CC) are as follows.
+ - `Where Used` functionality has been added. You can immediately see which CCs a particular node is related to in the tree. [See details](https://github.com/OAGi/Score/issues/820)
+ - Supplementary components are excluded from the search as default. it turned on/off by checkbox UI. BIE also has it. [See details](https://github.com/OAGi/Score/issues/1054)
+
+The main changes on the BIE are as follows.
+ - You can make a BIE from End-User CCs. [See details](https://github.com/OAGi/Score/issues/1154)
+ - The `Reset` button was added. It returns BIE data to CC's data. [See details](https://github.com/OAGi/Score/issues/568)
+ - Deprecated CCs are shown as gray background in the BIE tree.  [See details](https://github.com/OAGi/Score/issues/1018)
+
+In addition, UI improvement and bug fixes have been added. Please see [2.2.0 milestone](https://github.com/OAGi/Score/milestone/13?closed=1) for more details.
+
+If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
+- `srt-web` image got updated to 2.2.0
+    ```diff
+    -    image: oagi1docker/srt-web:2.1.0
+    +    image: oagi1docker/srt-web:2.2.0
+    ```
+
+- `srt-http-gateway` image got updated to 2.2.0
+    ```diff
+    -    image: oagi1docker/srt-http-gateway:2.1.0
+    +    image: oagi1docker/srt-http-gateway:2.2.0
+    ```
+
 # 2.1.0
 
 Release detail - [2.1.0 milestone](https://github.com/OAGi/Score/milestone/60?closed=1)
