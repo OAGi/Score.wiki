@@ -19,20 +19,26 @@ In addition, UI improvement and bug fixes have been added. Please see [2.2.0 mil
 
 Follow the [installation instruction here](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up).
 
-It is important to execute this [After installation script](https://github.com/OAGi/Score/files/7123236/migration_auto_increment_for_initial_data.sql.zip) right after the docker deployment before any use. This script is needed to  distinguish between core components created by users of the standard (in on-prem instances) and core components created by a standard body.
+**It is important **to execute this [After installation script](https://github.com/OAGi/Score/files/7123236/migration_auto_increment_for_initial_data.sql.zip) right after the docker deployment before any use. This script is needed to  distinguish between core components created by users of the standard (in on-prem instances) and core components created by a standard body.
 
 In case you need help, here's the guide for [Connect to Score database](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data#1-connect-to-score-database).
 
 ## Upgrade
 
 There are two steps to 2.2.0 upgrade since there are database changes. Make sure your current version is 2.1.0, if not perform upgrades in sequence of the Score releases.
-* Make a backup data before upgrade database.
-* Upgrade the database. You should take down the application server to prevent any changes to the data during the upgrade.
-    * If Score v2.1.0 was installed from the green field.
-        * Please execute [this java command line program](https://github.com/OAGi/Score/files/7179868/Score2.2.0-migration-program.jar.zip) before executing the database migration script - [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7180876/mig_2.1.0_to_2.2.0.sql.zip). It is needed to distinguish between end-user core components and developer core components.
 
-        * Note, it is assumed that there is no core component that has been revised or created with a Developer account. If your instance has undergone such action please contact Score developer team at hakju.oh@nist.gov.
+1. Upgrade the database. You should take down the application server to prevent any changes to the data during the upgrade.
+
+>>1.1 Make a backup data before upgrade database.    
+
+>>1.2 If Score v2.1.0 was installed from the green field.
+      
+>>>* Please execute [this java command line program](https://github.com/OAGi/Score/files/7179868/Score2.2.0-migration-program.jar.zip) before executing the database migration script - [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7180876/mig_2.1.0_to_2.2.0.sql.zip). It is needed to distinguish between end-user core components and developer core components.
+>>>* **Note**, it is assumed that there is no core component that has been revised or created with a Developer account. If your instance has undergone such action please contact Score developer team at hakju.oh@nist.gov.
+
+
 A command line example for localhost is as follows.
+
           ```$bash
           $ java -jar Score2.2.0-migration-program.jar --host=localhost --user=oagi --password={YOUR PASSWORD}
           -------------------------
@@ -42,11 +48,11 @@ A command line example for localhost is as follows.
           Update relative data...
           Completed.
           ```
-    * If Score v2.1.0 was upgraded from the previous release
+>>1.3 If Score v2.1.0 was upgraded from the previous release
 
-        * Only execute the database migration script [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7180876/mig_2.1.0_to_2.2.0.sql.zip).
+>>>* Only execute the database migration script [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7180876/mig_2.1.0_to_2.2.0.sql.zip).
 
-Upgrade the front end components
+2. Upgrade the front end components
 
 If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
 - `srt-web` image got updated to 2.2.0
