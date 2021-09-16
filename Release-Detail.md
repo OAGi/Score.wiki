@@ -29,7 +29,7 @@ There are two steps to 2.2.0 upgrade since there are database changes. Make sure
 * Make a backup data before upgrade database.
 * Upgrade the database. You should take down the application server to prevent any changes to the data during the upgrade.
     * If Score v2.1.0 was installed from the green field.
-        * Please execute [this java command line program](https://github.com/OAGi/Score/files/7179868/Score2.2.0-migration-program.jar.zip) before executing the database migration script - [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7179337/mig_2.1.0_to_2.2.0.sql.zip). It is needed to distinguish between end-user core components and developer core components.
+        * Please execute [this java command line program](https://github.com/OAGi/Score/files/7179868/Score2.2.0-migration-program.jar.zip) before executing the database migration script - [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7180876/mig_2.1.0_to_2.2.0.sql.zip). It is needed to distinguish between end-user core components and developer core components.
 
         * Note, it is assumed that there is no core component that has been revised or created with a Developer account. If your instance has undergone such action please contact Score developer team at hakju.oh@nist.gov.
 A command line example for localhost is as follows.
@@ -44,7 +44,7 @@ A command line example for localhost is as follows.
           ```
     * If Score v2.1.0 was upgraded from the previous release
 
-        * Only execute the database migration script [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7179337/mig_2.1.0_to_2.2.0.sql.zip).
+        * Only execute the database migration script [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7180876/mig_2.1.0_to_2.2.0.sql.zip).
 
 Upgrade the front end components
 
