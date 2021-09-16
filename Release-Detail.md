@@ -2,25 +2,7 @@ From latest to oldest.
 
 # 2.2.0
 
-
 This release contains not only new Score features and fixes but also the new OAGIS 10.7.2 release and Score DB schema update.
-You can apply both the DB schema changes required for Score 2.2.0 and OAGI 10.7.2 with one database script. (Make sure your Score version is 2.1.0, if not you should upgrade your Score version to 2.1.0 before executing this.)
-
-Please download the below database script and execute it to your Score database.
-[mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7179337/mig_2.1.0_to_2.2.0.sql.zip)
-
-*If Score v2.1.0 was installed from the green field. Please execute [this java command line program](https://github.com/OAGi/Score/files/7179868/Score2.2.0-migration-program.jar.zip) before executing the migration database script. It will distinguish between end-user core components and developer core components.
-A command line example for localhost is as follows.*  
-```$bash
-$ java -jar Score2.2.0-migration-program.jar --host=localhost --user=oagi --password={YOUR PASSWORD}
--------------------------
-Relocate User data.
--------------------------
-Relocate user data...
-Update relative data...
-Completed.
-```
-
 
 The main changes to the core component(CC) are as follows.
  - `Where Used` functionality has been added. You can immediately see which CCs a particular node is related to in the tree. [See details](https://github.com/OAGi/Score/issues/820)
@@ -32,6 +14,42 @@ The main changes on the BIE are as follows.
  - Deprecated CCs are shown as gray background in the BIE tree.  [See details](https://github.com/OAGi/Score/issues/1018)
 
 In addition, UI improvement and bug fixes have been added. Please see [2.2.0 milestone](https://github.com/OAGi/Score/milestone/13?closed=1) for more details.
+
+## Clean Score 2.2 installation via Docker
+
+Follow the [installation instruction here](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up).
+
+It is important to execute this [After installation script](https://github.com/OAGi/Score/files/7123236/migration_auto_increment_for_initial_data.sql.zip) right after the docker deployment before any use. This script is needed to  distinguish between core components created by users of the standard (in on-prem instances) and core components created by a standard body.
+
+In case you need help, here's the guide for [Connect to Score database](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data#1-connect-to-score-database).
+
+## Upgrade
+
+There are two steps to 2.2.0 upgrade since there are database changes. Make sure your current version is 2.1.0, if not perform upgrades in sequence of the Score releases.
+
+1. Upgrade the database. You should take down the application server to prevent any changes to the data during the upgrade.
+
+1.1. If Score v2.1.0 was installed from the green field.
+
+* Please execute [this java command line program](https://github.com/OAGi/Score/files/7179868/Score2.2.0-migration-program.jar.zip) before executing the database migration script - [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7179337/mig_2.1.0_to_2.2.0.sql.zip). It is needed to distinguish between end-user core components and developer core components.
+
+* Note, it is assumed that there is no core component that has been revised or created with a Developer account. If your instance has undergone such action please contact Score developer team at hakju.oh@nist.gov.
+
+A command line example for localhost is as follows.*  
+```$bash
+$ java -jar Score2.2.0-migration-program.jar --host=localhost --user=oagi --password={YOUR PASSWORD}
+-------------------------
+Relocate User data.
+-------------------------
+Relocate user data...
+Update relative data...
+Completed.
+```
+1.2. If Score v2.1.0 was upgraded from the previous release
+
+Only execute the database migration script [mig_2.1.0_to_2.2.0.sql.zip](https://github.com/OAGi/Score/files/7179337/mig_2.1.0_to_2.2.0.sql.zip).
+
+2. Upgrade the front end components
 
 If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
 - `srt-web` image got updated to 2.2.0
