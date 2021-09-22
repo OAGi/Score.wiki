@@ -28,7 +28,7 @@ services:
   frontend:
     image: oagi1docker/srt-web:2.2.0
     ports:
-      - 4200:80
+      - 4200:4200
     links:
       - backend
     environment:
