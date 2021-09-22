@@ -55,10 +55,16 @@ A command line example for localhost is as follows.
 2. Upgrade the front end components
 
 If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
+Note that `srt-web` image now exposes `4200` port instead of `80` for mitigating security concerns.
+
 - `srt-web` image got updated to 2.2.0
     ```diff
     -    image: oagi1docker/srt-web:2.1.0
+    -    ports:
+    -      - 4200:80
     +    image: oagi1docker/srt-web:2.2.0
+    +    ports:
+    +      - 4200:4200
     ```
 
 - `srt-http-gateway` image got updated to 2.2.0
