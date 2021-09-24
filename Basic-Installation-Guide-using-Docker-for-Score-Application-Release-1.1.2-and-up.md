@@ -52,6 +52,12 @@ services:
     depends_on:
       - db
       - redis
+    deploy:
+      resources:
+        limits:
+          memory: 4096M
+        reservations:
+          memory: 2048M
 
   db:
     image: oagi1docker/srt-repo:2.2.0
