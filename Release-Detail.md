@@ -71,6 +71,8 @@ Note that `srt-web` image now exposes `4200` port instead of `80` for mitigating
     -    image: oagi1docker/srt-http-gateway:2.1.0
     +    image: oagi1docker/srt-http-gateway:2.2.0
     ```
+
+  Also, `srt-http-gateway` container now has allocated 4G memory resources.
     ```diff
     -    depends_on:
     -      - db
