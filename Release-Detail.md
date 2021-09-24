@@ -27,8 +27,7 @@ In case you need help, here's the guide for [Connect to Score database](https://
 
 There are two steps to 2.2.0 upgrade since there are database changes. Make sure your current version is 2.1.0, if not perform upgrades in sequence of the Score releases.
 
-1. Upgrade the database. You should take down the application server to prevent any changes to the data during the upgrade. **Note**. You must NOT pull down the 2.2.0 srt-repo docker image.
-
+1. Upgrade the database. You should take down the application server to prevent any changes to the data during the upgrade. 
 >>1.1 Make a backup data before upgrade database.    
 
 >>1.2 If Score v2.1.0 was installed from the green field.
