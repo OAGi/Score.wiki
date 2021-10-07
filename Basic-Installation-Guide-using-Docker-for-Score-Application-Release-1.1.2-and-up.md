@@ -5,7 +5,7 @@ This guide is targeted at novice users who need basic deployment configuration.
 ## Prerequisites
 * To install Score using Docker, a user requires a [Docker Hub](https://hub.docker.com) account with permission to access [oagi1docker](https://hub.docker.com/u/oagi1docker) repositories.
 
-If the account does not have permission to access the repositories, this link [oagi1docker](https://hub.docker.com/u/oagi1docker) will not show any repository when it is opened. Please leave a message with your hub account name to request permission. (Jim's comment: Need to elaborate. Leave a message for whom? How?)
+If the account does not have permission to access the repositories, this link [oagi1docker](https://hub.docker.com/u/oagi1docker) will not show any repository when it is opened. Please email support@oagi.org to request permission. 
 
 * To install Score using Docker, the user needs to have [Docker CE (Community Edition)](https://docs.docker.com/install) installed on the computer in which they want to install Score.
 
