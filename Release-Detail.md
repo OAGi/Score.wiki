@@ -1,6 +1,6 @@
 From latest to oldest.
 
-# 2.2.0
+# 2.2.0: September 17, 2021
 
 This release contains not only new Score features and fixes but also the new OAGIS 10.7.2 release and Score DB schema update.
 
@@ -88,7 +88,7 @@ Note that `srt-web` image now exposes `4200` port instead of `80` for mitigating
     +          memory: 2048M
     ```
 
-# 2.1.0
+# 2.1.0: June 2,  2021
 
 Release detail - [2.1.0 milestone](https://github.com/OAGi/Score/milestone/60?closed=1)
 
@@ -232,7 +232,7 @@ Completed.
     ```
 
 
-# 2.0.0.4d
+# 2.0.0.4d: April 19, 2021
 
 This release fixes [bug in the OAGIS 10.7](https://github.com/OAGi/oagis/issues/332). See [2.0.0.4d milestone](https://github.com/OAGi/Score/milestone/61?closed=1) for details. Sales Lead Header Base ACC has two associations to the Party ASCCP - one in the CRM Header Base ACC and one in the Sales Lead Header Base ACC itself. To fix OAGIS 10.7, the Party ASCCP in the Sales Lead Header Base has to be removed from the database. This changes results in OAGIS release 10.7.0.1 that replaces OAGIS 10.7 in the Score database. 
 
@@ -306,8 +306,7 @@ You can checked in Score that the 10.7 branch has now been replaced with 10.7.0.
 If BIEs are returned to WIP because there are 2-1 cases, please make sure to change BIE to the original state after all the work is completed.
 
 
-# 2.0.0.3
-Released 03/09/2021
+# 2.0.0.3: March 9, 2021
 
 This patch release contains several bug-fixes, especially [generating invalid BIE expression in case of having multiple reused BIEs](https://github.com/OAGi/Score/issues/1101) and [missing 'version' and 'status' properties after copying BIE](https://github.com/OAGi/Score/issues/1102). See [2.0.0.3 milestone](https://github.com/OAGi/Score/milestone/59?closed=1) for details. There is no database change so there is no database update or data migration script. Consequently, only `oagidocker/srt-web` and `oagi1docker/srt-http-gateway` docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `2.0.0.3` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
 
@@ -323,8 +322,7 @@ This patch release contains several bug-fixes, especially [generating invalid BI
     +    image: oagi1docker/srt-http-gateway:2.0.0.3
     ```
 
-# 2.0.0.2
-Released 02/23/2021
+# 2.0.0.2: February 23, 2021
 
 This hotfix release fixes bugs related to CodeList in the BIE editing and BIE expression. For details check [closed issues in Milestone 2.0.0.2](https://github.com/OAGi/Score/milestone/58?closed=1). There is no database change so there is no database update or data migration script. Consequently, only `oagidocker/srt-web` and `oagi1docker/srt-http-gateway` docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `2.0.0.2` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
 
@@ -340,8 +338,7 @@ This hotfix release fixes bugs related to CodeList in the BIE editing and BIE ex
     +    image: oagi1docker/srt-http-gateway:2.0.0.2
     ```
 
-# 2.0.0.1
-Released 02/18/2021
+# 2.0.0.1: February 18, 2021
 
 This hotfix release fixes bugs related to BIE reuse in the BIE Uplifting and other minor bugs. For details check [closed issues in Milestone 2.0.0.1](https://github.com/OAGi/Score/milestone/57?closed=1). There is no database change so there is no database update or data migration script. Consequently, only `oagidocker/srt-web` and `oagi1docker/srt-http-gateway` docker image needs to be updated. The updated image has been uploaded to the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to the new image using the `2.0.0.1` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below.
 
@@ -357,8 +354,7 @@ This hotfix release fixes bugs related to BIE reuse in the BIE Uplifting and oth
     +    image: oagi1docker/srt-http-gateway:2.0.0.1
     ```
 
-# 2.0.0
-Released 02/01/2021
+# 2.0.0: Feb 1, 2021
 
 Score 2.0 is a major milestone. The whole [core component (CC) management functionality](https://github.com/OAGi/Score/issues/658) including  [code list management for end-users](https://github.com/OAGi/Score/issues/815), [release management](https://github.com/OAGi/Score/issues/802), and [namespace management](https://github.com/OAGi/Score/issues/800), has been added (or revamped) allowing for making a new/revised release of a standard. It is the first time that OAGIS standard, specifically release 10.7, was made on the Score tool. Some parts of CC management functionality are yet to be completed including [code list management for developers](https://github.com/OAGi/Score/issues/781), [agency ID list management](https://github.com/OAGi/Score/issues/7), [business data type management](https://github.com/OAGi/Score/issues/493), [module management](https://github.com/OAGi/Score/issues/801), and [CC serialization](https://github.com/OAGi/Score/issues/524). 
 
