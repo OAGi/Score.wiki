@@ -1,2 +1,0 @@
-* [test](www.yahoo.com)
-* 
