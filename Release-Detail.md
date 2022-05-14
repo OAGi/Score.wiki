@@ -1,5 +1,18 @@
 From latest to oldest.
 
+# 2.3.0: May 14, 2021
+
+This release contains several important changes ([DT Management](https://github.com/OAGi/Score/issues/493), [Agency ID List Management](https://github.com/OAGi/Score/issues/7), [Module Management](https://github.com/OAGi/Score/issues/801)), new features ([ACC Refactoring](https://github.com/OAGi/Score/issues/1193), [Seperating Admin role](https://github.com/OAGi/Score/issues/1274)), and bug fixes. 
+
+Please see [2.3.0 milestone](https://github.com/OAGi/Score/milestone/64?closed=1) for more details.
+
+## Clean installation via Docker
+Follow the [installation instruction here](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up).
+
+## Upgrade from 2.2.0
+Since Score 2.3.0 has DB schema changes, Score 2.2.0 user MUST upgrade DB schemas through the migration script [mig_2.2.0_to_2.3.0.zip](https://github.com/OAGi/Score/files/8693068/mig_2.2.0_to_2.3.0.zip) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
+
 # 2.2.0: September 17, 2021
 
 This release contains not only new Score features and fixes but also the new OAGIS 10.7.2 release and Score DB schema update.
