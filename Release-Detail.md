@@ -12,6 +12,40 @@ Follow the [installation instruction here](https://github.com/OAGi/Score/wiki/Ba
 ## Upgrade from 2.2.0
 Since Score 2.3.0 has DB schema changes, Score 2.2.0 user MUST upgrade DB schemas through the migration script [mig_2.2.0_to_2.3.0.zip](https://github.com/OAGi/Score/files/8771900/mig_2.2.0_to_2.3.0.zip) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
 
+### **Important Note**
+It reported a Score repo docker image upgrading issue, especially from v2.1. We made a change to make volume ownership to non-root privileges, and it causes a conflict. Here's an error message:
+```
+score-db-1        | 2022-06-27 13:05:37+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 5.7.38-1debian10 started.
+score-db-1        | 2022-06-27 13:05:38+00:00 [Note] [Entrypoint]: Initializing database files
+score-db-1        | mysqld: Can't create directory '/var/lib/mysql/' (Errcode: 17 - File exists)
+score-db-1        | 2022-06-27T13:05:38.242209Z 0 [Warning] TIMESTAMP with implicit DEFAULT value is deprecated. Please use --explicit_defaults_for_timestamp server option (see documentation for more details).
+score-db-1        | 2022-06-27T13:05:38.243438Z 0 [ERROR] Aborting
+score-db-1        | score-db-1 exited with code 1
+```
+
+If you have the same problem, first make a backup data. And clean up all docker containers and volumes using `docker-compose rm` and `docker volume prune` commands. The following is an example with these commands:
+
+```
+$ docker-compose rm
+? Going to remove score-frontend-1, score-backend-1, score-db-1, score-redis-1 Yes
+[+] Running 4/0
+ ⠿ Container score-redis-1     Removed                                                                                                 0.0s
+ ⠿ Container score-backend-1   Removed                                                                                                 0.1s
+ ⠿ Container score-frontend-1  Removed                                                                                                 0.0s
+ ⠿ Container score-db-1        Removed                                                                                                 0.0s
+
+$ docker volume prune
+WARNING! This will remove all local volumes not used by at least one container.
+Are you sure you want to continue? [y/N] y
+Deleted Volumes:
+score_db-volume
+score_redis-volume
+
+Total reclaimed space: 846.8MB
+```
+
+After that, run `docker-compose up -d` command and import a backup file to restore data.
+
 
 # 2.2.0: September 17, 2021
 
