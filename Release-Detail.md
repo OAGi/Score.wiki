@@ -1,6 +1,6 @@
 From latest to oldest.
 
-# 2.3.0: May 14, 2021
+# 2.3.0: May 14, 2022
 
 This release contains several important changes ([DT Management](https://github.com/OAGi/Score/issues/493), [Agency ID List Management](https://github.com/OAGi/Score/issues/7), [Module Management](https://github.com/OAGi/Score/issues/801)), new features ([ACC Refactoring](https://github.com/OAGi/Score/issues/1193), [Seperating Admin role](https://github.com/OAGi/Score/issues/1274)), and bug fixes. 
 
