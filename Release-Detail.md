@@ -12,7 +12,7 @@ Follow the [installation instruction here](https://github.com/OAGi/Score/wiki/Ba
 ## Upgrade from 2.2.0
 Since Score 2.3.0 has DB schema changes, Score 2.2.0 user MUST upgrade DB schemas through the migration script [mig_2.2.0_to_2.3.0.zip](https://github.com/OAGi/Score/files/8771900/mig_2.2.0_to_2.3.0.zip) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
 
-### **Important Note**
+### [Important Note] Score repo image upgrading issue
 It reported a Score repo docker image upgrading issue, especially from v2.1. We made a change to make volume ownership to non-root privileges, and it causes a conflict. Here's an error message:
 ```
 score-db-1        | 2022-06-27 13:05:37+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 5.7.38-1debian10 started.
