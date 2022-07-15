@@ -1,5 +1,16 @@
 From latest to oldest.
 
+# 2.3.1: Jul 15, 2022
+
+This is a patch release to fix [a critical bug](https://github.com/OAGi/Score/issues/1307) that admin end-users can't access 'Pending SSO' menu. Users who have not relied on OAuth2 identification providers, such as 'OpenID Connect', have no need to update this version. Another issue is to update docker images to fix critical vulnerabilities recently reported in the CVE. Thanks to [**@smorgan19**](https://github.com/smorgan19) for reporting this issue.
+
+Issues:
+- [#1293](https://github.com/OAGi/Score/issues/1293): Srt Repo Image 2.3.0 contains a critical vulnerability
+- [#1306](https://github.com/OAGi/Score/issues/1306): Redis image contains a critical vulnerability
+- [#1307](https://github.com/OAGi/Score/issues/1307): End User Admin accounts reverts back to the login page when Pending SSO page is selected
+
+Please see [2.3.1 milestone](https://github.com/OAGi/Score/milestone/66) for more details.
+
 # 2.3.0: May 14, 2022
 
 This release contains several important changes ([DT Management](https://github.com/OAGi/Score/issues/493), [Agency ID List Management](https://github.com/OAGi/Score/issues/7), [Module Management](https://github.com/OAGi/Score/issues/801)), new features ([ACC Refactoring](https://github.com/OAGi/Score/issues/1193), [Seperating Admin role](https://github.com/OAGi/Score/issues/1274)), and bug fixes. 
