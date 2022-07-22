@@ -9,7 +9,7 @@ Issues:
 - [#1306](https://github.com/OAGi/Score/issues/1306): Redis image contains a critical vulnerability
 - [#1307](https://github.com/OAGi/Score/issues/1307): End User Admin accounts reverts back to the login page when Pending SSO page is selected
 
-Please see [2.3.1 milestone](https://github.com/OAGi/Score/milestone/66) for more details.
+Please see [2.3.1 milestone](https://github.com/OAGi/Score/milestone/66?closed=1) for more details.
 
 # 2.3.0: May 14, 2022
 
