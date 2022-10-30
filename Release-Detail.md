@@ -1,5 +1,37 @@
 From latest to oldest.
 
+# 2.4.0: Oct 30, 2022
+
+## Upgrade from 2.3.0
+Score 2.4.0 has DB schema changes. Score 2.3 user MUST upgrade DB schemas through the migration script [mig_2.3.0_to_2.4.0.zip](https://github.com/OAGi/Score/files/9896942/mig_2.3.0_to_2.4.0.zip)
+ before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
+## Enhancements
+* Create Open Document Format expression capabilities to handle large volumes of data in Comma Separated Value (CSV) format as well as supporting needs of Small, Medium-sized Enterprises [#992](https://github.com/OAGi/Score/issues/992)
+* Create pop up message warning of specific property conflicts when re-assigning Base ACC to another ACC [#1024](https://github.com/OAGi/Score/issues/1024)
+* Show cardinality in the CC and BIE tree [#1045](https://github.com/OAGi/Score/issues/1045)
+* Modify OAS expression to use OAS extensions to hold the guid, eliminate guid from reference to have cleaner code generation [#1148](https://github.com/OAGi/Score/issues/1148)
+* Improve the real estate of the Code List UI [#1156](https://github.com/OAGi/Score/issues/1156)
+* Module Set Release (MSR) needs Name and Description fields [#1177](https://github.com/OAGi/Score/issues/1177)
+* Add number of files and directories on the Edit Module Set page [#1178](https://github.com/OAGi/Score/issues/1178)
+* Add the number of assigned CCs to the CC assignment page [#1179](https://github.com/OAGi/Score/issues/1179)
+* Change BIE pages to show DEN instead of just property term [#1188](https://github.com/OAGi/Score/issues/1188)
+* Duplication property check needs enhancement [#1192](https://github.com/OAGi/Score/issues/1192)
+* SCORE url link to support pointing to BIE's component/attribute level object [#1254](https://github.com/OAGi/Score/issues/1254)
+* Change labels 'OAGIS Developer' to 'Standard Developer' [#1288](https://github.com/OAGi/Score/issues/1288)
+* OpenAPI Expression issue: Eliminate duplicate schema object in OAS yaml when the same BIE is referenced [#1302](https://github.com/OAGi/Score/issues/1302)
+* Update Resource Path in OAS expression to include Business Context and Version [#1308](https://github.com/OAGi/Score/issues/1308)
+* Have 'Code Generation Friendly' feature become the default behavior and eliminate the {x} option from the UI [#1338](https://github.com/OAGi/Score/issues/1338)
+
+## Bug Fixes
+* Compare in history showed incorrect content [#1185](https://github.com/OAGi/Score/issues/1185)
+* Unable to uplift from 10.8 to 10.8.1 in v2.3 on oagiscore.net - infinite loop [#1291](https://github.com/OAGi/Score/issues/1291)
+* Code List name in BIE Expression doesn't properly show the value of the agency ID list value. [#1329](https://github.com/OAGi/Score/issues/1329)
+* OAGIS 10.8.3 Module Release cannot be exported by the new agency ID list revision. [#1330](https://github.com/OAGi/Score/issues/1330)
+* The value domains for CDTs show empty or null value. [#1337](https://github.com/OAGi/Score/issues/1337)
+
+Please see [2.4.0 milestone](https://github.com/OAGi/Score/milestone/65?closed=1) for more details.
+
 # 2.3.1: Jul 15, 2022
 
 This is a patch release to fix [a critical bug](https://github.com/OAGi/Score/issues/1307) that admin end-users can't access 'Pending SSO' menu. Users who have not relied on OAuth2 identification providers, such as 'OpenID Connect', have no need to update this version. Another issue is to update docker images to fix critical vulnerabilities recently reported in the CVE. Thanks to [**@smorgan19**](https://github.com/smorgan19) for reporting this issue.
