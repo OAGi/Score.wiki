@@ -19,6 +19,7 @@ Score 2.4.0 has DB schema changes. Score 2.3 user MUST upgrade DB schemas throug
 * Enhance algorithm to check for duplicate property when adding a new one [#1192](https://github.com/OAGi/Score/issues/1192)
 * Add the ability to get a url link pointing directly to BIE's component/attribute level object [#1254](https://github.com/OAGi/Score/issues/1254)
 * Change labels 'OAGIS Developer' to 'Standard Developer' [#1288](https://github.com/OAGi/Score/issues/1288)
+* Express identifier as id in JSON properties [#1301](https://github.com/OAGi/Score/issues/1301)
 * OpenAPI Expression issue: Eliminate duplicate schema object in OAS yaml when the same BIE is referenced [#1302](https://github.com/OAGi/Score/issues/1302)
 * Update Resource Path in OAS expression to include Business Context and Version [#1308](https://github.com/OAGi/Score/issues/1308)
 * Have 'Code Generation Friendly' feature become the default and only behavior and eliminate the non-code-gen option from the UI [#1338](https://github.com/OAGi/Score/issues/1338)
