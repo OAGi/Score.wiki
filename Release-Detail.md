@@ -1,5 +1,11 @@
 From latest to oldest.
 
+# 2.4.0.1: Dec 01, 2022
+This version is a patch release to fix [the reported bug](https://github.com/OAGi/Score/issues/1350). Score 2.4.0 users need to upgrade only the `srt-web` docker image tag from `2.4.0` to `2.4.0.1`.
+
+## Bug Fixes
+* Uplifting BIE needs warning message under verification when reused BIEs need to be mapped, and other potential issues [#1350](https://github.com/OAGi/Score/issues/1350)
+
 # 2.4.0: Oct 30, 2022
 
 ## Upgrade from 2.3.0
