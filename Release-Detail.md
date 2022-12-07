@@ -1,10 +1,11 @@
 From latest to oldest.
 
-# 2.4.0.1: Dec 01, 2022
-This version is a patch release to fix [the reported bug](https://github.com/OAGi/Score/issues/1350). Score 2.4.0 users need to upgrade only the `srt-web` docker image tag from `2.4.0` to `2.4.0.1`.
+# 2.4.0.1: Dec 07, 2022 (Updated)
+This version is a patch release to fix the reported bugs. Score 2.4.0 users need to upgrade the `srt-web` and `srt-http-gateway` docker image tags from `2.4.0` to `2.4.0.1`.
 
 ## Bug Fixes
 * Uplifting BIE needs warning message under verification when reused BIEs need to be mapped, and other potential issues [#1350](https://github.com/OAGi/Score/issues/1350)
+* Spring Security Core Critical Vulnerability in Http-Gateway Image [#1354](https://github.com/OAGi/Score/issues/1354)
 
 # 2.4.0: Oct 30, 2022
 
