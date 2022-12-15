@@ -36,7 +36,7 @@ services:
       - backend
 
   backend:
-    image: oagi1docker/srt-http-gateway:2.4.0
+    image: oagi1docker/srt-http-gateway:2.4.0.1
     ports:
       - 8080:8080
     links:
