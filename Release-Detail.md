@@ -1,5 +1,17 @@
 From latest to oldest.
 
+# 2.4.1: Feb 17, 2023
+This is a patch release included several enhancements in OpenAPI expression. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `2.4.1`.
+
+## Enhancements
+- [Add option to suppress root property to OpenAPI expression](https://github.com/OAGi/Score/issues/1317)
+- [OpenAPI template is missing operationId](https://github.com/OAGi/Score/issues/1341)
+- [Add Security Scheme capabilities to the OpenAPI template](https://github.com/OAGi/Score/issues/1351)
+
+## Bug Fixes
+- [BIE Expression → Open Document Spreadsheet fails for all types (ODS, FDOS, XLSX)](https://github.com/OAGi/Score/issues/1400)
+
+
 # 2.4.0.1: Dec 07, 2022 (Updated)
 This version is a patch release to fix the reported bugs. Score 2.4.0 users need to upgrade the `srt-web` and `srt-http-gateway` docker image tags from `2.4.0` to `2.4.0.1`.
 
