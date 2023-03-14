@@ -47,6 +47,7 @@ services:
       - DB_PORT=3306
       - REDIS_HOST=redis
       - REDIS_PORT=6379
+      - JAVA_OPTS="-Xmx4096m"
     depends_on:
       - db
       - redis
