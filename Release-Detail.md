@@ -1,5 +1,32 @@
 From latest to oldest.
 
+# 3.0.0: Mar 21, 2023
+
+This release includes several enhancements and bug fixes, including multi-tenancy, business term management, tagging, etc. Here are some of the key changes:
+
+## Enhancements
+
+* [#1346](https://github.com/OAGi/Score/issues/1346) Update database and BIE retrieval to support multi-tenancy
+* [#602](https://github.com/OAGi/Score/issues/602) Create Business Term capabilities map to BIE tables and relate to a data catalog
+* [#1047](https://github.com/OAGi/Score/issues/1047) Add a "OAGIS Entity" filter to CC VIew/Edit page and also ASCCP selection page for BIE creation
+* Upgrade Angular to 14.2.12 and Spring Boot to 3.0.4
+   - [#1333](https://github.com/OAGi/Score/issues/1333) Angular v14
+   - [#1425](https://github.com/OAGi/Score/issues/1425) Http-Gateway Image Contains 2 Critical Security Vulnerabilities
+
+## Bug Fixes
+
+* [#1353](https://github.com/OAGi/Score/issues/1353) Fail to update context scheme value that derived from the code list
+* [#1365](https://github.com/OAGi/Score/issues/1365) 'My recent BIEs' and 'My unused extensions in BIEs' panels in homepage doesn't show DEN
+* [#1393](https://github.com/OAGi/Score/issues/1393) If the code list is in Deleted state it should be displayed using Strikethrough font for the code list selection
+* [#1431](https://github.com/OAGi/Score/issues/1431) "Update" button unexpectedly disabled when editing BIE
+* [#1445](https://github.com/OAGi/Score/issues/1445) Nothing's happened during creating a new module set with 'default' option.
+
+Please see [Score 3.0 milestone](https://github.com/OAGi/Score/milestone/67?closed=1) for more details.
+
+## Upgrade from 2.4.x
+Score 2.4.x user MUST upgrade DB schemas through the migration script [mig_2.4.0_to_3.0.0.sql](https://github.com/OAGi/Score/blob/v3.0.0/score-repo/scripts/mig_2.4.0_to_3.0.0.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
+
 # 2.4.1: Feb 17, 2023
 This is a patch release included several enhancements in OpenAPI expression. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `2.4.1`.
 
