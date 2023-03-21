@@ -24,7 +24,7 @@ The simple approach to handle with multiple containers in the same context is to
 version: "3.0"
 services:
   frontend:
-    image: oagi1docker/srt-web:2.4.1
+    image: oagi1docker/srt-web:3.0.0
     ports:
       - 4200:4200
     links:
@@ -36,7 +36,7 @@ services:
       - backend
 
   backend:
-    image: oagi1docker/srt-http-gateway:2.4.1
+    image: oagi1docker/srt-http-gateway:3.0.0
     ports:
       - 8080:8080
     links:
@@ -54,12 +54,12 @@ services:
     deploy:
       resources:
         limits:
-          memory: 4096M
+          memory: 8192M
         reservations:
-          memory: 2048M
+          memory: 4096M
 
   db:
-    image: oagi1docker/srt-repo:2.4.0
+    image: oagi1docker/srt-repo:3.0.0
     ports:
       - 3306:3306
     volumes:
