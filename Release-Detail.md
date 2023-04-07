@@ -1,5 +1,21 @@
 From latest to oldest.
 
+# 3.0.1: Apr 7, 2023
+
+This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.1`.
+
+## Enhancements
+- [#1424 - Set Base ACC - make Conflicts a dialog box that forces me to either click OK or Copy to Clipboard](https://github.com/OAGi/Score/issues/1424)
+- [#1447 - Add validation function for the module set release](https://github.com/OAGi/Score/issues/1447)
+- [#1452 - Add 'Generate Migration Script' function](https://github.com/OAGi/Score/issues/1452)
+
+## Bug Fixes
+- [#1356 - Uplifting BIE feature is not uplifting attached Code lists](https://github.com/OAGi/Score/issues/1356)
+- [#1458 - Create Business Term: cannot paste the full length of a URI](https://github.com/OAGi/Score/issues/1458)
+- [#1460 - XML schema generated via Module Set Release should use 'import' if the reference has a different namespace](https://github.com/OAGi/Score/issues/1460)
+- [#1464 - Long Definitions for Business Terms mark through the Updated On Column](https://github.com/OAGi/Score/issues/1464)
+
+
 # 3.0.0: Mar 21, 2023
 
 This release includes several enhancements and bug fixes, including multi-tenancy, business term management, tagging, etc. Here are some of the key changes:
