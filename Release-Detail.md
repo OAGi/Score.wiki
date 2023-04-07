@@ -8,6 +8,7 @@ This is a patch release included several enhancements and bug fixes. If you are 
 - [#1424 - Set Base ACC - make Conflicts a dialog box that forces me to either click OK or Copy to Clipboard](https://github.com/OAGi/Score/issues/1424)
 - [#1447 - Add validation function for the module set release](https://github.com/OAGi/Score/issues/1447)
 - [#1452 - Add 'Generate Migration Script' function](https://github.com/OAGi/Score/issues/1452)
+- 'Stand-alone' export in XML schema format - Related to [#1311 - Add capability to for stand-alone export in JSON schema format](https://github.com/OAGi/Score/issues/1311)
 
 ## Bug Fixes
 - [#1356 - Uplifting BIE feature is not uplifting attached Code lists](https://github.com/OAGi/Score/issues/1356)
