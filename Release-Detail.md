@@ -1,5 +1,19 @@
 From latest to oldest.
 
+# 3.0.2: Apr 28, 2023
+
+This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.2`.
+
+## Enhancements
+- [#1469 - Allow BCCs referencing BCCPs based on Open Identifier to be selected as an integer (override feature)](https://github.com/OAGi/Score/issues/1469)
+- [#1472 - Change the prefix "oagis-id-" with "_" for the "id" attribute in XML schema](https://github.com/OAGi/Score/issues/1472)
+- [#1473 - Allow mass status update of BIEs from WIP -> QA -> Production similar to Core Components](https://github.com/OAGi/Score/issues/1473)
+
+## Bug fixes
+- [#1470 - Generated migration script does not contain *_manifest_tag records.](https://github.com/OAGi/Score/issues/1470)
+- [#1471 - "413 Request Entity Too Large" Response during BIE updating.](https://github.com/OAGi/Score/issues/1471)
+- [#1476 - Confirm Verb tagged as Noun](https://github.com/OAGi/Score/issues/1476)
+
 # 3.0.1: Apr 7, 2023
 
 This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.1`.
