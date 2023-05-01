@@ -2,7 +2,7 @@ From latest to oldest.
 
 # 3.0.2: Apr 28, 2023
 
-This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.2`.
+This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.2` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 ## Enhancements
 - [#1469 - Allow BCCs referencing BCCPs based on Open Identifier to be selected as an integer (override feature)](https://github.com/OAGi/Score/issues/1469)
