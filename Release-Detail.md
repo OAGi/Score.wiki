@@ -4,6 +4,8 @@ From latest to oldest.
 
 This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.2` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
+* Note: the `srt-repo` image has been updated to `3.0.2` to keep up with the base image of the `srt-repo` image, MySQL, which has been updated from 5.7.41 to 5.7.42. Please consider updating the version of the `srt-repo`.
+
 ## Enhancements
 - [#1469 - Allow BCCs referencing BCCPs based on Open Identifier to be selected as an integer (override feature)](https://github.com/OAGi/Score/issues/1469)
 - [#1472 - Change the prefix "oagis-id-" with "_" for the "id" attribute in XML schema](https://github.com/OAGi/Score/issues/1472)
