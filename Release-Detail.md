@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 3.0.3: May 18, 2023
+
+This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.3` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Enhancements
+- [#1481 - OpenAPI Expression - Enable reusable global schema when a BIE references a reusable BIE](https://github.com/OAGi/Score/issues/1481)
+- [#1482 - Feature Request: Retain Enabled Properties, including their primitives, cardinality, and context definitions of a reused BIE when user disables its reuse](https://github.com/OAGi/Score/issues/1482)
+- [#1483 - OpenAPI Expression - When expressing an array, make the inner object a global property, and have the array reference that property](https://github.com/OAGi/Score/issues/1483)
+- [#1484 - Use of Pattern keyword for date related primitives.](https://github.com/OAGi/Score/issues/1484)
+- [#1491 - Use a different background color for each role.](https://github.com/OAGi/Score/issues/1491)
+- [#1494 - Add a "Components" tab to the home screen dashboard for displaying Component related work](https://github.com/OAGi/Score/issues/1494)
+- [#1495 - Add control-S/command-S hotkey functionality for saving when on the BIE edit screen and component edit screen](https://github.com/OAGi/Score/issues/1495)
+
+## Bug fixes
+- [#1486 - Removing a Reused BIE at Lower Level removes a higher level reference to a different reused](https://github.com/OAGi/Score/issues/1486)
+- [#1488 - Cannot update the description of a Context Schema Value](https://github.com/OAGi/Score/issues/1488)
+
 # 3.0.2: Apr 28, 2023
 
 This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.2` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
