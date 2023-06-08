@@ -1,5 +1,20 @@
 From latest to oldest.
 
+# 3.0.4: Jun 7, 2023
+
+This is a patch release included changing a logo, updating BCCP DENs, and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.4` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Enhancements
+- [#1505 - Logo changed](https://github.com/OAGi/Score/issues/1505)
+- [#1506 - Change the structure of the BCCP DEN with the DT DEN](https://github.com/OAGi/Score/issues/1506)
+
+## Bug fixes
+- [#1483 - OpenAPI Expression - When expressing an array, make the inner object a global property, and have the array reference that property](https://github.com/OAGi/Score/issues/1483)
+- [#1383 - missing format check for the external csv file upload](https://github.com/OAGi/Score/issues/1383)
+- [#1501 - Definition should not be overwritten in the derived BDT if it was changed earlier](https://github.com/OAGi/Score/issues/1501)
+- [#1504 - Revision number is reset to 1 after the SC is removed](https://github.com/OAGi/Score/issues/1504)
+
+
 # 3.0.3: May 18, 2023
 
 This is a patch release included several enhancements and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.3` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
