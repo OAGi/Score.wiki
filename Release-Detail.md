@@ -1,5 +1,18 @@
 From latest to oldest.
 
+# 3.1.0: Aug 27, 2023
+
+This release includes several enhancements and bug fixes, including 'Convert Database to MariaDB', addition of AVSC/AVRO as an Expressable schema format , etc. Here are some of the key changes:
+
+## Enhancements
+- [#1526 - Convert Database to MariaDB](https://github.com/OAGi/Score/issues/1526)
+- [#1500 - Addition of AVSC/AVRO as an Expressable Schema Format](https://github.com/OAGi/Score/issues/1500)
+- [#1520 - View BIE - Search BIEs across any Branch](https://github.com/OAGi/Score/issues/1520)
+
+## Bug fixes
+- [#1538 - Error expressing JSON Schema in demo.oagiscore.ent](https://github.com/OAGi/Score/issues/1538)
+- [#1536 - Cannot change the BDT of Value BCCP](https://github.com/OAGi/Score/issues/1536)
+
 # 3.0.4: Jun 7, 2023
 
 This is a patch release included changing a logo, updating BCCP DENs, and bug fixes. If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.0.4` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
