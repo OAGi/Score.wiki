@@ -2,6 +2,8 @@ From latest to oldest.
 
 # 3.1.0: Aug 27, 2023
 
+Please see the [upgrade instruction](https://github.com/OAGi/Score/wiki/Score-release-upgrade-instruction)
+
 This release includes several enhancements and bug fixes, including 'Convert Database to MariaDB', addition of AVSC/AVRO as an Expressable schema format , etc. Here are some of the key changes:
 
 ## Enhancements
