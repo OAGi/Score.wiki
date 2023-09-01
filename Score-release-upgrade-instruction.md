@@ -1,4 +1,4 @@
-	#How to upgrade from Score 3.0.x to 3.1.0
+# How to upgrade from Score 3.0.x to 3.1.0
 
         1. Make a backup data from your instance using MySQL Workbench or other third-party database management tools. 
 
