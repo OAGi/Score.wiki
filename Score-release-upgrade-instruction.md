@@ -5,10 +5,10 @@
 2. Stop docker-compose instances using the 'docker-compose down' command
 
 3. Delete existing volumes to clean data.
-   3.1. In order to find the docker DB volume, run the following command:
-			docker volume ls | grep db-volume | awk '{print $2;}'
-   3.2. Remove the volume
-			docker volume rm {volume_name}
+        In order to find the docker DB volume, run the following command:
+	    docker volume ls | grep db-volume | awk '{print $2;}'
+        Remove the volume
+	    docker volume rm {volume_name}
 
 4. Update the tag in docker-compose.yml from 3.0.x to 3.1.0
 
