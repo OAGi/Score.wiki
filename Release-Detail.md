@@ -1,10 +1,30 @@
 From latest to oldest.
 
+# 3.1.1: Oct 13, 2023
+This release contains several bug fixes and small enhancements. Here is a list of changes:
+
+## Enhancements
+- [#1524 - New User Banner or Help Area on the Login Page](https://github.com/OAGi/Score/issues/1524)
+- [#1529 - Add 'Find Reuses' menu option in View/Edit BIE popup menu](https://github.com/OAGi/Score/issues/1529)
+- [#1535 - Update Score logo to connectCenter logo for tenant.oagiscore.net](https://github.com/OAGi/Score/issues/1535)
+- [#1537 - Update the Score favicon to the new connect favicon](https://github.com/OAGi/Score/issues/1537)
+
+## Bug fixes
+- [#1506 - Change the structure of the BCCP DEN with the DT DEN](https://github.com/OAGi/Score/issues/1506)
+- [#1543 - AVSC schema generates an invalid schema when a component has no children attributes](https://github.com/OAGi/Score/issues/1543)
+- [#1546 - Error when updating BIE with new code lists](https://github.com/OAGi/Score/issues/1546)
+- [#1551 - Validation 500 error when running module set release validation](https://github.com/OAGi/Score/issues/1551)
+- [#1552 - Revised core components in WIP state will produce a bug in creating release draft process](https://github.com/OAGi/Score/issues/1552)
+
+Please see [Score 3.1.1 milestone](https://github.com/OAGi/Score/milestone/78?closed=1) for more details.
+
+If you are running Score on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.1.1` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
 # 3.1.0: Aug 27, 2023
 
 Please see the [upgrade instruction](https://github.com/OAGi/Score/wiki/Score-release-upgrade-instruction)
 
-This release includes several enhancements and bug fixes, including 'Convert Database to MariaDB', addition of AVSC/AVRO as an Expressable schema format , etc. Here are some of the key changes:
+This release includes several enhancements and bug fixes, including 'Convert Database to MariaDB', addition of AVSC/AVRO as an Expressable schema format, etc. Here are some of the key changes:
 
 ## Enhancements
 - [#1526 - Convert Database to MariaDB](https://github.com/OAGi/Score/issues/1526)
