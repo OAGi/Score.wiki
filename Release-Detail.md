@@ -1,5 +1,11 @@
 From latest to oldest.
 
+# 3.1.2: Oct 27, 2023
+This is a patch release to fix a module set release validation failure for connectSpec 10.10.1. If you are running connectCenter on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.1.2` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Bug fixes
+- [#1551 - Validation 500 error when running module set release validation](https://github.com/OAGi/Score/issues/1551)
+
 # 3.1.1: Oct 13, 2023
 This release contains several bug fixes and small enhancements. Here is a list of changes:
 
