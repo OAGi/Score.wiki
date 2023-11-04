@@ -4,9 +4,9 @@ From latest to oldest.
 This release includes several enhancements, including addition of the 'OpenAPI Document' menu to manage merged OpenAPI expressions, moving `den` columns from CC history tables to CC manifest tables, etc. Here are some of the key changes:
 
 ## Enhancements
-- [#1221 - REST API support for SCORE to access/update its contents (BIE, Schema, CC, OAGIS spec) to support tool integration and automation](https://github.com/OAGi/Score/issues/1221)
+- [#1221 - REST API support for SCORE to access/update its contents (BIE, Schema, CC, OAGIS spec) to support tool integration and automation](https://github.com/OAGi/Score/issues/1221) (Special thanks to [@lmkennethburnett](https://github.com/lmkennethburnett))
 - [#1298 - Enable Deprecation of a property on a BIE for OpenAPI support](https://github.com/OAGi/Score/issues/1298)
-- [#1492 - Consider an interim approach to generate and merge multiple OpenAPI YML files into one file](https://github.com/OAGi/Score/issues/1492)
+- [#1492 - Consider an interim approach to generate and merge multiple OpenAPI YML files into one file](https://github.com/OAGi/Score/issues/1492) (Special thanks to [@dubnemo](https://github.com/dubnemo) and [@bingqi2045](https://github.com/bingqi2045))
 - [#1553 - Provide ability to delete multiple notification messages](https://github.com/OAGi/Score/issues/1553)
 - [#1558 - Update connectCenter colors to better reflect our brand color template](https://github.com/OAGi/Score/issues/1558)
 - [#1562 - Move den field from CC tables to CC_manifest tables](https://github.com/OAGi/Score/issues/1562)
