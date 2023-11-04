@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 3.2.0: Nov 3, 2023
+This release includes several enhancements, including addition of the 'OpenAPI Document' menu to manage merged OpenAPI expressions, moving `den` columns from CC history tables to CC manifest tables, etc. Here are some of the key changes:
+
+## Enhancements
+- [#1221 - REST API support for SCORE to access/update its contents (BIE, Schema, CC, OAGIS spec) to support tool integration and automation](https://github.com/OAGi/Score/issues/1221)
+- [#1298 - Enable Deprecation of a property on a BIE for OpenAPI support](https://github.com/OAGi/Score/issues/1298)
+- [#1492 - Consider an interim approach to generate and merge multiple OpenAPI YML files into one file](https://github.com/OAGi/Score/issues/1492)
+- [#1553 - Provide ability to delete multiple notification messages](https://github.com/OAGi/Score/issues/1553)
+- [#1558 - Update connectCenter colors to better reflect our brand color template](https://github.com/OAGi/Score/issues/1558)
+- [#1562 - Move den field from CC tables to CC_manifest tables](https://github.com/OAGi/Score/issues/1562)
+
+If you are running connectCenter on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general), [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general), and [`srt-repo`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.2.0` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Upgrade from 3.1.x
+Score 3.1.x user MUST upgrade DB schemas through the migration script [mig_3.1.0_to_3.2.0.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.1.0_to_3.2.0.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
+
 # 3.1.2: Oct 27, 2023
 This is a patch release to fix a module set release validation failure for connectSpec 10.10.1. If you are running connectCenter on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.1.2` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
