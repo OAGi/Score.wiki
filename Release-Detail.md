@@ -9,6 +9,7 @@ This patch release includes several enhancements, including a variety of changes
 - [#1519 - Update BIE root view to include Open API options](https://github.com/OAGi/Score/issues/1519)
 - [#1569 - When Deleting a BIE, check to see if the BIE is referenced in an OpenAPI document](https://github.com/OAGi/Score/issues/1569)
 - [#1570 - Add BIE Release to Edit OpenAPI Document view](https://github.com/OAGi/Score/issues/1570)
+- [#1571 - OpenAPI Document Generated YML - PATCH request and response are swapped](https://github.com/OAGi/Score/issues/1571)
 - [#1574 - Refined custom x-oagis-* properties move to the BIE level, add x-oagis-bie-uri](https://github.com/OAGi/Score/issues/1574)
 - [#1584 - Http Gateway Image is showing 2 critical vulnerabilities associated with CVE-2023-28531 and CVE-2023-45853](https://github.com/OAGi/Score/issues/1584)
 
