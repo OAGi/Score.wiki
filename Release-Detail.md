@@ -18,6 +18,7 @@ This patch release includes several enhancements, including a variety of changes
 
 If you are running connectCenter on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.2.1` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
+In addition, the [`external-api`](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api/general) module is now available. To use it, please read [this guide](https://github.com/OAGi/Score/wiki/How-to-set-up-the-external%E2%80%90api-module-in-docker%E2%80%90compose.yaml) on setting it up in your current docker-compose.yaml configuration.
 
 # 3.2.0: Nov 3, 2023
 This release includes several enhancements, including addition of the 'OpenAPI Document' menu to manage merged OpenAPI expressions, moving `den` columns from CC history tables to CC manifest tables, etc. Here are some of the key changes:
