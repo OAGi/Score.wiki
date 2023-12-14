@@ -2,7 +2,7 @@ From latest to oldest.
 
 # 3.2.1: Dec 13, 2023
 
-This patch release includes several enhancements, including a variety of changes related to Open API documents and addressing critical security concerns. Here is a list of issues in this milestone:
+This patch release includes several enhancements, including a variety of changes related to Open API documents (thanks to [@dubnemo](https://github.com/dubnemo)) and addressing critical security concerns (thanks to [@smorgan19](https://github.com/smorgan19)). Here is a list of issues in this milestone:
 
 ## Enhancements
 - [#1193 - Refactor a property to a based ACC](https://github.com/OAGi/Score/issues/1193)
