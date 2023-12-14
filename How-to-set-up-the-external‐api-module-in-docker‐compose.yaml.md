@@ -1,6 +1,6 @@
-The [external-api Docker image](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api) is a module that provides additional programming interfaces for accessing refined core component information. This guide illustrates how to set it up on a system already configured with a docker-compose.yaml. The system should be connected to an OpenID Connect (OIDC) provider, which provides the JSON Web Key (JWK) endpoint for user authentication. This guide assumes that the system has already connected to the OIDC provider and that connectCenter has been deployed using the docker-compose.yaml in the [installation guide](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment).
+The [external-api Docker image](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api) is a module that provides additional programming interfaces for accessing refined core component information. This guide illustrates how to set it up on a system already configured with a docker-compose.yaml. The system should be connected to an OpenID Connect (OIDC) provider, which provides the JSON Web Key (JWK) endpoint for user authentication. For information on connecting to OIDC, please refer to [the OIDC setup guide](https://github.com/OAGi/Score/wiki/How-to-set-up-OpenID-Connect-Provider-configuration-in-Score) before proceeding.
 
-Deploying the external-api module requires defining a new service `external-api` for it in the docker-compose.yaml and providing the `RS_JWK_SET_URI` property to the gateway module. The following is an example docker-compose.yaml file demonstrating the external-api module settings:
+This guide assumes that the system has already connected to the OIDC provider and that connectCenter has been deployed using the docker-compose.yaml in the [installation guide](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment). Deploying the external-api module requires defining a new service `external-api` in the docker-compose.yaml and providing the `RS_JWK_SET_URI` property to the gateway module. The following is an example docker-compose.yaml file demonstrating the external-api module settings:
 
 ```diff
 version: "3.0"
@@ -69,7 +69,7 @@ volumes:
   redis-volume:
 ```
 
-where the `RS_JWK_SET_URI` will correspond to your OIDC provider's "jwks_uri" configuration. You can obtain this URI using the [OpenID Connect Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html), where an OpenID server publishes its metadata at a well-known URL, typically
+where the `RS_JWK_SET_URI` will correspond to your OIDC provider's "jwks_uri" configuration. You can obtain this URI using the [OIDC Discovery](https://openid.net/specs/openid-connect-discovery-1_0.html), where an OpenID server publishes its metadata at a well-known URL, typically
 
 ```
 https://auth.<mycompany>.com/.well-known/openid-configuration
