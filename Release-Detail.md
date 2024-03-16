@@ -1,5 +1,31 @@
 From latest to oldest.
 
+# 3.2.2: Mar 15, 2024
+
+This patch release includes several enhancements, such as updating the OpenAPI document expression and administrative features. Below is a list of issues in this milestone:
+
+## Enhancements
+- [#1576 - Admin capability to transfer WIP BIEs owned by any users](https://github.com/OAGi/Score/issues/1576)
+- [#1577 - Ability to disassociate SSO with an account or to merge to account together](https://github.com/OAGi/Score/issues/1577)
+- [#1597 - BIE's GUID should use a Top-Level ASBIEP's GUID](https://github.com/OAGi/Score/issues/1597)
+- [#1602 - AVSC schemas are generating with invalid integer field](https://github.com/OAGi/Score/issues/1602)
+- [#1603 - OpenAPI - refine naming convention and check for duplicate topLevelBIE by id](https://github.com/OAGi/Score/issues/1603)
+- [#1604 - Reducing the amount of steps need to edit a nested reused bie](https://github.com/OAGi/Score/issues/1604)
+
+## Bug fixes
+- [#1587 - BIE Editability Restriction When EUACC is WIP and EUASCCP is Production](https://github.com/OAGi/Score/issues/1587)
+- [#1588 - OpenAPI Document list not displaying properly in Chromium - previously worked fine.](https://github.com/OAGi/Score/issues/1588)
+- [#1589 - OpenAPI document - insert into oas_resource_tag when updating BIE](https://github.com/OAGi/Score/issues/1589)
+- [#1590 - OpenAPI document, suppressing root property no longer working](https://github.com/OAGi/Score/issues/1590)
+- [#1591 - OpenAPI generated expression: Extra schemas created, two unused, same referenced BIE should not have be duplicated but set as global property](https://github.com/OAGi/Score/issues/1591)
+- [#1592 - BIE referenced but not expressed in OpenAPI document](https://github.com/OAGi/Score/issues/1592)
+- [#1601 - No longer can discard an OpenAPI document - Discard's forbidden! The OpenAPI Doc is used.](https://github.com/OAGi/Score/issues/1601)
+
+If you are running connectCenter on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.2.2` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+In addition, the [`external-api`](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api/general) module is now available. To use it, please read [this guide](https://github.com/OAGi/Score/wiki/How-to-set-up-the-external%E2%80%90api-module-in-docker%E2%80%90compose.yaml) on setting it up in your current docker-compose.yaml configuration.
+
+
 # 3.2.1: Dec 13, 2023
 
 This patch release includes several enhancements, including a variety of changes related to Open API documents (thanks to [@dubnemo](https://github.com/dubnemo)) and addressing critical security concerns (thanks to [@smorgan19](https://github.com/smorgan19)). Here is a list of issues in this milestone:
