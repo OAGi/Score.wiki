@@ -21,9 +21,9 @@ This patch release includes several enhancements, such as updating the OpenAPI d
 - [#1592 - BIE referenced but not expressed in OpenAPI document](https://github.com/OAGi/Score/issues/1592)
 - [#1601 - No longer can discard an OpenAPI document - Discard's forbidden! The OpenAPI Doc is used.](https://github.com/OAGi/Score/issues/1601)
 
-If you are running connectCenter on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.2.2` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.2.2 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)). Additionally, the [`srt-repo`](https://hub.docker.com/repository/docker/oagi1docker/srt-repo/general) image has also been updated to version 3.2.2 to patch MariaDB to version 11.0.5. You can optionally choose to use this image.
 
-In addition, the [`external-api`](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api/general) module is now available. To use it, please read [this guide](https://github.com/OAGi/Score/wiki/How-to-set-up-the-external%E2%80%90api-module-in-docker%E2%80%90compose.yaml) on setting it up in your current docker-compose.yaml configuration.
+Furthermore, the [`external-api`](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api/general) module is now available. To integrate it, please refer to [this guide](https://github.com/OAGi/Score/wiki/How-to-set-up-the-external%E2%80%90api-module-in-docker%E2%80%90compose.yaml) for configuring it in your current docker-compose.yaml configuration.
 
 
 # 3.2.1: Dec 13, 2023
@@ -42,7 +42,7 @@ This patch release includes several enhancements, including a variety of changes
 ## Bug fix
 - [#1579 - Releases Details What's Changed Feature/Button available for End User Accounts](https://github.com/OAGi/Score/issues/1579)
 
-If you are running connectCenter on the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.2.1` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running connectCenter in the docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) docker image tags to `3.2.1` (Example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 In addition, the [`external-api`](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api/general) module is now available. To use it, please read [this guide](https://github.com/OAGi/Score/wiki/How-to-set-up-the-external%E2%80%90api-module-in-docker%E2%80%90compose.yaml) on setting it up in your current docker-compose.yaml configuration.
 
