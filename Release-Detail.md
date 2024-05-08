@@ -1,5 +1,21 @@
 From latest to oldest.
 
+# 3.3.0: May 8, 2024
+
+## New Features / Enhancements
+- [#1603 - OpenAPI - refine naming convention and check for duplicate topLevelBIE by id](https://github.com/OAGi/Score/issues/1603)
+- [#1615 - BIE Package](https://github.com/OAGi/Score/issues/1615)
+- [#1617 - Version Info no longer appearing in BIE expression (.XSD)](https://github.com/OAGi/Score/issues/1617)
+- [#1618 - Ability to Add/Remove Business Contexts from Production BIEs.](https://github.com/OAGi/Score/issues/1618)
+- [#1619 - Validate for multi-level extension existence during component creation](https://github.com/OAGi/Score/issues/1619)
+- [#1620 - Duplication property term check](https://github.com/OAGi/Score/issues/1620)
+
+If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.0 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Upgrade from 3.2.x
+connectCenter 3.2.x user MUST upgrade DB schemas through the migration script [mig_3.2.0_to_3.3.0.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.2.0_to_3.3.0.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
+
 # 3.2.2: Mar 15, 2024
 
 This patch release includes several enhancements, such as updating the OpenAPI document expression and administrative features. Below is a list of issues in this milestone:
