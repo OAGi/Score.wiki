@@ -1,22 +1,28 @@
 # How to upgrade from Score 3.0.x to 3.1.0
 
-1. Make a backup data from your instance using MySQL Workbench or other third-party database management tools.  Ensure that is downloaded from your Docker srt-repo image, if you using docker exec command for the backup.
+1. Score 3.0.x user MUST upgrade DB schemas through the migration script [mig_3.0.4_to_3.1.0.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.0.4_to_3.1.0.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
 
-2. Stop docker-compose instances using the 'docker-compose down' command
+2. Make a backup of your data from your instance using MySQL Workbench or other third-party database management tools. Ensure that it is downloaded from your Docker `srt-repo` image, if you are using the `docker exec` command for the backup.
 
-3. Delete existing volumes to clean data.
+3. Stop docker-compose instances using the `docker-compose down` command.
+
+4. Delete existing volumes to clean data.
      -  In order to find the docker DB volume, run the following command:
-	    docker volume ls | grep db-volume | awk '{print $2;}'
+        ```bash
+        docker volume ls | grep db-volume | awk '{print $2;}'
+        ```	    
      -  Remove the volume
-	    docker volume rm {volume_name}
+        ```bash
+        docker volume rm {volume_name}
+        ```
 
-4. Update the tag in docker-compose.yml from 3.0.x to 3.1.0
+5. Update the tag in `docker-compose.yml` from 3.0.x to 3.1.0.
 
-5. Run docker-compose instances using the 'docker-compose up -d' commands
+6. Run docker-compose instances using the `docker-compose up -d` command.
 
-6. After a few minutes, it will initiate, and import a backup data to the instance
+7. After a few minutes, the instance will initiate. Import the backup data to the instance.
 
-7. Run the following 'post process' script to make all DB tables have the 1B+ ID numbers.
+8. Run the following 'post-process' script to ensure all DB tables have the 1B+ ID numbers.
 
 ```sql
 -- Post processes --
