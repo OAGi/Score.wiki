@@ -1,6 +1,6 @@
 # How to upgrade from Score 3.0.x to 3.1.0
 
-1. Make a backup data from your instance using MySQL Workbench or other third-party database management tools. 
+1. Make a backup data from your instance using MySQL Workbench or other third-party database management tools.  Ensure that is downloaded from your Docker srt-repo image, if you using docker exec command for the backup.
 
 2. Stop docker-compose instances using the 'docker-compose down' command
 
