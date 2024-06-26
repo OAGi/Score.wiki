@@ -56,7 +56,7 @@ services:
         limits:
           memory: 8192M
         reservations:
-          memory: 4096M
+          memory: 8192M
 
   db:
     image: oagi1docker/srt-repo:3.3.0
