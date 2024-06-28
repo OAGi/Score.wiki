@@ -1,5 +1,21 @@
 From latest to oldest.
 
+# 3.3.1: Jun 27, 2024
+
+This patch release includes several enhancements and bug fixes as described below.
+
+## Enhancements
+- [#1616 - Linking Existing Accounts option for SSO missing developer accounts in the list](https://github.com/OAGi/Score/issues/1616)
+- [#1625 - Nice to Have - Business Context is not used to Filter BIEs to Copy - Pre-populate ask](https://github.com/OAGi/Score/issues/1625)
+- [#1626 - prepopulate definition on new component](https://github.com/OAGi/Score/issues/1626)
+
+## Bug fixes
+- [#1622 - Transfer Ownership UI Issue, if you click on a username in the transfer ownership list it shows a not-found works message.](https://github.com/OAGi/Score/issues/1622)
+- [#1623 - BIE Uplifting Issue: Users unable to uplift BIE's that the user owns, but can uplift other users BIEs](https://github.com/OAGi/Score/issues/1623)
+- [#1624 - Unable to reuse BIE as a common response body for OpenAPI document](https://github.com/OAGi/Score/issues/1624)
+
+If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
 # 3.3.0: May 8, 2024
 
 ## New Features / Enhancements
