@@ -1,6 +1,17 @@
 From latest to oldest.
 
-# 3.3.1: Jun 27, 2024
+# 3.3.2: Aug 9, 2024
+
+This release includes a patch to fix the following issues:
+
+## Bug fix
+- [#1630 Annotation is appearing twice in expressed xsd bies](https://github.com/OAGi/Score/issues/1630])
+
+Accordingly, the previous version 3.3.1 is deprecated, and we strongly recommend upgrading to 3.3.2 if you are currently using it.
+
+If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.2 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+# 3.3.1: Jun 27, 2024 (Deprecated)
 
 This patch release includes several enhancements and bug fixes as described below.
 
