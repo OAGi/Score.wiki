@@ -1,5 +1,21 @@
 From latest to oldest.
 
+# 3.3.3: Nov 6, 2024
+
+This release includes improvements related to [UI enhancements](https://oagi.atlassian.net/l/cp/51bZ4iyy) as well as some bug fixes. Here is the list of related issues.
+
+## Enhancements
+- [#1636 - Add a "copy to clipboard" button on the BIE screen](https://github.com/OAGi/Score/issues/1636)
+- [#1637 - Add model browser view](https://github.com/OAGi/Score/issues/1637)
+- [#1639 - Add simplified search option](https://github.com/OAGi/Score/issues/1639)
+- [#1640 - Add simplified search-results view](https://github.com/OAGi/Score/issues/1640)
+
+## Bug fix
+- [#1642 - Cannot delete multiple selected Context Schemes.](https://github.com/OAGi/Score/issues/1642)
+
+If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.3 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+
 # 3.3.2: Aug 9, 2024
 
 This release includes a patch to fix the following issues:
