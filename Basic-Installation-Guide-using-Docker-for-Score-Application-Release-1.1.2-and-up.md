@@ -77,7 +77,9 @@ volumes:
   redis-volume:
 ```
 
-Using a text editor, create a file named `docker-compose.yml` with the content above. Start your [Docker Engine](https://www.docker.com/products/container-runtime). Change directory to where your yml file is. From that directory, start up the application by executing `docker-compose up` command.
+Using a text editor, create a file named `docker-compose.yml` with the content above. Start your [Docker Engine](https://www.docker.com/products/container-runtime). Change directory to where your yml file is. From that directory, start up the application by executing `docker-compose up` command. If you are running the Docker Desktop application, you'll need to enable the Docker Terminal and change the directory to where you hml file is, and then execute the `docker-compose up` command.
+
+It may take a while for all of the docker images to download and start running.
 
 **Note:** Score release 1.1.2 database is compatible with the prior release 1.1.1.2d. In other words, switching between release 1.1.2 and 1.1.1.2d web applications is possible. This is possibly useful if the new 1.1.2 release prevented you from completing tasks you were able to do with 1.1.1.2d.  If you expect to switch between the releases, please read the next Updating section before executing the docker-compose. 
 
