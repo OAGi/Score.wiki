@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 3.4.0: May 16, 2024
+This release includes two major new features — BIE Inheritance and Multi-Library Support — along with a few bug fixes. Detailed information about each change is available in the individual issues listed below.
+
+## Key Features
+- [BIE Inheritance](https://oagi.atlassian.net/wiki/x/CgB0QQE)
+- [Multi-Library Support](https://oagi.atlassian.net/wiki/x/AgATQAE)
+
+## Bug fixes
+- [#1643 - Need to increase the size of den columns](https://github.com/OAGi/Score/issues/1643)
+- [#1655 - Do not copy SVG Logo, favicon, and color theme values during updates and migrations](https://github.com/OAGi/Score/issues/1655)
+- [#1661 - Context scheme value search in business context does not work for at least one case.](https://github.com/OAGi/Score/issues/1661)
+
+If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.0 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Upgrade from 3.3.x
+connectCenter 3.3.x user MUST upgrade DB schemas through the migration script [mig_3.3.0_to_3.4.0.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.3.0_to_3.4.0.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
 # 3.3.3: Nov 6, 2024
 
 This release includes improvements related to [UI enhancements](https://oagi.atlassian.net/l/cp/51bZ4iyy) as well as some bug fixes. Here is the list of related issues.
