@@ -1,6 +1,6 @@
 From latest to oldest.
 
-# 3.4.0: May 16, 2024
+# 3.4.0: May 16, 2025
 This release includes two major new features — BIE Inheritance and Multi-Library Support — along with a few bug fixes. Detailed information about each change is available in the individual issues listed below.
 
 ## Key Features
