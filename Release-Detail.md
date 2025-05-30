@@ -13,7 +13,7 @@ If you have already upgraded to version 3.4.0, we strongly recommend updating to
 If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.0.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 # 3.4.0: May 16, 2025
-**[Deprecated]**
+**[Deprecated. See 3.4.0.1]**
 This release includes two major new features — BIE Inheritance and Multi-Library Support — along with a few bug fixes. Detailed information about each change is available in the individual issues listed below.
 
 ## Key Features
