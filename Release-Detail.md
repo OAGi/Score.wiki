@@ -1,6 +1,18 @@
 From latest to oldest.
 
-# 3.4.0: May 16, 2025
+# 3.4.0.1: May 29, 2025
+We are releasing version 3.4.0.1 as a patch update that includes hotfixes addressing several bugs, such as those listed below:
+
+- The log creation time not being displayed correctly.
+- The owner name not being displayed correctly in a module assignment page.
+- [Issue #1665 - Right clicking on a BIE in the view BIE menu no longer shows the default browser menu](https://github.com/OAGi/Score/issues/1665)
+- [Issue #1667 - Copy BIE with existing Business Context is only rendering the first BIE](https://github.com/OAGi/Score/issues/1667)
+
+If you have already upgraded to version 3.4.0, we strongly recommend updating to this version. Otherwise, please review the [3.4.0 Release Notes](https://github.com/OAGi/Score/wiki/Release-Detail#340-may-16-2025) and perform the database migration before upgrading to this version.
+
+If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.0.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+# 3.4.0: May 16, 2025 (Deprecated)
 This release includes two major new features — BIE Inheritance and Multi-Library Support — along with a few bug fixes. Detailed information about each change is available in the individual issues listed below.
 
 ## Key Features
