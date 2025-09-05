@@ -1,5 +1,28 @@
 From latest to oldest.
 
+# 3.4.1: Sep 5, 2025
+This release includes several enhancements and bug fixes. Detailed information about each change is available in the linked issues below.
+
+## Enhancements
+- [Issue #1668 - UI Enhancement: Default library option possibly being connectSpec.](https://github.com/OAGi/Score/issues/1668)
+- [Issue #1672 - UI Enhancement: Add a Where Used menu option to the browser view of a CC](https://github.com/OAGi/Score/issues/1672)
+- [Issue #1673 - UI Enhancement: PlantUML option for the Show Diagram option in view bie area](https://github.com/OAGi/Score/issues/1673)
+- [Issue #1677 - BIE Package Name](https://github.com/OAGi/Score/issues/1677)
+- [Issue #1683 - Change sign in page label above the credentials form.](https://github.com/OAGi/Score/issues/1683)
+- [Issue #1684 - Change page titles](https://github.com/OAGi/Score/issues/1684)
+
+## Bug fixes
+- [Issue #1670 - Generating OpenAPI expression does not include Context Definition in yml whereas Expressing BIE as OpenAPI does](https://github.com/OAGi/Score/issues/1670)
+- [Issue #1679 - XSD expression's element declaration contains two Annotation child elements](https://github.com/OAGi/Score/issues/1679)
+- [Issue #1686 - Add Control-S on BIE edit screen, even when text boxes have focus](https://github.com/OAGi/Score/issues/1686)
+- [Issue #1687 - Login ID updates](https://github.com/OAGi/Score/issues/1687)
+
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Upgrade from 3.4.0
+connectCenter 3.4.0 user MUST upgrade DB schemas through the migration script [mig_3.4.0_to_3.4.1.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.4.0_to_3.4.1.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
+
 # 3.4.0.1: May 29, 2025
 We are releasing version 3.4.0.1 as a patch update that includes hotfixes addressing several bugs, such as those listed below:
 
@@ -10,7 +33,7 @@ We are releasing version 3.4.0.1 as a patch update that includes hotfixes addres
 
 If you have already upgraded to version 3.4.0, we strongly recommend updating to this version. Otherwise, please review the [3.4.0 Release Notes](https://github.com/OAGi/Score/wiki/Release-Detail#340-may-16-2025) and perform the database migration before upgrading to this version.
 
-If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.0.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.0.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 # 3.4.0: May 16, 2025
 **[Deprecated. See 3.4.0.1]**
@@ -25,7 +48,7 @@ This release includes two major new features — BIE Inheritance and Multi-Libra
 - [#1655 - Do not copy SVG Logo, favicon, and color theme values during updates and migrations](https://github.com/OAGi/Score/issues/1655)
 - [#1661 - Context scheme value search in business context does not work for at least one case.](https://github.com/OAGi/Score/issues/1661)
 
-If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.0 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.0 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 ## Upgrade from 3.3.x
 connectCenter 3.3.x user MUST upgrade DB schemas through the migration script [mig_3.3.0_to_3.4.0.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.3.0_to_3.4.0.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
@@ -43,7 +66,7 @@ This release includes improvements related to [UI enhancements](https://oagi.atl
 ## Bug fix
 - [#1642 - Cannot delete multiple selected Context Schemes.](https://github.com/OAGi/Score/issues/1642)
 
-If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.3 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.3 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 
 # 3.3.2: Aug 9, 2024
@@ -55,7 +78,7 @@ This release includes a patch to fix the following issues:
 
 Accordingly, the previous version 3.3.1 is deprecated, and we strongly recommend upgrading to 3.3.2 if you are currently using it.
 
-If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.2 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.2 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 # 3.3.1: Jun 27, 2024 (Deprecated)
 
@@ -71,7 +94,7 @@ This patch release includes several enhancements and bug fixes as described belo
 - [#1623 - BIE Uplifting Issue: Users unable to uplift BIE's that the user owns, but can uplift other users BIEs](https://github.com/OAGi/Score/issues/1623)
 - [#1624 - Unable to reuse BIE as a common response body for OpenAPI document](https://github.com/OAGi/Score/issues/1624)
 
-If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.1 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 # 3.3.0: May 8, 2024
 
@@ -83,7 +106,7 @@ If you are running ConnectCenter in a Docker environment, you need to update the
 - [#1619 - Validate for multi-level extension existence during component creation](https://github.com/OAGi/Score/issues/1619)
 - [#1620 - Duplication property term check](https://github.com/OAGi/Score/issues/1620)
 
-If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.0 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.3.0 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
 
 ## Upgrade from 3.2.x
 connectCenter 3.2.x user MUST upgrade DB schemas through the migration script [mig_3.2.0_to_3.3.0.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.2.0_to_3.3.0.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
@@ -110,7 +133,7 @@ This patch release includes several enhancements, such as updating the OpenAPI d
 - [#1592 - BIE referenced but not expressed in OpenAPI document](https://github.com/OAGi/Score/issues/1592)
 - [#1601 - No longer can discard an OpenAPI document - Discard's forbidden! The OpenAPI Doc is used.](https://github.com/OAGi/Score/issues/1601)
 
-If you are running ConnectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.2.2 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)). Additionally, the [`srt-repo`](https://hub.docker.com/repository/docker/oagi1docker/srt-repo/general) image has also been updated to version 3.2.2 to patch MariaDB to version 11.0.5. You can optionally choose to use this image.
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.2.2 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)). Additionally, the [`srt-repo`](https://hub.docker.com/repository/docker/oagi1docker/srt-repo/general) image has also been updated to version 3.2.2 to patch MariaDB to version 11.0.5. You can optionally choose to use this image.
 
 Furthermore, the [`external-api`](https://hub.docker.com/repository/docker/oagi1docker/srt-external-api/general) module is now available. To integrate it, please refer to [this guide](https://github.com/OAGi/Score/wiki/How-to-set-up-the-external%E2%80%90api-module-in-docker%E2%80%90compose.yaml) for configuring it in your current docker-compose.yaml configuration.
 
