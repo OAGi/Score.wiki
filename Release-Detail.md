@@ -1,5 +1,22 @@
 From latest to oldest.
 
+# 3.4.2: Feb 13, 2025
+This release includes several enhancements and bug fixes. Detailed information about each change is available in the linked issues below.
+
+## Enhancements
+- [Issue #1659 - Add support for attaching/referencing data definition documentation files (or URI pointing to documentation) to a BIE](https://github.com/OAGi/Score/issues/1659)
+- [Issue #1678 - Version Change Tracking and Impact Indicators for the BIE Package](https://github.com/OAGi/Score/issues/1678)
+
+## Bug fixes
+- [Issue #1704 - OAS Doc HTTP 500](https://github.com/OAGi/Score/issues/1704)
+- [Issue #1705 - JSON Schema: incorrect required property inside definition object](https://github.com/OAGi/Score/issues/1705)
+
+If you are running connectCenter in a Docker environment, you need to update the [`srt-web`](https://hub.docker.com/repository/docker/oagi1docker/srt-web/general) and [`srt-http-gateway`](https://hub.docker.com/repository/docker/oagi1docker/srt-http-gateway/general) Docker image tags to version 3.4.2 (example: [link](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment)).
+
+## Upgrade from 3.4.1
+connectCenter 3.4.1 user MUST upgrade DB schemas through the migration script [mig_3.4.1_to_3.4.2.sql](https://github.com/OAGi/Score/blob/master/score-repo/scripts/mig_3.4.1_to_3.4.2.sql) before application upgrading. It is a normal SQL script, and any preferred MySQL client could be used to execute the script. If you have no MySQL client, [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) could be an option.
+
+
 # 3.4.1: Sep 5, 2025
 This release includes several enhancements and bug fixes. Detailed information about each change is available in the linked issues below.
 
