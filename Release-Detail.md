@@ -1,5 +1,68 @@
 From latest to oldest.
 
+
+
+# 3.5.0: Mar 30, 2026
+
+This release includes significant enhancements to BIE expression and packaging, expanded JSON Schema and OpenAPI support, and several fixes for OpenAPI document generation and BIE behavior. It also updates key platform dependencies, including Spring Boot 3.5.13, Angular 20.3.18, MariaDB 11.8.6, and Redis 7.4.8.
+
+## Enhancements
+
+### BIE expression and packaging
+
+* [Issue #1703 - Add Expression Format Options to Generate BIE Package](https://github.com/OAGi/Score/issues/1703)
+* [Issue #1711 - Ability to Express BIEs with File Names Having a Preferred Pattern](https://github.com/OAGi/Score/issues/1711)
+* [Issue #1712 - BIE Expression Option with Separated Reuse BIE and Reuse BIE Types In Separate Files](https://github.com/OAGi/Score/issues/1712)
+* [Issue #1713 - Reusable BIE Type Expression - JSON Schema](https://github.com/OAGi/Score/issues/1713)
+* [Issue #1714 - Reusable BIE Type Expression - XML Schema](https://github.com/OAGi/Score/issues/1714)
+* [Issue #1311 - Add capability to for stand-alone export in JSON schema format](https://github.com/OAGi/Score/issues/1311)
+* [Issue #1701 - Json Schema Expression of BIE lacks Descriptions](https://github.com/OAGi/Score/issues/1701)
+* [Issue #1691 - Pagination Response and Meta Header no longer expressing with BIE](https://github.com/OAGi/Score/issues/1691)
+
+### OpenAPI / OAS
+
+* [Issue #1704 - OAS Doc HTTP 500](https://github.com/OAGi/Score/issues/1704)
+* [Issue #1709 - OpenAPI Doc - Orphaned reference to a Reused BIE that was in a BIE is still being expressed](https://github.com/OAGi/Score/issues/1709)
+* [Issue #1710 - OpenAPI Doc: Minor Enhancement to generate all path parameters when specified in the Resource name](https://github.com/OAGi/Score/issues/1710)
+* [Issue #1715 - OpenAPI Doc: Minor Enhancement to add {version} to the resource name and pass in the Document Version into {version} during generation](https://github.com/OAGi/Score/issues/1715)
+
+### Browser view and end-user experience
+
+* [Issue #1700 - Enable a modified Core Component Menu item and modified Core Component screen for end user accounts for the all instances including multi-tenant cloud](https://github.com/OAGi/Score/issues/1700)
+* [Issue #1699 - Allow for BCCP visibility during Browser View for Dev/Admin accounts](https://github.com/OAGi/Score/issues/1699)
+
+### BIE state transition
+
+* [Issue #1708 - Moving Reuse BIE to Production state causes BIEs to also automatically move to Production](https://github.com/OAGi/Score/issues/1708)
+
+### Additional fixes
+
+* [Issue #1628 - Can't cancel recent changes made to a BDT](https://github.com/OAGi/Score/issues/1628)
+
+
+## Platform updates
+
+* Spring Boot upgraded to 3.5.13
+* Angular upgraded to 20.3.18
+* MariaDB upgraded to 11.8.6
+* Redis upgraded to 7.4.8
+
+## Upgrade note
+
+Before proceeding with the upgrade, we strongly recommend **backing up your data**. Starting with version 3.5.0, database version management is handled by Flyway. As a result, users no longer need to manually apply a database migration SQL script during upgrade.
+
+## Docker environment
+
+If you are running connectCenter in a Docker environment, update the following image tags:
+
+* `srt-web` to `3.5.0`
+* `srt-http-gateway` to `3.5.0`
+* `srt-repo` to `3.5.0`
+* `redis` to `7.4.8`
+
+See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
+
+
 # 3.4.2: Feb 13, 2025
 This release includes several enhancements and bug fixes. Detailed information about each change is available in the linked issues below.
 
