@@ -1,6 +1,64 @@
 From latest to oldest.
 
+## 3.5.1: Jun 21, 2026
 
+This release focuses on OpenAPI Doc improvements, including the ability to define endpoints that do not reference a BIE, a simplified operationId format, and additional security scheme options. It also enhances the BIE Package manifest with backward-compatibility and revision reason information (delivered as a Draft 0.3 manifest — see the note below), introduces GitHub issue tracking for component changes, and resolves several bug fixes. Key platform dependencies are updated as well, including Spring Boot 3.5.15 and Angular 20.3.25.
+
+### Enhancements
+  
+#### OpenAPI / OAS
+
+* [Issue #1730 - OpenAPI Doc: Provide ability to define endpoints that do NOT reference a BIE](https://github.com/OAGi/Score/issues/1730)
+* [Issue #1732 - OpenAPI Doc:  Modify the generation of the OperationId to exclude the business context in the name](https://github.com/OAGi/Score/issues/1732)
+* [Issue #1729 - OpenAPI Doc: Enable the API Key and JWT bearer options as additional security scheme object](https://github.com/OAGi/Score/issues/1729)
+* [Issue #1731 - OpenAPI Doc:  move the Discard button away from the Update Button](https://github.com/OAGi/Score/issues/1731)
+
+#### BIE package
+
+* [Issue #1733 - Populate Backward Compatibility Indicator and Revision Reason Text in BIE Package Manifest](https://github.com/OAGi/Score/issues/1733)
+
+  > **Partially delivered — emitted only under the new Draft 0.3 manifest** (selectable via the **Manifest Version** dropdown next to **Generate**; 0.2 stays the stable default). The package-level **Revision Reason** is complete, but 0.3 is marked **Draft** because the **Backward Compatibility Indicator** design is not yet final: the confusing `syntaxIndependent` indicator will likely be dropped in favor of the XML/JSON indicators, the JSON scalar→array cardinality-flip break is still unresolved, and the rule set needs further review. See the issue's comments.
+
+#### Component change tracking
+
+* [Issue #1533 - Score to track github issues for component changes](https://github.com/OAGi/Score/issues/1533)
+
+### Bug fixes
+
+#### OpenAPI / OAS
+
+* [Issue #1728 - OpenAPI Doc: Two separate schema objects are created for the same BIE](https://github.com/OAGi/Score/issues/1728)
+
+#### Additional fixes
+
+* [Issue #1744 - Cannot update an existing Context Scheme — uniqueness check treats the scheme as a duplicate of itself](https://github.com/OAGi/Score/issues/1744)
+* [Issue #1738 - Remove duplicate 'Move to WIP' toolbar button from CC/DT/BIE list pages](https://github.com/OAGi/Score/issues/1738)
+* [Issue #1737 - createAscc rejects the first ASCC against a non-reusable ASCCP](https://github.com/OAGi/Score/issues/1737)
+* [Issue #1735 - Unexpected Results When Uplifting a BIE with Reuse BIEs](https://github.com/OAGi/Score/issues/1735)
+* [Issue #1723 - Codelist value domain value not showing in UI](https://github.com/OAGi/Score/issues/1723)
+
+### Platform updates
+
+* Spring Boot upgraded to 3.5.15
+* Angular upgraded to 20.3.25
+* Routine library and security updates, including jOOQ, Netty, Lombok, MariaDB Java client, Log4j, springdoc, Spring AI, AspectJ, PlantUML, json-schema-validator, and XSOM
+
+### Upgrade note
+
+Before proceeding with the upgrade, we strongly recommend **backing up your data**. As with version 3.5.0, database version management in 3.5.1 is handled by Flyway. As a result, users do not need to manually apply a database migration SQL script during upgrade.
+
+### Docker environment
+
+If you are running connectCenter in a Docker environment, update the following image tags:
+
+* `srt-web` to `3.5.1`
+* `srt-http-gateway` to `3.5.1`
+* `srt-repo` to `3.5.1` 
+* `redis` to `7.4.8`
+
+See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
+
+---
 
 # 3.5.0: Mar 30, 2026
 
