@@ -1,5 +1,73 @@
 From latest to oldest.
 
+## 3.5.2: Jul 7, 2026
+
+This release centers on a substantial OpenAPI Document upgrade — RFC 9457 error responses, request bodies on DELETE operations, an OpenAPI 3.0/3.1 minor-version selector, and the ability to edit a BIE's OpenAPI options directly from its root — together with a broad Business Term overhaul that adds a drag-and-drop import dialog, in-place term management in the BIE editor, and a large set of correctness and integrity fixes. It also introduces developer-controlled sibling sort order for model browsing, a safety warning in the BIE editor, and richer database schema documentation. On the platform side, the score-web front end moves to Angular 21.
+
+### Enhancements
+
+#### OpenAPI / OAS
+
+* [Issue #1347 - OpenAPI Doc: Add error HTTP response codes, using RFC 9457 ProblemDetails schema in an OpenAPI context](https://github.com/OAGi/Score/issues/1347)
+* [Issue #1610 - DELETE verb expression has no request body or responses](https://github.com/OAGi/Score/issues/1610)
+* [Issue #1760 - OpenAPI Document: show minor version (3.0/3.1) in the UI and emit the canonical patch on generate](https://github.com/OAGi/Score/issues/1760)
+* [Issue #1519 - Update BIE root view to include OpenAPI options](https://github.com/OAGi/Score/issues/1519)
+
+  > **Note on OpenAPI version and DELETE bodies (#1610 / #1760):** The OpenAPI Version selector now offers just the minor version (3.0 or 3.1); new documents default to the 3.1 family, and generated documents automatically declare the latest patch of the selected family (3.0.4 or 3.1.2). A DELETE **Request** message body is expressed only for 3.1 documents — if a document targets 3.0 the body is intentionally dropped, and the editor shows an amber banner to warn you before generation.
+
+#### Business Term
+
+* [Issue #1754 - Business Term UX: import dialog and in-place management in the BIE editor](https://github.com/OAGi/Score/issues/1754)
+* [Issue #1753 - Business Term: UX improvements and assignment-list scoping](https://github.com/OAGi/Score/issues/1753)
+
+#### BIE editor and model browsing
+
+* [Issue #1638 - Add support for sibling sort order for model browsing and BIE editing](https://github.com/OAGi/Score/issues/1638)
+* [Issue #1755 - BIE editor: warn before an 'Used' un-check clears descendants](https://github.com/OAGi/Score/issues/1755)
+
+  > **Note on sibling sort order (#1638):** Reordering is a developer capability available in the Model Browser (the BIE editor reflects the order but is view-only), attributes remain grouped above elements, and the ordering is release-specific. Custom order carries forward automatically into newly drafted releases; exporting it in the migration script is opt-in via an "Include sibling view order" option.
+
+#### Database schema
+
+* [Issue #1759 - Augment database schema tables and comments](https://github.com/OAGi/Score/issues/1759)
+
+  > This is a documentation-only change — table-level descriptions were added for 60 previously-undocumented tables and column comments were corrected or filled in. There are no structural, column, index, or constraint changes.
+
+### Bug fixes
+
+#### OpenAPI / OAS
+
+* [Issue #1757 - OpenAPI Doc: false "Operation ID must be unique" error when saving a request/response operation pair](https://github.com/OAGi/Score/issues/1757)
+
+#### Business Term
+
+* [Issue #1752 - Business Term: correctness, authorization, and integrity defects](https://github.com/OAGi/Score/issues/1752)
+
+  > A broad set of Business Term catalog and assignment defects were fixed, including assignment Discard removing the wrong record, missing server-side authorization on endpoints, a non-working in-use deletion guard, unpersisted list filters, duplicate assignments, and External Reference URI truncation, along with numerous validation and UI fixes.
+
+### Platform updates
+
+* score-web front end upgraded from Angular 20.3.25 to Angular 21.2.17 ([Issue #1748](https://github.com/OAGi/Score/issues/1748)), including TypeScript 5.9 and the Angular Material/CDK 21 toolchain
+* Security and library updates, including jackson-bom 2.21.1 → 2.21.4 (patching jackson-databind CVEs) and jOOQ 3.20.12 → 3.20.17
+* Spring Boot remains at 3.5.15
+
+### Upgrade note
+
+Before proceeding with the upgrade, we strongly recommend **backing up your data**. As with versions 3.5.0 and 3.5.1, database version management is handled by Flyway. On first startup the backend automatically applies the `V3_5_2` migration — which adds the sibling sort-order table, the OpenAPI error-response columns, and the schema table/column comments — so you do not need to manually apply a database migration SQL script during the upgrade.
+
+### Docker environment
+
+If you are running connectCenter in a Docker environment, update the following image tags:
+
+* `srt-web` to `3.5.2`
+* `srt-http-gateway` to `3.5.2`
+* `srt-repo` to `3.5.2`
+* `redis` to `7.4.8`
+
+See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
+
+---
+
 ## 3.5.1: Jun 21, 2026
 
 This release focuses on OpenAPI Doc improvements, including the ability to define endpoints that do not reference a BIE, a simplified operationId format, and additional security scheme options. It also enhances the BIE Package manifest with backward-compatibility and revision reason information (delivered as a Draft 0.3 manifest — see the note below), introduces GitHub issue tracking for component changes, and resolves several bug fixes. Key platform dependencies are updated as well, including Spring Boot 3.5.15 and Angular 20.3.25.
