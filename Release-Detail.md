@@ -1,5 +1,43 @@
 From latest to oldest.
 
+## 3.5.3: Sep 29, 2026
+
+This is a maintenance release. It fixes a 500 error when a BIE uses a custom Agency ID list or custom code list as a value domain, and it stabilizes BIE uplifting when reuse BIEs are involved. It also makes the database connection pool and log levels configurable with safer defaults, stops GitHub issue state from being changed when issues are linked to component revisions, and fixes several BIE Inverse Mode defects. Library and security updates are included.
+
+### Enhancements
+
+- [Issue #1784 - Make the database connection pool size and log levels configurable, with safer defaults](https://github.com/OAGi/Score/issues/1784)
+- [Issue #1767 - Do not change Github state for issues when associating them with component revisions](https://github.com/OAGi/Score/issues/1767)
+
+### Bug fixes
+
+- [Issue #1805 - 500 Error When Expressing BIE With Scheme Agency Identifier That Uses a Custom Agency ID List As Value Domain](https://github.com/OAGi/Score/issues/1805)
+- [Issue #1735 - Unexpected Results When Uplifting a BIE with Reuse BIEs](https://github.com/OAGi/Score/issues/1735)
+> **Note on #1735:** This issue was first addressed in 3.5.1. Further uplifting scenarios involving reuse BIEs were fixed in this release.
+
+### Platform updates
+
+- Spring Boot upgraded from 3.5.15 to 3.5.16
+- Apache Tomcat (Docker base image and embedded) upgraded from 10.1.53 to 10.1.60
+- Angular upgraded from 21.2.17 to 21.2.24
+- Security and library updates, including jackson-bom 2.21.6, Netty 4.2.17, jOOQ 3.20.20, MariaDB Java client 3.5.10, Log4j 2.25.5, Lombok 1.18.48, PlantUML 1.2026.8, json-schema-validator 2.0.7 and marked 18.0.14
+- Removed the unused MCP client dependency chain from score-http, which cleared CVE-2026-35568 in the Trivy scan of the WAR
+- `srt-web` base image updated to nginx-unprivileged 1.29.8
+
+### Upgrade note
+
+Before proceeding with the upgrade, we strongly recommend **backing up your data**. This release contains no new database migration.
+
+### Docker environment
+
+If you are running connectCenter in a Docker environment, update the following image tags:
+
+- `srt-web` to `3.5.3`
+- `srt-http-gateway` to `3.5.3`
+
+See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
+
+
 ## 3.5.2: Jul 7, 2026
 
 This release centers on a substantial OpenAPI Document upgrade — RFC 9457 error responses, request bodies on DELETE operations, an OpenAPI 3.0/3.1 minor-version selector, and the ability to edit a BIE's OpenAPI options directly from its root — together with a broad Business Term overhaul that adds a drag-and-drop import dialog, in-place term management in the BIE editor, and a large set of correctness and integrity fixes. It also introduces developer-controlled sibling sort order for model browsing, a safety warning in the BIE editor, and richer database schema documentation. On the platform side, the score-web front end moves to Angular 21.
