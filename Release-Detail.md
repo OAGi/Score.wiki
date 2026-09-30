@@ -2,7 +2,7 @@ From latest to oldest.
 
 ## 3.5.3: Sep 29, 2026
 
-This is a maintenance release. It fixes a 500 error when a BIE uses a custom Agency ID list or custom code list as a value domain, and it stabilizes BIE uplifting when reuse BIEs are involved. It also makes the database connection pool and log levels configurable with safer defaults, stops GitHub issue state from being changed when issues are linked to component revisions, and fixes several BIE Inverse Mode defects. Library and security updates are included.
+This release focuses on stability and operational readiness. It resolves a 500 error when expressing a BIE that uses a custom Agency ID List as its value domain, and it further hardens BIE uplifting for BIEs that involve reuse BIEs, building on the initial fix delivered in 3.5.1. On the operations side, the database connection pool size and log levels are now configurable, with safer defaults for production deployments, and associating GitHub issues with component revisions no longer alters the issues' GitHub state. The platform is refreshed with Spring Boot 3.5.16, Apache Tomcat 10.1.60, and Angular 21.2.24, together with a broad set of library and security updates, including the removal of an unused dependency chain that cleared CVE-2026-35568.
 
 ### Enhancements
 
