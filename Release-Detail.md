@@ -23,10 +23,12 @@ This release focuses on stability and operational readiness. It resolves a 500 e
 - Security and library updates, including jackson-bom 2.21.6, Netty 4.2.17, jOOQ 3.20.20, MariaDB Java client 3.5.10, Log4j 2.25.5, Lombok 1.18.48, PlantUML 1.2026.8, json-schema-validator 2.0.7 and marked 18.0.14
 - Removed the unused MCP client dependency chain from score-http, which cleared CVE-2026-35568 in the Trivy scan of the WAR
 - `srt-web` base image updated to nginx-unprivileged 1.29.8
+- MariaDB base image of `srt-repo` upgraded from 11.8.6 to 11.8.9 ([#1811](https://github.com/OAGi/Score/pull/1811)). This includes security fixes from the 11.8.7–11.8.9 releases, plus InnoDB, JSON and `mariadb-backup` fixes.
 
 ### Upgrade note
 
 Before proceeding with the upgrade, we strongly recommend **backing up your data**. This release contains no new database migration.
+> **Note on the `v3.5.3` tag (updated Oct 5, 2026):** After the initial release, the `v3.5.3` tag was moved forward by one commit to include the `srt-repo` MariaDB 11.8.6 → 11.8.9 base-image upgrade ([#1811](https://github.com/OAGi/Score/pull/1811)). The only change is `score-repo/docker/Dockerfile`; no application code or database migration changed. If you already fetched the old tag, run `git fetch --tags --force`. Before upgrading `srt-repo` in place, check for any views whose `DEFINER` contains a backslash and recreate them, because 11.8.9 now escapes usernames in view `.frm` files. The standard schema does not contain any views.
 
 ### Docker environment
 
@@ -34,6 +36,7 @@ If you are running connectCenter in a Docker environment, update the following i
 
 - `srt-web` to `3.5.3`
 - `srt-http-gateway` to `3.5.3`
+- `srt-repo` to `3.5.3` (rebuilt on MariaDB 11.8.9)
 
 See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
 
