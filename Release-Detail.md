@@ -112,7 +112,7 @@ If you are running connectCenter in a Docker environment, update the following i
 - `srt-web` to `3.6.0`
 - `srt-http-gateway` to `3.6.0`
 - `srt-repo` to `3.6.0`
-- `redis` to `7.4.8`
+- `redis` to `7.4`
 
 See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
 
