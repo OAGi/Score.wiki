@@ -10,7 +10,7 @@ This release introduces a new passkey (WebAuthn) sign-in feature for local accou
 
 - [Issue #1815 - Sign in with a passkey (WebAuthn)](https://github.com/OAGi/Score/issues/1815)
 
-Passkeys are off by default. They are on only when both `SCORE_PASSKEY_RP_ID` and `SCORE_PASSKEY_ALLOWED_ORIGINS` are set — see Passkey setup below. Local accounts can sign in with a passkey, and manage (list, rename, delete) their own passkeys under Settings > Account > Passkeys. With passkeys, the sign-in page becomes username-first (Continue asks for the passkey, Try another way falls back to the password), and Account settings is split into Personal Info, Password and Passkeys.
+Passkeys are off by default. They are on only when both `SCORE_PASSKEY_RP_ID` and `SCORE_PASSKEY_ALLOWED_ORIGINS` are set — see [How to set up Passkey sign-in in Score](https://github.com/OAGi/Score/wiki/How-to-set-up-Passkey-sign-in-in-Score). Local accounts can sign in with a passkey, and manage (list, rename, delete) their own passkeys under Settings > Account > Passkeys. With passkeys, the sign-in page becomes username-first (Continue asks for the passkey, Try another way falls back to the password), and Account settings is split into Personal Info, Password and Passkeys.
 
 #### Core Components and BIE
 
@@ -102,18 +102,19 @@ UI: spinner, link and filter fixes on the Core Component, Data Type, Release Ass
 Before proceeding with the upgrade, we strongly recommend backing up your data. Database version management is handled by Flyway. On first startup the backend automatically applies the V3_6_0 migration — which adds the passkey tables, the default primitive lookup indexes, the faster levenshtein function and the cc_change_log table with its triggers — so you do not need to manually apply a database migration SQL script.
 
 - **Java 21 is required** for score-http (previously Java 17).
-- Data-loader: use **data-loader 1.3.2** from [OAGi/oagis](https://github.com/OAGi/oagis) to load OAGIS release content. Earlier data-loader versions are not compatible with the 3.6.0 schema.
-- **Passkeys** are off until you configure them (see below). Without the settings, sign-in behaves exactly as before.
+- **Data-loader**: use **data-loader 1.3.2** from [OAGi/oagis](https://github.com/OAGi/oagis) to load OAGIS release content. Earlier data-loader versions are not compatible with the 3.6.0 schema.
+- **Passkeys** are off until you configure them (see [How to set up Passkey sign-in in Score](https://github.com/OAGi/Score/wiki/How-to-set-up-Passkey-sign-in-in-Score)). Without the settings, sign-in behaves exactly as before.
 
 ### Docker environment
 
 If you are running connectCenter in a Docker environment, update the following image tags:
 
-- srt-web to 3.6.0
-- srt-http-gateway to 3.6.0
-- srt-repo to 3.6.0
-- redis to 7.4.8
+- `srt-web` to `3.6.0`
+- `srt-http-gateway` to `3.6.0`
+- `srt-repo` to `3.6.0`
+- `redis` to `7.4.8`
 
+See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
 
 
 ## 3.5.3: Sep 29, 2026
