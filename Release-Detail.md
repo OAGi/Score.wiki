@@ -1,5 +1,121 @@
 From latest to oldest.
 
+## 3.6.0: Nov 2, 2026
+
+This release introduces a new passkey (WebAuthn) sign-in feature for local accounts, along with several enhancements such as a shared Core Component cache that makes CC list loading, Where Used, BIE generation, tree search and the levenshtein search function substantially faster and lighter, a validation panel for Core Components, streaming Inverse Mode XML Schema generation, and a Flyway baseline that lets an empty MariaDB initialize itself. It also fixes several BIE Package and Filename Expression defects, together with a broad set of validation, authorization and security hardening fixes. On the platform side, score-http moves to Spring Boot 4.1 on Java 21 and score-web to Angular 22.
+
+### Enhancements
+
+#### Authentication
+
+- [Issue #1815 - Sign in with a passkey (WebAuthn)](https://github.com/OAGi/Score/issues/1815)
+
+Passkeys are off by default. They are on only when both `SCORE_PASSKEY_RP_ID` and `SCORE_PASSKEY_ALLOWED_ORIGINS` are set — see Passkey setup below. Local accounts can sign in with a passkey, and manage (list, rename, delete) their own passkeys under Settings > Account > Passkeys. With passkeys, the sign-in page becomes username-first (Continue asks for the passkey, Try another way falls back to the password), and Account settings is split into Personal Info, Password and Passkeys.
+
+#### Core Components and BIE
+
+- [Issue #1528 - Add Duplicate Property validation Rule to a Menu Item on the ellipse of the root component](https://github.com/OAGi/Score/issues/1528)
+
+- [Issue #1733 - Populate Backward Compatibility Indicator and Revision Reason Text in BIE Package Manifest](https://github.com/OAGi/Score/issues/1733)
+
+- [Issue #1817 - Search the trees with XPath-like expressions through their component graph in a Web Worker](https://github.com/OAGi/Score/issues/1817)
+
+Tree search accepts XPath-like path expressions with suggestions while typing, and searches the component graph in a Web Worker so the page no longer freezes on very large trees (e.g. Acknowledge Expense Report, about 11 million nodes from about 1,000 components).
+
+#### Performance and scalability
+
+- [Issue #1818 - Serve the CC records from a shared cache invalidated by a trigger-written change log](https://github.com/OAGi/Score/issues/1818)
+
+Core Component records are now served from a cache (Caffeine by default; Redis when spring.cache.type selects it) instead of building a whole-release document per request. Triggers on the CC tables write a temporary `cc_change_log` table (created by the 3.6.0 migration), and every backend instance invalidates its cache from it, so changes made by a script or SQL client are picked up too.
+
+- [Issue #1823 - Make Where Used of a component cheaper](https://github.com/OAGi/Score/issues/1823)
+
+- [Issue #1824 - Load the CC list with fewer queries and cheaper count and page queries](https://github.com/OAGi/Score/issues/1824)
+
+- [Issue #1822 - Read less from the database when generating a BIE expression](https://github.com/OAGi/Score/issues/1822)
+
+- [Issue #1825 - Resolve the used flag of Agency ID List and Code List values in one query](https://github.com/OAGi/Score/issues/1825)
+
+- [Issue #1821 - Add default primitive lookup indexes for the data type list](https://github.com/OAGi/Score/issues/1821)
+
+- [Issue #1820 - Make the levenshtein function faster without changing its result](https://github.com/OAGi/Score/issues/1820)
+
+The result of levenshtein is unchanged for every input; it is about 2–6 times faster depending on the query.
+
+- [Issue #1869 - XML Schema generation of a BIE in Inverse Mode runs out of memory because the whole DOM is kept](https://github.com/OAGi/Score/issues/1869)
+
+Inverse Mode XML Schema generation now writes the schema while generating it. The output is byte-identical to before, and a multi-gigabyte schema no longer needs a heap that large.
+
+#### Operations and deployment
+
+- [Issue #1814 - Add a Flyway baseline so an empty MariaDB initializes itself](https://github.com/OAGi/Score/issues/1814)
+
+A new environment no longer needs the schema and built-in rows loaded by hand: on an empty MariaDB, score-http creates the 3.4.0 schema, the built-in users and the global catalogs (CCTS primitive types and built-in XSD types) at first start. Existing databases are not affected. Library, release and data type content is not seeded — load it with the data-loader (see Upgrade note).
+
+#### User interface
+
+- [Issue #1865 - Split Application settings into sub-menu pages](https://github.com/OAGi/Score/issues/1865)
+
+Application settings is now split into Features, SMTP, Filename Expressions and Web Page pages; /settings/application_settings redirects to Features. Access remains administrator-only and saving behaves as before.
+
+- [Issue #1866 - Add a compact layout for narrow screens to every table of score-web](https://github.com/OAGi/Score/issues/1866)
+
+On narrow screens (below 1024px by default) every table is drawn as one block per record instead of columns; wide screens keep the table as it was.
+
+- [Issue #1816 - score-web: build the screens on shared page, table, dialog and tree components](https://github.com/OAGi/Score/issues/1816)
+
+- [Issue #1819 - score-web: share the tree header, rows, breadcrumbs and operations of the tree screens](https://github.com/OAGi/Score/issues/1819)
+
+These are internal refactorings with no intended behavior change apart from minor layout polish; the model browser, ACC/ASCCP/BCCP/BDT/extension, BIE editor and BIE uplift trees now share the same tree components.
+
+### Bug fixes
+
+#### BIE expression
+
+- [Issue #1870 - BIE Express page ignores the configured BIE Schema filename expression](https://github.com/OAGi/Score/issues/1870)
+
+The configured BIE Schema/BIE Package Schema filename expression is now applied on the BIE Express page and on BIE Package export; BIE Package files are named only by the configured expression.
+
+- [Issue #1813 - BIE Package XML Schema Generation Produces an Invalid Schema When an Indicator Element Appears In Multiple Files Defining the Schema](https://github.com/OAGi/Score/issues/1813)
+
+Global types shared by the files of a BIE Package (e.g. xbt_BooleanType) are declared once, so the package no longer fails with duplicate global components.
+
+#### Additional fixes
+
+This release also includes a large set of correctness, validation, authorization and security hardening fixes found in an audit of score-http and score-web, including:
+
+- Input validation: blank or whitespace-only names are rejected for Code Lists, Agency ID List values, Context Schemes, Libraries, Module Sets, Releases, Tags and BIE Packages; Code List values require a Code and Meaning; OpenAPI Document URL/email fields and the Resource Name path are validated.
+- Authorization: stricter role and ownership checks for purging deleted Core Components, Code Lists and Agency ID Lists, for Module Set write services, tag and account endpoints, and BIE Package state changes; cross-origin state-changing requests are rejected and CORS uses an origin allow-list.
+- Security: SameSite=Lax session cookie, open-redirect fix in the GitHub connect flow, a session requirement and subscription limits on the WebSocket endpoint, PlantUML run in the sandbox profile.
+- Data integrity: circular base-ACC chains, module copy into itself, deleted ASCCPs/BCCPs appended to an ACC, and purges of components that are still referenced are now refused.
+- OpenAPI: nillable BIEs are expressed correctly for 3.0 (nullable) and 3.1; file names are safe for titles with special characters.
+UI: spinner, link and filter fixes on the Core Component, Data Type, Release Assignment, Home and Module pages; STOMP reconnects with back-off.
+
+### Platform updates
+
+- score-http upgraded to Spring Boot 4.1 (Spring Framework 7, Spring Security 7, Jakarta EE 11) on Java 21 ([Issue #1750](https://github.com/OAGi/Score/issues/1750))
+- score-web upgraded to Angular 22 with TypeScript 6.0 ([Issue #1749](https://github.com/OAGi/Score/issues/1749))
+- Routine library and security updates
+
+### Upgrade note
+
+Before proceeding with the upgrade, we strongly recommend backing up your data. Database version management is handled by Flyway. On first startup the backend automatically applies the V3_6_0 migration — which adds the passkey tables, the default primitive lookup indexes, the faster levenshtein function and the cc_change_log table with its triggers — so you do not need to manually apply a database migration SQL script.
+
+- **Java 21 is required** for score-http (previously Java 17).
+- Data-loader: use **data-loader 1.3.2** from [OAGi/oagis](https://github.com/OAGi/oagis) to load OAGIS release content. Earlier data-loader versions are not compatible with the 3.6.0 schema.
+- **Passkeys** are off until you configure them (see below). Without the settings, sign-in behaves exactly as before.
+
+### Docker environment
+
+If you are running connectCenter in a Docker environment, update the following image tags:
+
+- srt-web to 3.6.0
+- srt-http-gateway to 3.6.0
+- srt-repo to 3.6.0
+- redis to 7.4.8
+
+
+
 ## 3.5.3: Sep 29, 2026
 
 This release focuses on stability and operational readiness. It resolves a 500 error when expressing a BIE that uses a custom Agency ID List as its value domain, and it further hardens BIE uplifting for BIEs that involve reuse BIEs, building on the initial fix delivered in 3.5.1. On the operations side, the database connection pool size and log levels are now configurable, with safer defaults for production deployments, and associating GitHub issues with component revisions no longer alters the issues' GitHub state. The platform is refreshed with Spring Boot 3.5.16, Apache Tomcat 10.1.60, and Angular 21.2.24, together with a broad set of library and security updates, including the removal of an unused dependency chain that cleared CVE-2026-35568.
