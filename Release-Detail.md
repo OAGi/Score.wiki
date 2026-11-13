@@ -64,8 +64,10 @@ If you are running connectCenter in a Docker environment, update the following i
 
 - `srt-web` to `3.6.1`
 - `srt-http-gateway` to `3.6.1`
-- `srt-repo` to `3.6.1`
+- `srt-repo` to `3.6.1` (optional, see the note below)
 - `redis` to `7.4`
+
+> **Note on `srt-repo`:** `srt-repo` `3.6.1` is built from the same MariaDB 11.8.9 as `3.6.0`, and the seed data and database schema are unchanged. It only refreshes the operating-system packages of the image (for example, a security update of Perl). The database schema is updated by the backend through Flyway, so an existing installation keeps working with `srt-repo` `3.6.0`, and you may update it at your convenience. A new installation should use `3.6.1`.
 
 See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
 
