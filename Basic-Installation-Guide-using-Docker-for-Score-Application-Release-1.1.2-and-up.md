@@ -1,4 +1,4 @@
-This document is a deployment guide for Score using [Docker](https://www.docker.com). It is targeted at novice users who need a basic deployment configuration.
+This document is a deployment guide for connectCenter (Score) using [Docker](https://www.docker.com). It is targeted at novice users who need a basic deployment configuration.
 
 ## Prerequisites
 
@@ -12,20 +12,20 @@ This document is a deployment guide for Score using [Docker](https://www.docker.
 
 ## Deployment Structure
 
-Score runs as four containers that work together, as shown in the figure below.
+connectCenter runs as four containers that work together, as shown in the figure below.
 
-![Structure of Score deployed with Docker](images/score-deployment-structure.png)
+![Structure of connectCenter deployed with Docker](images/score-deployment-structure.png)
 
 | Service | Image | What it does | Port |
 |---|---|---|---|
 | `frontend` | `oagi1docker/srt-web` | The web user interface, served by NGINX. It forwards API requests to the backend. | `4200` |
-| `backend` | `oagi1docker/srt-http-gateway` | The Score application server (runs on Tomcat). | `8080` |
+| `backend` | `oagi1docker/srt-http-gateway` | The connectCenter application server (runs on Tomcat). | `8080` |
 | `db` | `oagi1docker/srt-repo` | The MariaDB database, with the initial data. | `3306` |
 | `redis` | `redis` | Redis, used for sessions and caching. | `6379` |
 
 ## Deployment
 
-The simplest way to run several containers together is [Docker Compose](https://docs.docker.com/compose/). The following is an example compose file for deploying Score.
+The simplest way to run several containers together is [Docker Compose](https://docs.docker.com/compose/). The following is an example compose file for deploying connectCenter.
 
 ```yaml
 services:
@@ -95,7 +95,7 @@ When the containers are running, open http://localhost:4200 in your browser. The
 
 ## Updating
 
-To update Score to a newer release:
+To update connectCenter to a newer release:
 
 1. Back up the database first. See [How to backup and restore Score data](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data).
 2. Read the [release notes](https://github.com/OAGi/Score/wiki/Release-Detail) of the new release for any additional steps.

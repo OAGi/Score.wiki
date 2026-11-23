@@ -97,7 +97,7 @@ https://auth.<mycompany>.com/.well-known/openid-configuration
 |---|---|---|---|
 | `RS_JWK_SET_URI` | `backend` | The JWK endpoint (`jwks_uri`) of your OIDC provider, used to validate the tokens presented to the external-api. | (none; required) |
 | `RS_ALLOWED_TYPES` | `backend` | The token types accepted by the backend, separated by commas. | `JWT,at+jwt` |
-| `backend_server` | `external-api` | The address of the Score backend that the external-api calls. | (none; required) |
+| `backend_server` | `external-api` | The address of the connectCenter backend that the external-api calls. | (none; required) |
 | `api_port` | `external-api` | The port the external-api listens on. | `3000` |
 | `default_library` | `external-api` | The name of the library used when a request does not specify one. | `connectSpec` |
 

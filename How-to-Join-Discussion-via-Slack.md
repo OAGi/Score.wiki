@@ -1,6 +1,6 @@
-The OAGi Score Slack channel is a place for interactive discussion and clarification about the issues filed in [GitHub](https://github.com/OAGi/Score/issues). Use it when a short conversation is easier than a long issue thread. Bug reports and feature requests should still be filed as GitHub issues so they can be tracked.
+The OAGi connectCenter (Score) Slack channel is a place for interactive discussion and clarification about the issues filed in [GitHub](https://github.com/OAGi/Score/issues). Use it when a short conversation is easier than a long issue thread. Bug reports and feature requests should still be filed as GitHub issues so they can be tracked.
 
-The Score channel is `score-tool-general` in the **OAGi Slack workspace**.
+The connectCenter channel is `score-tool-general` in the **OAGi Slack workspace**.
 
 ## How to join
 
@@ -15,7 +15,7 @@ For more about the community, see [Join Us On Slack](https://oagi.org/pages/join
 
 ## What you can expect
 
-The OAGi Slack workspace is not limited to Score. Besides the `score-tool-general` channel, it offers:
+The OAGi Slack workspace is not limited to connectCenter. Besides the `score-tool-general` channel, it offers:
 
 - Quick help from other users and experts.
 - Discussions organized into separate channels.
@@ -27,5 +27,5 @@ The OAGi Slack workspace is not limited to Score. Besides the `score-tool-genera
 ## Tips for asking in the channel
 
 - Mention the GitHub issue number (for example, `#123`) when your question is about an existing issue.
-- State the Score version you are using.
+- State the connectCenter version you are using.
 - For anything that needs to be tracked or fixed, [file a GitHub issue](https://github.com/OAGi/Score/issues/new) as well.

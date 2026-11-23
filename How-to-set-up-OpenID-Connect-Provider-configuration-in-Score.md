@@ -1,11 +1,11 @@
-Score can sign users in through an external OpenID Connect (OIDC) Identity Provider (IdP) such as Google. Each IdP is registered by inserting rows into two database tables: `oauth2_app` (one row per provider) and `oauth2_app_scope` (one row per requested scope).
+connectCenter (Score) can sign users in through an external OpenID Connect (OIDC) Identity Provider (IdP) such as Google. Each IdP is registered by inserting rows into two database tables: `oauth2_app` (one row per provider) and `oauth2_app_scope` (one row per requested scope).
 
 ## Setup at a glance
 
-1. **Register Score in your IdP** and obtain a *Client ID* and *Client Secret*. The IdP will ask for Score's [Redirection URI](#redirection-uri).
+1. **Register connectCenter in your IdP** and obtain a *Client ID* and *Client Secret*. The IdP will ask for connectCenter's [Redirection URI](#redirection-uri).
 2. **Insert the provider** into `oauth2_app` and its scopes into `oauth2_app_scope` (see the [example](#example-google)).
 3. **Restart `http-gateway`.** Provider settings are loaded at startup, so any change in these tables takes effect only after a restart.
-4. **Open the Score sign-in page.** A button for the provider should appear.
+4. **Open the connectCenter sign-in page.** A button for the provider should appear.
 
 ## `oauth2_app` columns
 
@@ -13,18 +13,18 @@ Score can sign users in through an external OpenID Connect (OIDC) Identity Provi
 
 | Column | Description | Example |
 |---|---|---|
-| `provider_name` | Score's internal name for the provider. Must be unique. It is also used in the redirection URI. | `google` |
+| `provider_name` | connectCenter's internal name for the provider. Must be unique. It is also used in the redirection URI. | `google` |
 | `redirect_uri` | The URL the IdP sends the user back to after sign-in. See [Redirection URI](#redirection-uri). | `https://example.score.com/api/oauth2/code/google` |
 | `client_id` | The ID issued by the IdP for the registered application. See your IdP's documentation. | `506273723586-********.apps.googleusercontent.com` |
 | `client_secret` | The secret issued by the IdP for the registered application. Keep it confidential. | `********` |
-| `client_authentication_method` | How Score authenticates itself to the IdP's token endpoint. `basic` or `post` (the full names `client_secret_basic` and `client_secret_post` are also accepted). | `post` |
+| `client_authentication_method` | How connectCenter authenticates itself to the IdP's token endpoint. `basic` or `post` (the full names `client_secret_basic` and `client_secret_post` are also accepted). | `post` |
 | `authorization_grant_type` | The OAuth 2.0 grant type. For sign-in this is normally `authorization_code`. | `authorization_code` |
 
 ### IdP endpoints (configure one of the two options)
 
 | Option | Columns | When to use |
 |---|---|---|
-| **A. Discovery (recommended)** | `issuer_uri` | The IdP supports the Well-Known URI Discovery mechanism, i.e. it serves `<issuer>/.well-known/openid-configuration`. Score reads all endpoints from there. |
+| **A. Discovery (recommended)** | `issuer_uri` | The IdP supports the Well-Known URI Discovery mechanism, i.e. it serves `<issuer>/.well-known/openid-configuration`. connectCenter reads all endpoints from there. |
 | **B. Manual** | `authorization_uri`, `token_uri`, `user_info_uri`, `jwk_set_uri` | The IdP does not support discovery. Enter each endpoint yourself. |
 
 If `issuer_uri` is set, the four manual endpoints are not used.
@@ -54,7 +54,7 @@ The IdP must know where to send the user after sign-in, so register this URL in 
 | Part | Meaning |
 |---|---|
 | `scheme` | `http` or `https`. |
-| `hostname` | The hostname of Score. A port number may follow if Score uses a non-default one. |
+| `hostname` | The hostname of connectCenter. A port number may follow if connectCenter uses a non-default one. |
 | `provider_name` | The value of the `provider_name` column. |
 
 The same URL must be stored in the `redirect_uri` column. Where to register it differs by IdP; see your IdP's documentation.

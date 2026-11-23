@@ -1,13 +1,13 @@
-This page describes how to back up the Score database and restore it from a backup, for example before upgrading Score. If you are already familiar with dumping a database, you can skip it.
+This page describes how to back up the connectCenter (Score) database and restore it from a backup, for example before upgrading connectCenter. If you are already familiar with dumping a database, you can skip it.
 
-The Score database is a **MariaDB** database named `oagi`. Any SQL client that works with MariaDB can be used, and it makes no difference whether the database runs directly on a host or in a Docker container. Two ways are shown:
+The connectCenter database is a **MariaDB** database named `oagi`. Any SQL client that works with MariaDB can be used, and it makes no difference whether the database runs directly on a host or in a Docker container. Two ways are shown:
 
 | Method | Use it when |
 |---|---|
 | [A graphical SQL client](#a-using-a-graphical-sql-client-mysql-workbench-as-an-example) (MySQL Workbench is used as the example) | You prefer a GUI. Other clients, such as DBeaver or HeidiSQL, have equivalent export and import functions. |
 | [The command line](#b-using-the-command-line) (`mariadb-dump` / `mariadb`) | You work on a server, script your backups, or run the database in a container. |
 
-> **Before you back up:** make sure nobody is using Score while the dump is being made, so that no data changes in the middle of the backup. If you cannot stop Score, use the single-transaction option (`--single-transaction` on the command line, or *Create Dump in a Single Transaction* in MySQL Workbench). It takes the dump from one consistent snapshot, so changes made by others while the dump is running are not mixed in. All Score tables use InnoDB, which supports this.
+> **Before you back up:** make sure nobody is using connectCenter while the dump is being made, so that no data changes in the middle of the backup. If you cannot stop connectCenter, use the single-transaction option (`--single-transaction` on the command line, or *Create Dump in a Single Transaction* in MySQL Workbench). It takes the dump from one consistent snapshot, so changes made by others while the dump is running are not mixed in. All connectCenter tables use InnoDB, which supports this.
 >
 > **Include triggers and routines in the backup.** The command-line examples below do this explicitly. In a GUI client, make sure the corresponding options (for example *Dump Stored Procedures and Functions* and *Dump Triggers*) are enabled and that *Skip Triggers* is **not** selected.
 
@@ -15,17 +15,17 @@ The Score database is a **MariaDB** database named `oagi`. Any SQL client that w
 
 ## 1. Connect to Score database
 
-Connect to the database server where Score's database is installed. The default connection values are:
+Connect to the database server where connectCenter's database is installed. The default connection values are:
 
 | Setting | Default |
 |---|---|
 | Host | `127.0.0.1` |
 | Port | `3306` |
 | User | `oagi` |
-| Password | The password set for your installation. Ask your Score administrator if you do not know it. |
+| Password | The password set for your installation. Ask your connectCenter administrator if you do not know it. |
 | Default Schema | `oagi` |
 
-If you run Score's `docker-compose.yml` as provided, the database is published on a different host port (for example `3307`) to avoid clashing with a database already installed on the host. Check the `ports` entry of the `db` service.
+If you run connectCenter's `docker-compose.yml` as provided, the database is published on a different host port (for example `3307`) to avoid clashing with a database already installed on the host. Check the `ports` entry of the `db` service.
 
 ![host](https://user-images.githubusercontent.com/10194354/96602574-298c9800-12c1-11eb-9839-cad0e6217d22.png)
 
@@ -85,7 +85,7 @@ mariadb -h127.0.0.1 -P3306 -uoagi -p oagi < score_dump.sql
 
 ## If the database runs in a Docker container
 
-Run the same commands inside the container, so no port or client installation on the host is needed. With Score's `docker-compose.yml`, the database service is named `db`.
+Run the same commands inside the container, so no port or client installation on the host is needed. With connectCenter's `docker-compose.yml`, the database service is named `db`.
 
 ```bash
 # Type the password once (nothing is echoed); it is passed to the container, not written on the command line

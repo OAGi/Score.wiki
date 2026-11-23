@@ -1,4 +1,4 @@
-This is a step-by-step guide to running Score on your own machine for development. You will run the database and Redis in Docker, the backend (`score-http`) with a JDK and Maven, and the frontend (`score-web`) with Node.js.
+This is a step-by-step guide to running connectCenter (Score) on your own machine for development. You will run the database and Redis in Docker, the backend (`score-http`) with a JDK and Maven, and the frontend (`score-web`) with Node.js.
 
 ## Overview
 
@@ -9,9 +9,9 @@ This is a step-by-step guide to running Score on your own machine for developmen
 | Backend | `score-http` | JDK 21, Maven (included as `mvnw`) | `9000` | `./mvnw spring-boot:run` |
 | Frontend | `score-web` | Node.js 22 and npm | `4200` | `npm start` |
 
-The frontend development server forwards requests for `/api` and `/ws` to the backend on `127.0.0.1:9000`, so you open Score in the browser at `http://localhost:4200`.
+The frontend development server forwards requests for `/api` and `/ws` to the backend on `127.0.0.1:9000`, so you open connectCenter in the browser at `http://localhost:4200`.
 
-> Versions change between Score releases. The required versions are defined in the project files, so check them if something does not match: the JDK in `score-http/pom.xml` (`maven.compiler.release`), and Node.js in `score-web/package.json` (`engines`) and `score-web/.nvmrc`.
+> Versions change between connectCenter releases. The required versions are defined in the project files, so check them if something does not match: the JDK in `score-http/pom.xml` (`maven.compiler.release`), and Node.js in `score-web/package.json` (`engines`) and `score-web/.nvmrc`.
 
 ## 1. Prerequisites
 
