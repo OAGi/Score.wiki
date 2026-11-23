@@ -1,61 +1,109 @@
-The following instructions describe how to create Score backups to keep data for purposes such as preparing Score upgrade. If you are familiar with making a dump from database schemas, you can skip this. 
+This page describes how to back up the Score database and restore it from a backup, for example before upgrading Score. If you are already familiar with dumping a database, you can skip it.
 
-Although there are a lot of SQL client programs supported MySQL database, we recommend to use [MySQL Workbench](https://www.mysql.com/products/workbench/), a visual SQL development software powered by MySQL development team and it is available on Windows, Linux, and Mac OS X environments. Instead of using MySQL workbench, you can use [mysqldump](https://dev.mysql.com/doc/refman/5.7/en/mysqldump.html) command in MySQL client programs. The next sections illustrate steps to create backup data in both ways.
+The Score database is a **MariaDB** database named `oagi`. Any SQL client that works with MariaDB can be used, and it makes no difference whether the database runs directly on a host or in a Docker container. Two ways are shown:
 
-# Using MySQL Workbench
+| Method | Use it when |
+|---|---|
+| [A. A graphical SQL client](#a-using-a-graphical-sql-client-mysql-workbench-as-an-example) (MySQL Workbench is used as the example) | You prefer a GUI. Other clients, such as DBeaver or HeidiSQL, have equivalent export and import functions. |
+| [B. The command line](#b-using-the-command-line) (`mariadb-dump` / `mariadb`) | You work on a server, script your backups, or run the database in a container. |
+
+> **Before you back up:** make sure nobody is using Score while the dump is being made, so that no data changes in the middle of the backup. If you cannot stop Score, use the single-transaction option (`--single-transaction` on the command line, or *Create Dump in a Single Transaction* in MySQL Workbench). It takes the dump from one consistent snapshot, so changes made by others while the dump is running are not mixed in. All Score tables use InnoDB, which supports this.
+>
+> **Include triggers and routines in the backup.** The command-line examples below do this explicitly. In a GUI client, make sure the corresponding options (for example *Dump Stored Procedures and Functions* and *Dump Triggers*) are enabled and that *Skip Triggers* is **not** selected.
+
+# A. Using a graphical SQL client (MySQL Workbench as an example)
 
 ## 1. Connect to Score database
 
-Connect to mysql on the host where Score database is installed.
+Connect to the database server where Score's database is installed. The default connection values are:
 
-> Host: "127.0.0.1" (default)
->
-> User: "oagi" (default)
->
-> Password: "oagi" (default)
->
-> Default Schema: "oagi"
+| Setting | Default |
+|---|---|
+| Host | `127.0.0.1` |
+| Port | `3306` |
+| User | `oagi` |
+| Password | `oagi` |
+| Default Schema | `oagi` |
+
+If you run Score's `docker-compose.yml` as provided, the database is published on a different host port (for example `3307`) to avoid clashing with a database already installed on the host. Check the `ports` entry of the `db` service.
 
 ![host](https://user-images.githubusercontent.com/10194354/96602574-298c9800-12c1-11eb-9839-cad0e6217d22.png)
 
-## 2. Use `Data Export` to back up.
+## 2. Export (back up)
 
-- Go to *Server > Data Export* menu.
-- Select the `oagi` schema for the target database schema and check all checkboxes for tables.
-- Choose `Export to Self-Contained File` option in export options. The path in the input text field will use to write data.
-- If you do not want to stop Score services, check `Create Dump in a Single Transaction` option. *We strongly recommend to not use this option. Instead, make sure that no one can use Score services during making a dump file.*
-- Click `Start Export` button to proceed.
-- After the process is finished, you can find the dump file at a path specified on `Self-Contained File` export options.
+In MySQL Workbench:
+
+1. Go to **Server > Data Export**.
+2. Select the `oagi` schema and check all of its tables.
+3. Choose **Export to Self-Contained File**. The path in the text field is where the dump will be written.
+4. Make sure triggers and routines are included (see the note above).
+5. Click **Start Export**.
+6. When it finishes, find the dump file at the path you specified.
 
 ![menu_import_export](https://user-images.githubusercontent.com/10194354/96602275-d7e40d80-12c0-11eb-9d88-18308a7baa4e.png)
 
 ![export](https://user-images.githubusercontent.com/10194354/96602270-d74b7700-12c0-11eb-9cd9-6b695d1ba19e.png)
 
-## 3. Use `Data Import` to restore
+## 3. Import (restore)
 
-- Go to *Server > Data Import* menu.
-- Choose `Import from Self-Contained File` import option and select the dump file you exported before.
-- Select `oagi` schema for the target database schema.
-- Click `Start Import` button.
+In MySQL Workbench:
+
+1. Go to **Server > Data Import**.
+2. Choose **Import from Self-Contained File** and select the dump file you exported.
+3. Select the `oagi` schema as the target.
+4. Click **Start Import**.
 
 ![import](https://user-images.githubusercontent.com/10194354/96602266-d581b380-12c0-11eb-93d0-d0804e91df00.png)
 
+# B. Using the command line
 
-# Using mysqldump command
+MariaDB provides `mariadb-dump` (back up) and `mariadb` (restore). In older MariaDB versions, and in MySQL client packages, the same programs are called `mysqldump` and `mysql`; the options below are the same.
 
-Alternatively, you can use `mysqldump` command to make a dump file. Please see [the MySQL installation instruction](https://dev.mysql.com/doc/refman/8.0/en/installing.html) to obtain this. You also can find details at [the mysqldump reference manual page](https://dev.mysql.com/doc/refman/8.0/en/mysqldump.html).
+| Option | Meaning | Default |
+|---|---|---|
+| `-h` | Hostname | `127.0.0.1` |
+| `-P` | Port | `3306` |
+| `-u` | User | `oagi` |
+| `-p` | Ask for the password. Type it when prompted rather than on the command line, so it does not stay in your shell history. | `oagi` |
+| last argument | Database name | `oagi` |
 
-The general syntax of mysqldump command is in the following,
-> shell> mysqldump [options] db_name
+## 1. Export (back up)
 
-- Options
-   - -h: Hostname, "127.0.0.1" (default)
-   - -u: Username, "oagi" (default)
-   - -p: Password, "oagi" (default)
-   - db_name: Database name, "oagi" (default)
+```bash
+mariadb-dump -h127.0.0.1 -P3306 -uoagi -p \
+  --single-transaction --routines --triggers \
+  oagi > score_dump.sql
+```
 
-## 1. Export
-> mysqldump -h127.0.0.1 -uoagi -poagi oagi > score_dump.sql
+## 2. Import (restore)
 
-## 2. Import
-> mysqldump -h127.0.0.1 -uoagi -poagi oagi < score_dump.sql
+Restoring uses the **`mariadb`** client (not `mariadb-dump`) and reads the dump file as input. The target database `oagi` must already exist.
+
+```bash
+mariadb -h127.0.0.1 -P3306 -uoagi -p oagi < score_dump.sql
+```
+
+## If the database runs in a Docker container
+
+Run the same commands inside the container, so no port or client installation on the host is needed. With Score's `docker-compose.yml`, the database service is named `db`.
+
+```bash
+# Type the password once (nothing is echoed); it is passed to the container, not written on the command line
+read -rs MYSQL_PWD && export MYSQL_PWD
+
+# Back up
+docker compose exec -T -e MYSQL_PWD db \
+  mariadb-dump -uoagi --single-transaction --routines --triggers oagi > score_dump.sql
+
+# Restore
+docker compose exec -T -e MYSQL_PWD db mariadb -uoagi oagi < score_dump.sql
+```
+
+The `-T` option turns off the pseudo-terminal. It is needed because the dump is redirected to or from a file.
+
+## Troubleshooting
+
+- **`Unknown table 'COLUMN_STATISTICS' in information_schema`**: this happens when a MySQL 8 `mysqldump` (including the one bundled with MySQL Workbench) is used against MariaDB. Add `--column-statistics=0` to the command.
+- **`mariadb-dump` or `mariadb`: command not found**: your installation is probably older, or only the MySQL client is installed. Use `mysqldump` and `mysql` instead; the options are the same.
+
+For more details, see the [MariaDB documentation for `mariadb-dump`](https://mariadb.com/kb/en/mariadb-dump/).
