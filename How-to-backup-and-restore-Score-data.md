@@ -4,8 +4,8 @@ The Score database is a **MariaDB** database named `oagi`. Any SQL client that w
 
 | Method | Use it when |
 |---|---|
-| [A. A graphical SQL client](#a-using-a-graphical-sql-client-mysql-workbench-as-an-example) (MySQL Workbench is used as the example) | You prefer a GUI. Other clients, such as DBeaver or HeidiSQL, have equivalent export and import functions. |
-| [B. The command line](#b-using-the-command-line) (`mariadb-dump` / `mariadb`) | You work on a server, script your backups, or run the database in a container. |
+| [A graphical SQL client](#a-using-a-graphical-sql-client-mysql-workbench-as-an-example) (MySQL Workbench is used as the example) | You prefer a GUI. Other clients, such as DBeaver or HeidiSQL, have equivalent export and import functions. |
+| [The command line](#b-using-the-command-line) (`mariadb-dump` / `mariadb`) | You work on a server, script your backups, or run the database in a container. |
 
 > **Before you back up:** make sure nobody is using Score while the dump is being made, so that no data changes in the middle of the backup. If you cannot stop Score, use the single-transaction option (`--single-transaction` on the command line, or *Create Dump in a Single Transaction* in MySQL Workbench). It takes the dump from one consistent snapshot, so changes made by others while the dump is running are not mixed in. All Score tables use InnoDB, which supports this.
 >
