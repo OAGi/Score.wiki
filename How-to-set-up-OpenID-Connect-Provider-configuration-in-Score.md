@@ -1,18 +1,74 @@
-The configuration of the Identity Provider (IdP) should be inserted into `oauth2_app` table and `oauth2_app_scope` table in the database including the following properties.
+Score can sign users in through an external OpenID Connect (OIDC) Identity Provider (IdP) such as Google. Each IdP is registered by inserting rows into two database tables: `oauth2_app` (one row per provider) and `oauth2_app_scope` (one row per requested scope).
 
-1.	Provider Name (`oauth2_app`.`provider_name` column) – Score’s internal name of the provider. It must be unique.
-2.	IdP Endpoint(s):
-a.	Issuer Endpoint (`oauth2_app`.`issuer_uri` column) – an OpenID Connect Provider may provide ‘/.well-known/openid-configuration’ endpoint that returns meta-data of provider’s information. This issuer endpoint is a base endpoint of the provider that supports the Well-Known URI Discovery mechanism.
-b.	Authorization Endpoint, Token Endpoint, User Info Endpoint, and JSON Web Key Set Endpoint (`oauth2_app`.`authorization_uri`, `oauth2_app`.`token_uri`, `oauth2_app`.`user_info_uri`, and `oauth2_app`.`jwk_set_uri` columns, respectively) – These information can be used in case that the provider does not support the Well-Known URI Discovery mechanism.
-3.	Redirection URI (`oauth2_app`.`redirect_uri` column) – The external IdP should know the redirection URI to send the result of the client sign-in request by OAuth 2.0 flows. This has the following form: ‘{scheme}://{hostname}/api/oauth2/code/{provider_name}’. (‘scheme’: ‘http’ or ‘https’. It may have a specific port number., ‘hostname’: the hostname of Score, ‘provider_name’: defined in `provider_name` column.) This value may need to be registered in your IdP configuration. See your IdP documentation for details.
-4.	Client ID and Client Secret (`oauth2_app`.`client_id` and `oauth2_app`.`client_secret` columns) – These are the values issued by IdP for the registered application. See your IdP documentation for details.
-5.	Client Authentication Method and Authorization Grant Type (`oauth2_app`.`client_authentication_method` and `oauth2_app`.`authorization_grant_type` columns) – Possible values for `client_authentication_method` are ‘basic’ or ‘post’, and for ‘authroization_grant_type’ are ‘authorization_code’, ‘client_credentials’, ‘password’, etc. See your IdP documentation for details.)
-6.	(Optional) Prompt Parameter (`oauth2_app`.`prompt` column) – Some IdP supports the prompt parameter to provide display options during sign-in process. Typical values for the prompt are ‘none’, ‘login’, ‘consent’. See your IdP documentation for details.
-7.	Display provider name, Font color, Background color, and display order (`oauth2_app`.`display_provider_name`, `oauth2_app`.`font_color`, `oauth2_app`.`background_color`, and `oauth2_app`.`display_order` columns, respectively) – These are customizable options for the UI button in Score sign-in page.
-8.	Disable Indicator (`oauth2_app`.`is_disabled` column) – If this column sets to 1 (true), the UI button for this provider will not be exposed. Default is 0 (false).
-9.	Scope(s) (`oauth2_app_scope`.`scope` column) – OpenID Connect supports several scopes such as ‘openid’, ‘profile’, ‘email’, and ‘phone’. These scopes for the application should insert into `oauth2_app_scope` table.
+## Setup at a glance
 
-Note that all fields are mandatory except Prompt Parameter. Regarding of IdP Endpoint(s), either a) or b) should be configured. Whenever the property is changed in DB, the application, especially `http-gateway`, must restart to load changed information. The following is an example query to insert these properties.
+1. **Register Score in your IdP** and obtain a *Client ID* and *Client Secret*. The IdP will ask for Score's [Redirection URI](#redirection-uri).
+2. **Insert the provider** into `oauth2_app` and its scopes into `oauth2_app_scope` (see the [example](#example-google)).
+3. **Restart `http-gateway`.** Provider settings are loaded at startup, so any change in these tables takes effect only after a restart.
+4. **Open the Score sign-in page.** A button for the provider should appear.
+
+## `oauth2_app` columns
+
+### Required
+
+| Column | Description | Example |
+|---|---|---|
+| `provider_name` | Score's internal name for the provider. Must be unique. It is also used in the redirection URI. | `google` |
+| `redirect_uri` | The URL the IdP sends the user back to after sign-in. See [Redirection URI](#redirection-uri). | `https://example.score.com/api/oauth2/code/google` |
+| `client_id` | The ID issued by the IdP for the registered application. See your IdP's documentation. | `506273723586-********.apps.googleusercontent.com` |
+| `client_secret` | The secret issued by the IdP for the registered application. Keep it confidential. | `********` |
+| `client_authentication_method` | How Score authenticates itself to the IdP's token endpoint. `basic` or `post` (the full names `client_secret_basic` and `client_secret_post` are also accepted). | `post` |
+| `authorization_grant_type` | The OAuth 2.0 grant type. For sign-in this is normally `authorization_code`. | `authorization_code` |
+
+### IdP endpoints (configure one of the two options)
+
+| Option | Columns | When to use |
+|---|---|---|
+| **A. Discovery (recommended)** | `issuer_uri` | The IdP supports the Well-Known URI Discovery mechanism, i.e. it serves `<issuer>/.well-known/openid-configuration`. Score reads all endpoints from there. |
+| **B. Manual** | `authorization_uri`, `token_uri`, `user_info_uri`, `jwk_set_uri` | The IdP does not support discovery. Enter each endpoint yourself. |
+
+If `issuer_uri` is set, the four manual endpoints are not used.
+
+### Optional
+
+| Column | Description | Default |
+|---|---|---|
+| `prompt` | Value of the OIDC `prompt` parameter sent to the IdP. Typical values: `none`, `login`, `consent`. See your IdP's documentation. | not sent |
+| `end_session_endpoint` | The IdP's logout (end-session) endpoint. | none |
+| `display_provider_name` | Text shown on the sign-in button. | none |
+| `background_color` | Background color of the sign-in button (e.g. `#df4930`). | none |
+| `font_color` | Text color of the sign-in button (e.g. `#ffffff`). | none |
+| `display_order` | Order of the button among multiple providers. | `0` |
+| `is_disabled` | `1` hides the provider's button; `0` shows it. | `0` |
+
+The display columns are technically optional, but you will normally want to set at least `display_provider_name` so users can recognize the button.
+
+### Redirection URI
+
+The IdP must know where to send the user after sign-in, so register this URL in the IdP's application settings:
+
+```
+{scheme}://{hostname}/api/oauth2/code/{provider_name}
+```
+
+| Part | Meaning |
+|---|---|
+| `scheme` | `http` or `https`. |
+| `hostname` | The hostname of Score. A port number may follow if Score uses a non-default one. |
+| `provider_name` | The value of the `provider_name` column. |
+
+The same URL must be stored in the `redirect_uri` column. Where to register it differs by IdP; see your IdP's documentation.
+
+## `oauth2_app_scope` columns
+
+| Column | Description | Example |
+|---|---|---|
+| `oauth2_app_id` | The `oauth2_app` row this scope belongs to. | (looked up by `provider_name`) |
+| `scope` | One OIDC scope per row. Common scopes: `openid`, `profile`, `email`, `phone`. | `openid` |
+
+## Example: Google
+
+All credentials below are placeholders; use the values issued by your IdP.
 
 ```sql
 INSERT INTO `oauth2_app`
@@ -28,8 +84,8 @@ VALUES
 ('google',
  'https://accounts.google.com',
  'https://example.score.com/api/oauth2/code/google',
- '506273723586-umjg2hc17g0ggtpju4cd6q3bak19f2tk.apps.googleusercontent.com',
- 'kDLG5anRHSqc0lz3ZXTSFCqn',
+ '506273723586-********.apps.googleusercontent.com',
+ '********',
  'post',
  'authorization_code',
  'Google', '#df4930', '#ffffff');
@@ -40,3 +96,13 @@ VALUES
 ((SELECT `oauth2_app_id` FROM `oauth2_app` WHERE `provider_name` = 'google'), 'profile'),
 ((SELECT `oauth2_app_id` FROM `oauth2_app` WHERE `provider_name` = 'google'), 'email');
 ```
+
+After running the queries, restart `http-gateway`.
+
+## Hiding a provider without deleting it
+
+```sql
+UPDATE `oauth2_app` SET `is_disabled` = 1 WHERE `provider_name` = 'google';
+```
+
+Restart `http-gateway` afterwards. Set `is_disabled` back to `0` to show the button again.
