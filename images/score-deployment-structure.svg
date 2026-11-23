@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="760" height="490" fill="#ffffff"/>
+
+  <!-- outside -->
+  <rect x="270" y="14" width="220" height="48" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+  <text x="380" y="43" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">User's web browser</text>
+  <text x="42" y="43" font-size="13" fill="#64748b">External</text>
+
+  <!-- docker host boundary -->
+  <rect x="24" y="98" width="712" height="372" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="42" y="122" font-size="13" fill="#64748b">Internal: Docker host (Docker Compose network)</text>
+
+  <!-- browser <-> frontend -->
+  <line x1="380" y1="62" x2="380" y2="150" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="392" y="88" font-size="12.5" fill="#334155">HTTP(S)</text>
+  <text x="392" y="106" font-size="12.5" fill="#334155">port 4200</text>
+
+  <!-- frontend -->
+  <rect x="245" y="150" width="270" height="74" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="173" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">frontend</text>
+  <text x="380" y="192" text-anchor="middle" font-size="12.5" fill="#1e293b">oagi1docker/srt-web</text>
+  <text x="380" y="210" text-anchor="middle" font-size="12.5" fill="#1e293b">NGINX · web user interface · :4200</text>
+
+  <!-- frontend <-> backend -->
+  <line x1="380" y1="224" x2="380" y2="262" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="392" y="248" font-size="12.5" fill="#334155">REST API / WebSocket</text>
+
+  <!-- backend -->
+  <rect x="245" y="262" width="270" height="74" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="380" y="285" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">backend</text>
+  <text x="380" y="304" text-anchor="middle" font-size="12.5" fill="#1e293b">oagi1docker/srt-http-gateway</text>
+  <text x="380" y="322" text-anchor="middle" font-size="12.5" fill="#1e293b">Score application on Tomcat · :8080</text>
+
+  <!-- backend -> db / redis -->
+  <line x1="320" y1="336" x2="210" y2="386" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="196" y="364" text-anchor="end" font-size="12.5" fill="#334155">SQL (JDBC)</text>
+  <line x1="440" y1="336" x2="550" y2="386" stroke="#475569" stroke-width="2" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="564" y="364" font-size="12.5" fill="#334155">sessions / cache</text>
+
+  <!-- db -->
+  <rect x="75" y="386" width="270" height="74" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="210" y="409" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">db</text>
+  <text x="210" y="428" text-anchor="middle" font-size="12.5" fill="#1e293b">oagi1docker/srt-repo (MariaDB) · :3306</text>
+  <text x="210" y="446" text-anchor="middle" font-size="12.5" fill="#1e293b">data volume: db-volume</text>
+
+  <!-- redis -->
+  <rect x="415" y="386" width="270" height="74" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="550" y="409" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a">redis</text>
+  <text x="550" y="428" text-anchor="middle" font-size="12.5" fill="#1e293b">redis · :6379</text>
+  <text x="550" y="446" text-anchor="middle" font-size="12.5" fill="#1e293b">data volume: redis-volume</text>
+</svg>
