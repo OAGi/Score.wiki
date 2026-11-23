@@ -22,7 +22,7 @@ Connect to the database server where Score's database is installed. The default 
 | Host | `127.0.0.1` |
 | Port | `3306` |
 | User | `oagi` |
-| Password | `oagi` |
+| Password | The password set for your installation. Ask your Score administrator if you do not know it. |
 | Default Schema | `oagi` |
 
 If you run Score's `docker-compose.yml` as provided, the database is published on a different host port (for example `3307`) to avoid clashing with a database already installed on the host. Check the `ports` entry of the `db` service.
@@ -64,7 +64,7 @@ MariaDB provides `mariadb-dump` (back up) and `mariadb` (restore). In older Mari
 | `-h` | Hostname | `127.0.0.1` |
 | `-P` | Port | `3306` |
 | `-u` | User | `oagi` |
-| `-p` | Ask for the password. Type it when prompted rather than on the command line, so it does not stay in your shell history. | `oagi` |
+| `-p` | Ask for the password. Type it when prompted rather than on the command line, so it does not stay in your shell history. | (the password set for your installation) |
 | last argument | Database name | `oagi` |
 
 ## 1. Export (back up)
