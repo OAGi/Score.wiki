@@ -1254,8 +1254,7 @@ This patch release contains one urgent bug fix of a [BIE expression failure in c
 # 1.7.0
 Released 10/06/2020
 
-This release focuses on two new features to improve the application usability. [Synchronizing Version information with Version Identifier in BOD](https://github.com/OAGi/Score/issues/844) provides an efficient way to use version metadata in expressed BIEs. [Account lock feature](https://github.com/OAGi/Score/issues/892) also allows to control accounts access control by switching the account status to be enabled or disabled. Furthermore, security audits were performed using [OWASP ZAP](https://www.zaproxy.org/) and the application security has been strengthened, respectively. Please see [1.7 milestone](https://github.com/OAGi/Score/milestone/53?closed=1) for more details. The users who want to keep the database schema in sync with this release must execute the migration script [mig_1.6.0_to_1.7.0.sql](https://drive.google.com/file/d/14SN0KCiqqzR3cmHhBjCZsPXYNnrwyJbJ/view?usp=sharing). Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this.
-
+This release focuses on two new features to improve the application usability. [Synchronizing Version information with Version Identifier in BOD](https://github.com/OAGi/Score/issues/844) provides an efficient way to use version metadata in expressed BIEs. [Account lock feature](https://github.com/OAGi/Score/issues/892) also allows to control accounts access control by switching the account status to be enabled or disabled. Furthermore, security audits were performed using [OWASP ZAP](https://www.zaproxy.org/) and the application security has been strengthened, respectively. Please see [1.7 milestone](https://github.com/OAGi/Score/milestone/53?closed=1) for more details. The users who want to keep the database schema in sync with this release must execute the migration script [mig_1.6.0_to_1.7.0.sql](https://drive.google.com/file/d/14SN0KCiqqzR3cmHhBjCZsPXYNnrwyJbJ/view?usp=sharing).
 As always, before upgrade with database changes, [back up your data](https://github.com/OAGi/Score/wiki/How-to-backup-and-Restore-Score-data) first. 
 
 For the users who upgraded OAGIS 10.5 data to 10.6 by the migration script [oagis_10.5_to_10.6.sql](https://drive.google.com/open?id=1obPP_C64u1NK1_Nq465tQfqebQXmGx5x) in the earlier Score upgrade, [patch_oagis_10.5_to_10.6.sql](https://drive.google.com/file/d/1dmetmZg4N33x99KBOiVQwBrPOe6MezWj/view?usp=sharing) should be executed to fix [incorrectly OAGIS 10.5 to 10.6 data migration](https://github.com/OAGi/Score/issues/913). This script can be executed at any time during 1.7 Score upgrade.
@@ -1299,8 +1298,7 @@ $ docker volume ls | grep redis | awk '{print $2;}' | xargs docker volume rm
 # 1.6.0
 Released 09/03/2020
 
-In this release, we focus on the [integrating SSO issue](https://github.com/OAGi/Score/issues/728) to support [OpenID Connect 1.0 authentication protocol](https://openid.net/connect/) which allows separating an authentication process from Score. Please see [the instruction](https://github.com/OAGi/Score/wiki/How-to-set-up-OpenID-Connect-Provider-configuration-in-Score) to set up SSO configurations. Also, it has bug fixes including [occurring an unexpected error during expressing BIE with Meta Header](https://github.com/OAGi/Score/issues/871). Please see [1.6 milestone](https://github.com/OAGi/Score/milestone/52?closed=1) for more details. The users who want to keep the database schema in sync with this release must execute the migration script [mig_1.5.0_to_1.6.0.sql](https://drive.google.com/file/d/1kevSnJ2mA6fUjrJbpJquj6yiCre9mEDA/view?usp=sharing). Please see [the instruction for the migration process](https://github.com/OAGi/Score/wiki/Migration-Script) if you are not familiar with this.
-
+In this release, we focus on the [integrating SSO issue](https://github.com/OAGi/Score/issues/728) to support [OpenID Connect 1.0 authentication protocol](https://openid.net/connect/) which allows separating an authentication process from Score. Please see [the instruction](https://github.com/OAGi/Score/wiki/How-to-set-up-OpenID-Connect-Provider-configuration-in-Score) to set up SSO configurations. Also, it has bug fixes including [occurring an unexpected error during expressing BIE with Meta Header](https://github.com/OAGi/Score/issues/871). Please see [1.6 milestone](https://github.com/OAGi/Score/milestone/52?closed=1) for more details. The users who want to keep the database schema in sync with this release must execute the migration script [mig_1.5.0_to_1.6.0.sql](https://drive.google.com/file/d/1kevSnJ2mA6fUjrJbpJquj6yiCre9mEDA/view?usp=sharing).
 [`oagi1docker/srt-web`](https://hub.docker.com/r/oagi1docker/srt-web), [`oagi1docker/srt-http-gateway`](https://hub.docker.com/r/oagi1docker/srt-http-gateway), and [`oagi1docker/srt-repo`](https://hub.docker.com/r/oagi1docker/srt-repo) Docker images for this release are also updated on the [Docker Hub](https://hub.docker.com/u/oagi1docker). Please update your docker configurations to these images using the `1.6.0` tag. If you are using a `docker-compose.yml` file, you can use the instructions as shown below. Note that if `srt-repo` container has already a data volume in local, it will not be updated by changing the tag. In this case, apply the database migration script to use existing data with the new release; or remove the volume to initialize fresh data for clean installation (note: remove the volume will wipe out all existing data).
 
 - `srt-web` image got updated to 1.6.0
@@ -1546,7 +1544,7 @@ This release contains upgrading OAGIS 10.4 to 10.5 and new features of the JSON 
 
 See more at [SRT 1.1.1.2d milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/36).
 
-This release contains a database change. Please see the [Migration Scrip Page](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Migration-Script), if you are upgrading (not a clean install).
+This release contains a database change that affects upgrades (not a clean install).
 
 # 1.1.1.1
 This release contains few bug fixes.
@@ -1571,7 +1569,7 @@ See details about all bugs and enhancements [here](https://github.com/OAGi/OAGi-
 # 1.1.0_3d
 This release contains a schema fix of the `srt-repo` v1.1.0_0 for MySQL, which contains incorrect unique key on `abie` table. See the [Issue #548](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/issues/548).
 
-This release contains a database change. Please see the [Migration Scrip Page](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Migration-Script), if you are upgrading (not a clean install).
+This release contains a database change that affects upgrades (not a clean install).
 
 # 1.1.0_2
 This release contains a bug fix related to the code list. Check out the issues fixed in the [1.1.0.2 milestone](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/milestone/31).
@@ -1585,7 +1583,7 @@ By this release published, the prior docker image's tag name changes to 1.1.0.0 
 This release has a beta JSON schema generation function. It is beta because OAGi JSON/Mobile working group has not finalized the JSON schema Naming and Design Rules and respectively the necessary production rules to generate JSON schema from the SRT repository. Please make sure that your `docker-compose.yml` file points to the image tags 1.1.0 for both the `oagi1docker/srt-repo` and `oagi1docker/srt-web`. Please read below if you are not doing a clean docker-based installation of 1.1.0. 
 
 **IMPORTANT** Please note that there are database changes in this release. For the docker-based deployment, if you have the prior version of the srt-repo docker image, you MUST execute a database script to alter your schema and data (docker will not overwrite existing repository installation even if you have updated the `docker-compose.yml` file to point to 'oagi1docker/srt-repo`). The script which contains DDL and DML statements can be downloaded here [migration script](https://drive.google.com/drive/u/0/folders/1BRRGaAYUVtNPQhmAiPWD0dJGjOVNraef). Optionally, you can read the database change note in [1.0.0 to 1.1.0 document](https://drive.google.com/open?id=1kvmNsvmtI9F6wXNXLW0pJmTzl4aBsXLKD6Q4NNHmRpg). 
-In order to run the script, you can use any SQL clients like the [Oracle SQL Developer](http://www.oracle.com/technetwork/developer-tools/sql-developer/overview/index.html). See more details [here](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/Migration-Script). Instead, the SQL\*Plus in the docker container also can be used. The following command prompt sequences describe how to run the script in the SQL\*Plus.
+In order to run the script, you can use any SQL clients like the [Oracle SQL Developer](http://www.oracle.com/technetwork/developer-tools/sql-developer/overview/index.html). Instead, the SQL\*Plus in the docker container also can be used. The following command prompt sequences describe how to run the script in the SQL\*Plus.
 
 ```
 > CNT_ID=`docker container ls | grep srt-repo | awk '{print $1}'` # Suppose that the srt-repo is running.
