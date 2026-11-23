@@ -1,3 +1,0 @@
-- Update srt-web release number in app.json
-- Update http-... release number in pom.
-....
