@@ -12,7 +12,9 @@ This document is a deployment guide for Score using [Docker](https://www.docker.
 
 ## Deployment Structure
 
-Score runs as four containers that work together:
+Score runs as four containers that work together, as shown in the figure below. (The database labeled "mysql" in the figure is MariaDB.)
+
+![Structure of NIST/OAGi Score Application](https://user-images.githubusercontent.com/16102116/56764494-ccb72c80-6772-11e9-8ce5-b31da483623d.png)
 
 | Service | Image | What it does | Port |
 |---|---|---|---|
