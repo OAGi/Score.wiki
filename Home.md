@@ -22,7 +22,7 @@ This wiki covers installing, operating, and contributing to connectCenter. For h
 |---|---|
 | [Basic Installation Guide using Docker](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up) | Deploying the four containers (frontend, backend, database, Redis) with Docker Compose, and updating to a new release. |
 | [Release Detail](https://github.com/OAGi/Score/wiki/Release-Detail) | Release notes of every release, newest first, with the steps needed to upgrade. |
-| [Score Release Numbering Scheme](https://github.com/OAGi/Score/wiki/Score-Release-Numbering-Scheme) | What the numbers in a release (for example 3.6.1) mean, and which Docker images change in each kind of release. |
+| [Score Release Numbering Scheme](https://github.com/OAGi/Score/wiki/Score-Release-Numbering-Scheme) | What the numbers in a release mean, which Docker images a release provides, and how database changes are applied. |
 | [How to backup and restore Score data](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data) | Backing up and restoring the database with a SQL client or the command line, with or without Docker. |
 
 ## Sign-in and integration

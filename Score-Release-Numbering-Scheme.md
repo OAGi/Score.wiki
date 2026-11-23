@@ -1,23 +1,43 @@
-We will use 4 numbering fields to number the releases. The first three are separated by a dot and the last field is separated an under bar.
+connectCenter (Score) releases are numbered with up to four fields separated by dots: `MAJOR.MINOR.PATCH`, and `MAJOR.MINOR.PATCH.HOTFIX` for a hotfix. This page explains what the fields mean and what a release contains.
 
-* The first number indicates significant improvements or changes that may contain backward incompatibility changes (i.e., some data may be loss) to the application logic and/or database schema. The term 'significant' is fuzzy. The release may indeed contain no database change. When the first number increases we'll always provide a new database docker image, a new application docker image, and a data migration script. Data migration script may be an import/export procedure or database script or both.
+## The fields
 
-* The second number indicates changes that involve database updates within the first number. When this second number increases, we'll always provide a new  database docker image, a new application docker image, and a data migration script.
+The fields describe the **impact of the functional change**. Whether a release changes the database does not decide which field increases: any release can include a database change (see [Database changes](#database-changes)).
 
-* The third number indicates changes only to the application within the first and second number combination. When this third number increases, only a new application docker image is provided. If this last number is not present, assume 0. No database image and data migration script will be provided.
+| Field | Name | Changes when |
+|---|---|---|
+| 1st | Major | A change that fundamentally alters the structure of the application, in its logic or its database schema. It may contain backward incompatibility (that is, some data may be lost). |
+| 2nd | Minor | A new capability is introduced, rather than an improvement of an existing one. |
+| 3rd | Patch | Bug fixes and improvements of existing features. If this field is not present, assume `0`. |
+| 4th | Hotfix | An urgent fix of a high-priority bug that cannot wait for the next release. Hotfixes are created only against the latest release while the next one is being developed. |
 
-* The fourth number indicates a patch/quick-fix release. The intention of patch release is only to prevent disruption to the development of the next dot release when there is a high-priority bug. In other words, we will only create patch releases against the latest dot release (while we are working on the next release).  For example, if the next release that we are working on is 1.2.3, the previous release 1.2.2, we will only create patches against 1.2.2. There may or may not be database change occurring with the patch release and if there is, the release will be suffixed with 'd' and a data migration script will be provided.
+## What a release provides
 
-Example.
-* Release 1.0.0 => the first release. Database image with tag 1.0.0 and application docker image with tag 1.0.0 are available.
-* Release 1.0.1 => minor bug fixes, enhancements to the first release. No database upgrade. Application docker image with tag 1.0.1 will be available. It is supposed to use the database image with tag 1.0.0.
-* Release 1.1.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.1.0 will be available. A data migration script from 1.0.0 to 1.1.0 will be available.
-* Release 1.1.1 => minor bug fixes, enhancements to the 1.1.0 release. No database upgrade. Application docker image with tag 1.1.1 will be available. It is supposed to use the database image with tag 1.1.0.
-* Release 1.1.1.1 => There is an an urgent bug fix needed in 1.1.1 while developing 1.2.0. In this example, there is no change to the database; therefore, only the docker application image is provided. It uses the database image with tag 1.1.0. 
-* Release 1.2.0 => There are some changes that requires changes to the database. Database docker image and application docker image with tag 1.2.0 will be available. A data migration script from 1.1.0 to 1.2.0 will be available.
-* Release 1.2.0.1d => There is an an urgent bug fix needed in 1.2.0 while developing 2.0.0. In this example, suppose there is a change to the database therefore the docker application and database images with the 1.2.0.1d tag will be provided along with a data migration script. Hopefully, we don't have a lot of this. 
-* Release 1.2.0.2 => There is an an urgent bug fix needed in 1.2.0.1d while developing 2.0.0. In this example, suppose there is no change to the database therefore only the docker application with the 1.2.0.2 tag will be provided. Hopefully, we don't have a lot of this. 
-* Release 2.0.0 => There are some changes determined to be significant improvements. Database docker image and application docker image with tag 2.0.0 will be available. A data migration script from 1.2.0.1d to 2.0.0 will be available.
+Every release is published with the following Docker images, all tagged with the release number:
 
+| Image | Content |
+|---|---|
+| `oagi1docker/srt-web` | The frontend. |
+| `oagi1docker/srt-http-gateway` | The backend. |
+| `oagi1docker/srt-repo` | The MariaDB database with the initial data, used for new installations. |
 
+The `redis` image is not built by OAGi. The release notes state which `redis` tag to use.
 
+The [`external-api` module](https://github.com/OAGi/Score/wiki/How-to-set-up-the-external%E2%80%90api-module-in-docker%E2%80%90compose.yaml) has its own version number, which does not follow the release number.
+
+Which tags to change in your `docker-compose.yml` is listed in the **Docker environment** section of each release in the [Release Detail](https://github.com/OAGi/Score/wiki/Release-Detail) page. A release may mark the `srt-repo` tag as optional when its database content and schema are unchanged.
+
+## Database changes
+
+| Releases | How database changes are applied |
+|---|---|
+| **3.5.0 and later** | A database change can be part of any release, including a patch release. Database version management is handled by [Flyway](https://flywaydb.org/). On first startup, the backend automatically applies the migrations it needs, so you do not need to run a SQL script. An existing installation keeps using its database; the `srt-repo` image matters for new installations. Back up your data before upgrading. |
+| **Before 3.5.0** | The release notes provide a database migration script or data migration tool when a release changes the database. Run it as described there before starting the new release. |
+
+## Older releases
+
+Releases before 3.5.0 followed a stricter rule, where the kind of change decided which images were published:
+
+* A change of the first or second number always came with a new database image, a new application image, and a data migration script.
+* A change of the third number provided only a new application image, and no database image or data migration script.
+* A hotfix (fourth number) that changed the database was suffixed with `d` and came with a data migration script.

@@ -99,7 +99,7 @@ To update Score to a newer release:
 
 1. Back up the database first. See [How to backup and restore Score data](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data).
 2. Read the [release notes](https://github.com/OAGi/Score/wiki/Release-Detail) of the new release for any additional steps.
-3. In `docker-compose.yml`, change the image tags of `oagi1docker/srt-web` and `oagi1docker/srt-http-gateway` to the new release.
+3. In `docker-compose.yml`, change the image tags listed in the **Docker environment** section of the new release's notes. These are normally `oagi1docker/srt-web` and `oagi1docker/srt-http-gateway`, and also `oagi1docker/srt-repo` and `redis` when the release notes list them. A release may mark the `srt-repo` tag as optional.
 4. Pull the new images and restart:
 
    ```bash
