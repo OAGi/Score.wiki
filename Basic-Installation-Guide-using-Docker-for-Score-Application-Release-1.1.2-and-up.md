@@ -1,34 +1,36 @@
-This document is a deployment guide for Score using [Docker](https://www.docker.com).
- 
-This guide is targeted at novice users who need basic deployment configuration. 
+This document is a deployment guide for Score using [Docker](https://www.docker.com). It is targeted at novice users who need a basic deployment configuration.
 
 ## Prerequisites
-* To install Score using Docker, a user requires a [Docker Hub](https://hub.docker.com) account with permission to access [oagi1docker](https://hub.docker.com/u/oagi1docker) repositories.
 
-If the account does not have permission to access the repositories, this link [oagi1docker](https://hub.docker.com/u/oagi1docker) will not show any repository when it is opened. Please email member.services@oagi.org to request permission. 
+* **A Docker Hub account with permission to access the [oagi1docker](https://hub.docker.com/u/oagi1docker) repositories.** If your account does not have the permission, the link will not show any repository when it is opened. Email member.services@oagi.org to request permission. Then sign in from a terminal before pulling the images:
 
-* To install Score using Docker, the user needs to have [Docker Desktop Edition](https://docs.docker.com/get-started/get-docker/). For more advanced installation scenarios, you might prefer to use [Docker Compose](https://docs.docker.com/compose/install/), which is available as a plugin for Linux, and as a standalone (deprecated) product for Linux and Windows Server.
+  ```bash
+  docker login
+  ```
 
-As of June 2019, the free Docker CE supports most host operating systems for desktop users such as Windows, Mac, and popular Linux distributions. However, there are other options; [Docker Toolbox](https://docs.docker.com/toolbox/overview), and [Docker EE (Enterprise Edition)](https://docs.docker.com/ee/supported-platforms/). Docker Toolbox is a legacy solution for older operating systems that do not meet the requirements of Docker CE, and Docker EE (Enterprise Edition) is designed for enterprise development. See [Docker Docs](https://docs.docker.com) for details. It is recommended that Docker Toolbox be avoided as it has been deprecated.
+* **Docker with Docker Compose.** Install [Docker Desktop](https://docs.docker.com/get-started/get-docker/) (Windows, macOS, and Linux), which includes Compose. On a Linux server, you can install Docker Engine and the [Docker Compose plugin](https://docs.docker.com/compose/install/) instead.
 
 ## Deployment Structure
-Release 1.1.2 of the application uses four containers that interact as shown in the figure below.
 
-![Structure of NIST/OAGi Score Application](https://user-images.githubusercontent.com/16102116/56764494-ccb72c80-6772-11e9-8ce5-b31da483623d.png)
+Score runs as four containers that work together:
+
+| Service | Image | What it does | Port |
+|---|---|---|---|
+| `frontend` | `oagi1docker/srt-web` | The web user interface, served by NGINX. It forwards API requests to the backend. | `4200` |
+| `backend` | `oagi1docker/srt-http-gateway` | The Score application server (runs on Tomcat). | `8080` |
+| `db` | `oagi1docker/srt-repo` | The MariaDB database, with the initial data. | `3306` |
+| `redis` | `redis` | Redis, used for sessions and caching. | `6379` |
 
 ## Deployment
 
-The simple approach to handle with multiple containers in the same context is to use the [`docker-compose`](https://docs.docker.com/compose/) tool. The following is an example of the compose file for deploying Score.
+The simplest way to run several containers together is [Docker Compose](https://docs.docker.com/compose/). The following is an example compose file for deploying Score.
 
-```
-version: "3.0"
+```yaml
 services:
   frontend:
     image: oagi1docker/srt-web:3.6.1
     ports:
       - 4200:4200
-    links:
-      - backend
     environment:
       - GATEWAY_HOST=backend
       - GATEWAY_PORT=8080
@@ -39,9 +41,6 @@ services:
     image: oagi1docker/srt-http-gateway:3.6.1
     ports:
       - 8080:8080
-    links:
-      - db
-      - redis
     environment:
       - DB_HOST=db
       - DB_PORT=3306
@@ -77,104 +76,47 @@ volumes:
   redis-volume:
 ```
 
-Using a text editor, create a file named `docker-compose.yml` with the content above. Start your [Docker Engine](https://www.docker.com/products/container-runtime). Change directory to where your yml file is. From that directory, start up the application by executing `docker-compose up` command. If you are running the Docker Desktop application, you'll need to enable the Docker Terminal and change the directory to where you hml file is, and then execute the `docker-compose up` command.
+1. Create a file named `docker-compose.yml` with the content above, using a text editor. Replace `3.6.1` with the release you want to install (see the [release notes](https://github.com/OAGi/Score/wiki/Release-Detail)). Use the same tag for the `frontend`, `backend`, and `db` images.
+2. Start Docker (start Docker Desktop, if you use it).
+3. Open a terminal and change to the directory containing the file.
+4. Start the application:
 
-It may take a while for all of the docker images to download and start running.
+   ```bash
+   docker compose up -d
+   ```
 
-**Note:** Score release 1.1.2 database is compatible with the prior release 1.1.1.2d. In other words, switching between release 1.1.2 and 1.1.1.2d web applications is possible. This is possibly useful if the new 1.1.2 release prevented you from completing tasks you were able to do with 1.1.1.2d.  If you expect to switch between the releases, please read the next Updating section before executing the docker-compose. 
+The first start takes a while because the images must be downloaded, and the database loads its initial data. To follow the progress, run `docker compose logs -f`; press `Ctrl+C` to stop following (the containers keep running). To check that all four containers are up, run `docker compose ps`.
 
-```
-$ docker-compose up
-Creating network "srt_default" with the default driver
-Creating srt_db_1    ... done
-Creating srt_redis_1 ... done
-Creating srt_backend_1 ... done
-Creating srt_frontend_1     ... done
-Attaching to srt_redis_1, srt_db_1, srt_backend_1, srt_frontend_1
-redis_1    | 1:M 25 Apr 18:32:23.679 * The server is now ready to accept connections on port 6379
-db_1       | [Entrypoint] Initializing database
-backend_1  | 25-Apr-2019 18:33:01.499 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in 34220 ms
-```
+> **Ports:** the `ports` entries make a service reachable from the host. The `db` and `redis` entries are convenient for connecting a database client, but you can remove them if you do not need access from outside Docker, so that the database and Redis are not exposed on the host. The other containers still reach them through the compose network.
 
-**After installation:** (Since Score 2.1) To continuously upgrade the developer core components, distinguish between end-user core components and developer core components. Download the [After installation script](https://github.com/OAGi/Score/files/7123236/migration_auto_increment_for_initial_data.sql.zip) and execute to the Score database.
-
-Here's the guide for [Connect to Score database](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data#1-connect-to-score-database).
-
-Type http://localhost:4200 in your browser to check the application is running. The default credentials are Username = "oagis" and Password = "oagis".
+When the containers are running, open http://localhost:4200 in your browser. The default credentials are Username = "oagis" and Password = "oagis".
 
 ## Updating
 
-Release 1.1.2 and 1.1.1.2d uses the same database schema, so you can switch the web applications between the two releases. If you are running release 1.1.1.2d and would like to be able to run it again, there are two strategies. 1) Use only one yml file with the default name docker-compose.yml. 2) Uses two yml files, one for starting 1.1.2 and the other for starting 1.1.1.2d. 
+To update Score to a newer release:
 
-In the case of using one yml file, you need to keep updating yml file when switching between the releases as shown in the diff file below assuming you are starting from the yml file for 1.1.1.2d. In this case, you can use `docker-compose up` command to start the application.
+1. Back up the database first. See [How to backup and restore Score data](https://github.com/OAGi/Score/wiki/How-to-backup-and-restore-Score-data).
+2. Read the [release notes](https://github.com/OAGi/Score/wiki/Release-Detail) of the new release for any additional steps.
+3. In `docker-compose.yml`, change the image tags of `oagi1docker/srt-web` and `oagi1docker/srt-http-gateway` to the new release.
+4. Pull the new images and restart:
 
-In the case of keeping two yml file, you may name the yml file containing release 1.1.2 compose script above as `docker-compose-v1.1.2.yml`, and rename the existing yml file for the 1.1.1.2d release as docker-compose-v1.1.1.2d.yml. Then to start the application in a specific release, execute `docker-compose` with the `--file` option as.
-```
-$ docker-compose --file docker-compose-v1.1.1.2d.yml up
-...
+   ```bash
+   docker compose pull
+   docker compose up -d
+   ```
 
-$ docker-compose --file docker-compose-v1.1.2.yml up
-...
-```
+The data stays in the `db-volume` and `redis-volume` volumes, so it is kept across updates.
 
+## Managing the containers
 
-**Diff file:**
-```diff
-version: "3.0"
-services:
-  db:
-    image: oagi1docker/srt-repo:1.1.1.2d-mysql
-    ports:
-      - 3306:3306
-+   volumes:
-+     - db-volume:/var/lib/mysql
+Run these commands in the directory containing `docker-compose.yml`.
 
-  web:
--   image: oagi1docker/srt-web:1.1.1.2d-mysql
-+   image: oagi1docker/srt-web:1.1.2
-    ports:
--     - 8080:8080
-+     - 4200:80
-    links:
--     - db:srt-repo
-+     - backend
-    depends_on:
--     - db
-+     - backend
-+   environment:
-+     - GATEWAY_HOST=backend
-+     - GATEWAY_PORT=8080
+| Task | Command |
+|---|---|
+| Stop the containers, keeping them and their data | `docker compose stop` |
+| Start them again | `docker compose start` |
+| Stop and remove the containers, keeping the data volumes | `docker compose down` |
+| Remove the containers **and delete all data** | `docker compose down -v` |
+| Show the logs of one service (for example the backend) | `docker compose logs -f backend` |
 
-+ backend:
-+   image: oagi1docker/srt-http-gateway:1.1.2
-+   ports:
-+     - 8080:8080
-+   links:
-+     - db
-+     - redis
-+   environment:
-+     - DB_HOST=db
-+     - DB_PORT=3306
-+     - REDIS_HOST=redis
-+     - REDIS_PORT=6379
-+   depends_on:
-+     - db
-+     - redis
-
-+ redis:
-+   image: redis:6
-+   ports:
-+     - 6379:6379
-+   volumes:
-+     - redis-volume:/data
-
-+ volumes:
-+   db-volume:
-+   redis-volume:
-```
-
-**Caveat**: 
-1. It is recommended that you don't have two web applications running at the same time and switching them during creating or updating an entity. 
-2. `docker-compose` creates containers with the default prefix using the working directory name. For example, if the compose file is located at the `srt` directory, every container's name has the `srt_` prefix. If you do not have knowledge of managing volumes or naming containers, we recommend that you never change the directory location and its name where the compose files locate.
-
-For some other tips on starting, ending, or deleting containers, visit the [previous deployment guide.](https://github.com/OAGi/OAGi-Semantic-Refinement-and-Tooling/wiki/OAGIS-SRT-Environment-Installation-Guide-using-Docker).
+**Caveat:** Docker Compose names containers and volumes with a prefix taken from the directory name that contains the compose file. If you move or rename that directory, a new, empty set of volumes is created and your existing data is no longer used. If you are not familiar with managing volumes, do not change the location or name of that directory.
