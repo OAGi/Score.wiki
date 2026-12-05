@@ -65,18 +65,25 @@ This release also includes many smaller fixes, including:
 
 Before proceeding with the upgrade, we strongly recommend **backing up your data**. Database version management is handled by Flyway. On first startup the backend automatically applies the `V3_6_2` migration — which adds the tables for the release package load and restyles the mail templates — so you do not need to manually apply a database migration SQL script.
 
-- **Release package load**: the database account used by connectCenter must be allowed to manage the `<schema>_load_%`, `<schema>_backup_%` and `<schema>_discarded_%` schemas, where `<schema>` is the name of the database that connectCenter serves (`oagi` by default). A new `srt-repo` `3.6.2` volume grants this to `MARIADB_USER` for `MARIADB_DATABASE` at its first start. An existing volume is not changed, whichever image it runs with, so its administrator needs to run the statements that **Update from Release Package** shows, as the database administrator. For example, for the `oagi` account and schema:
+- **Release package load**: the database account used by connectCenter must be allowed to manage the `<schema>_load_%`, `<schema>_backup_%` and `<schema>_discarded_%` schemas, where `<schema>` is the name of the database that connectCenter serves (`oagi` by default). A new `srt-repo` `3.6.2` volume grants this to `MARIADB_USER` for `MARIADB_DATABASE` at its first start. An existing volume is not changed, whichever image it runs with, so its administrator needs to run the statements that **Update from Release Package** shows, **as the database `root` user** (not as the connectCenter database account, such as `oagi`). For example, with Docker, run the statements in the database container as `root`:
 
-  ```sql
-  -- Staging: a new schema is made for each update, the release package is loaded and checked there, and it replaces the schema 'oagi' only when everything is right. The application keeps serving 'oagi' meanwhile.
-  GRANT ALL PRIVILEGES ON `oagi\_load\_%`.* TO 'oagi'@'%';
+```bash
+docker exec -it <db-container> sh -c 'exec mariadb -uroot -p"$MARIADB_ROOT_PASSWORD"'
+```
 
-  -- Backup: the previous 'oagi' is renamed to this when an update is applied, and is kept so that the update can be undone. It is dropped when the update is discarded.
-  GRANT ALL PRIVILEGES ON `oagi\_backup\_%`.* TO 'oagi'@'%';
+```sql
+-- Staging: a new schema is made for each update, the release package is loaded and checked there, and it replaces the schema 'oagi' only when everything is right. The application keeps serving 'oagi' meanwhile.
+GRANT ALL PRIVILEGES ON `oagi\_load\_%`.* TO 'oagi'@'%';
 
-  -- Undo: when an update is undone, what was loaded is moved to this schema and dropped with it.
-  GRANT ALL PRIVILEGES ON `oagi\_discarded\_%`.* TO 'oagi'@'%';
-  ```
+-- Backup: the previous 'oagi' is renamed to this when an update is applied, and is kept so that the update can be undone. It is dropped when the update is discarded.
+GRANT ALL PRIVILEGES ON `oagi\_backup\_%`.* TO 'oagi'@'%';
+
+-- Undo: when an update is undone, what was loaded is moved to this schema and dropped with it.
+GRANT ALL PRIVILEGES ON `oagi\_discarded\_%`.* TO 'oagi'@'%';
+```
+
+Replace `oagi` with the database name and the user in use, and `%` with the host the user is known by. Copy the exact statements from **Update from Release Package**, which shows them for your configuration.
+
 - **E-mail**: set `SCORE_WEB_BASE_URL` to the public address of the web application. Without it, e-mails that hold a link are not sent and the GitHub integration is not available.
 
 ### Docker environment
