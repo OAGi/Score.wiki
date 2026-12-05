@@ -49,6 +49,8 @@ services:
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - JAVA_OPTS="-Xmx4096m"
+      - SCORE_WEB_BASE_URL=https://connectcenter.example.org
+      - SCORE_APP_SECRET_KEY=<output of: openssl rand -base64 32>
     depends_on:
       - db
       - redis
