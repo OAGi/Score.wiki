@@ -65,7 +65,18 @@ This release also includes many smaller fixes, including:
 
 Before proceeding with the upgrade, we strongly recommend **backing up your data**. Database version management is handled by Flyway. On first startup the backend automatically applies the `V3_6_2` migration — which adds the tables for the release package load and restyles the mail templates — so you do not need to manually apply a database migration SQL script.
 
-- **Release package load**: the database account `oagi` must be allowed to manage the `oagi_load_%`, `oagi_backup_%` and `oagi_discarded_%` schemas. The `srt-repo` `3.6.2` image grants this; an existing database needs the `GRANT` statements that the load screen shows to the administrator.
+- **Release package load**: the database account used by connectCenter must be allowed to manage the `<schema>_load_%`, `<schema>_backup_%` and `<schema>_discarded_%` schemas, where `<schema>` is the name of the database that connectCenter serves (`oagi` by default). A new `srt-repo` `3.6.2` container grants this to `MARIADB_USER` for `MARIADB_DATABASE`. An existing database needs the statements that **Update from Release Package** shows to the administrator, run as the database administrator. For example, for the `oagi` account and schema:
+
+  ```sql
+  -- Staging: a new schema is made for each update, the release package is loaded and checked there, and it replaces the schema 'oagi' only when everything is right. The application keeps serving 'oagi' meanwhile.
+  GRANT ALL PRIVILEGES ON `oagi\_load\_%`.* TO 'oagi'@'%';
+
+  -- Backup: the previous 'oagi' is renamed to this when an update is applied, and is kept so that the update can be undone. It is dropped when the update is discarded.
+  GRANT ALL PRIVILEGES ON `oagi\_backup\_%`.* TO 'oagi'@'%';
+
+  -- Undo: when an update is undone, what was loaded is moved to this schema and dropped with it.
+  GRANT ALL PRIVILEGES ON `oagi\_discarded\_%`.* TO 'oagi'@'%';
+  ```
 - **E-mail**: set `SCORE_WEB_BASE_URL` to the public address of the web application. Without it, e-mails that hold a link are not sent and the GitHub integration is not available.
 
 ### Docker environment
@@ -74,10 +85,10 @@ If you are running connectCenter in a Docker environment, update the following i
 
 - `srt-web` to `3.6.2`
 - `srt-http-gateway` to `3.6.2`
-- `srt-repo` to `3.6.2` (optional, see the note below)
+- `srt-repo` to `3.6.2`
 - `redis` to `7.4`
 
-> **Note on `srt-repo`:** `srt-repo` `3.6.2` is built from MariaDB 11.8.10 and adds a script that grants the `oagi` account the privileges for the release package load. The seed data and schema are unchanged, so an existing installation keeps working with an earlier `srt-repo`, but it needs the `GRANT` statements above to use the release package load. A new installation should use `3.6.2`.
+> **Note on `srt-repo`:** `srt-repo` `3.6.2` is built from MariaDB 11.8.10 and adds a script that grants `MARIADB_USER` account the privileges for the release package load. The seed data and schema are unchanged, so an existing installation keeps working with an earlier `srt-repo`, but it needs the `GRANT` statements above to use the release package load. A new installation should use `3.6.2`.
 
 See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
 
