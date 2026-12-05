@@ -24,6 +24,14 @@ An administrator can upload a release package, check it, load it in the backgrou
 
 - [Issue #1909 - Search the text, business terms and value domains of a BIE in the tree search, and check the search against the database](https://github.com/OAGi/Score/issues/1909)
 
+#### Business Term
+
+- [Issue #1916 - Show which BIEs use a business term (Where Used) from the Business Term list, and check it with tests](https://github.com/OAGi/Score/issues/1916)
+
+#### User interface
+
+- [Issue #1917 - Offer only the branches that have BIEs or code lists in the Branch choices](https://github.com/OAGi/Score/issues/1917)
+
 #### Mail and account
 
 - An administrator can edit the mail templates.
