@@ -30,7 +30,7 @@ The simplest way to run several containers together is [Docker Compose](https://
 ```yaml
 services:
   frontend:
-    image: oagi1docker/srt-web:3.6.1
+    image: oagi1docker/srt-web:3.6.2
     ports:
       - 4200:4200
     environment:
@@ -40,7 +40,7 @@ services:
       - backend
 
   backend:
-    image: oagi1docker/srt-http-gateway:3.6.1
+    image: oagi1docker/srt-http-gateway:3.6.2
     ports:
       - 8080:8080
     environment:
@@ -60,7 +60,7 @@ services:
           memory: 8192M
 
   db:
-    image: oagi1docker/srt-repo:3.6.1
+    image: oagi1docker/srt-repo:3.6.2
     ports:
       - 3306:3306
     volumes:
