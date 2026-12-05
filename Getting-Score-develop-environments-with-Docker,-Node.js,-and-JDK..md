@@ -114,7 +114,7 @@ With the `dev` profile, `SCORE_CORS_ALLOWED_ORIGINS` defaults to `http://localho
 
 **Encryption of stored secrets**
 
-The SMTP server is configured in the application, not here. The key below encrypts the secrets of the SMTP settings (the password, and the client secret and refresh token of SMTP OAuth2) when they are saved there. The OAuth2/OpenID Connect sign-in providers do not use it.
+The SMTP server is configured in the application, not here. The key below encrypts the secrets of the SMTP settings (the password, and the client secret and refresh token of SMTP OAuth2) when they are saved there.
 
 | Variable | Meaning | Default |
 |---|---|---|
