@@ -1,5 +1,145 @@
 From latest to oldest.
 
+---
+
+## 3.6.2: Dec 4, 2026
+
+This release introduces loading a release package into a running connectCenter, a redesigned Home page built around the signed-in user's own work, and ownership transfer requests with administrator-editable mail templates. It also improves the BIE and Core Component tree search, the SMTP and passkey configuration, and the speed of the first page load, and includes a large set of fixes for Core Components, BIE, Code Lists, Business Terms, schema export and OpenAPI Documents. The platform is refreshed with Spring Boot 4.2.0 and Angular 22.3.0.
+
+### Enhancements
+
+#### Release package load
+
+- [Issue #1758 - Integrate the OAGIS data-loader into connectCenter — isolated, drift-resilient release migration loads](https://github.com/OAGi/Score/issues/1758)
+
+An administrator can now upload a release package, inspect it, load it, and follow the load in the background. The package is loaded into a schema of its own and checked against the database, and the dialog shows what the update changes. Only when everything is right is it swapped in for the served schema, while every writer waits. An applied update can be undone by swapping again, until its retention period ends (7 days by default). A load stops only for what it would lose or break, and the same behavior now covers column changes that cannot lose data. If the database account is not allowed to create the schemas a load needs, the application shows the administrator the GRANT statements to run. The release-package-load settings (lock and drain waits, retention, maximum package size, upload directory, and so on) can be tuned in application.yml.
+
+#### Home page
+
+- [Issue #1915 - Redesign the Home page around my own work](https://github.com/OAGi/Score/issues/1915)
+
+The Home page now starts from My work, with a carousel of state summaries, an Overview, a users panel, and the recently used items below. Counts open the same pages as the matching state chip. The linked GitHub issues are shown to Developers only, and the sections load with skeletons and parallel requests.
+
+- [Issue #1918 - Open the first page faster by loading each part of the application only when it is needed](https://github.com/OAGi/Score/issues/1918)
+
+#### Search
+
+- [Issue #1909 - Search the text, business terms and value domains of a BIE in the tree search, and check the search against the database](https://github.com/OAGi/Score/issues/1909)
+
+Every tree now searches through its graph, matches names by what they contain, and also finds BIEs that a BIE reuses. The name search of the lists also uses the abbreviations of the library, and the DSL contains() keywords combine with and/or precedence.
+
+#### Mail and account
+
+- An administrator can edit the Mail Templates, which are restyled like the sign-in, pending and disabled pages.
+- A user can ask the owner for the ownership of a BIE, a BIE Package or a core component (Request Ownership Transfer, which needs Email-Based Workflows). The owner accepts it from a mail link or from the messages. The link is valid for 3 days by default (SCORE_OWNERSHIP_TRANSFER_REQUEST_VALIDITY).
+- The SMTP settings gain OAuth2 sign-in, a fixed From address, timeouts and TLS options.
+- The e-mail validation link is encrypted with AES-GCM.
+- Mails that hold a link are not sent, and GitHub is not offered, while the web address (SCORE_WEB_BASE_URL) is not set. The Application Features page warns about it, and the backend warns at startup when the GitHub integration is enabled but not configured, or when passkey sign-in is enabled without SCORE_APP_SECRET_KEY.
+- The error, pending and disabled screens use the style of the sign-in page.
+
+#### Core Components, BIE and Business Terms
+
+- Where Used is available in the Business Term list, ranks business terms by business context, and can be filtered. Developers can view assigned business terms.
+- The Reuse Report and Find Reuses show the BIE GUID and open the reuse location.
+- The branch choices show how many BIEs or Code Lists each branch has.
+- The BIE list can be filtered by whether the owner is a developer, and Business Term assignments by External Reference URI.
+- The History Compare dialog shows the Entity Type, Default Value and Fixed Value of a BCC and highlights the changed supplementary components of a Data Type.
+- A Core Component page can be opened from a copied node link.
+- Release can be discarded for the releases selected in the list.
+
+#### User interface
+
+- Responsive layouts for the CC and BIE detail panels, the Code List and Agency ID List detail cards, and the module finder. The detail pane is a slide-up bottom sheet on mobile, and page action bars are sticky.
+- Table and dialog refinements: the Context Scheme Value dialog, the Edit Tags dialog, and the BIE diagram dialog (layout, PlantUML formatting, copy action).
+
+### Bug fixes
+
+#### BIE
+
+- [Issue #844 - Schema generated from BIE should include version information for the BIE version from the BIE meta data](https://github.com/OAGi/Score/issues/844): fixed the BIE Version Sync loading and the divergence warning of the Version Identifier.
+- Copying or uplifting a BIE keeps the assigned business terms and the BBIE.IS_NULL value, and copies Supporting Documentation. Uplift restores child mappings after unmapping and remapping a reused node, and offers the same Code Lists and Agency ID Lists as the BIE editor.
+- Reset detail keeps the base BIE's cardinality, length facets and value restrictions in an inherited BIE, restores the Core Component value constraint, and no longer changes the ASBIEP of a reused BIE.
+- A BIE can no longer be reused by itself or by a BIE derived from it, and the details of a BIE that is not in WIP are refused.
+- The Deprecated flag is kept when a BIE is made reusable or inherited, and nillable is checked only on children whose Core Component is nillable.
+- Unsaved edits are saved or kept before Remove Reused BIE, Retain Reused BIE, Change DT and Change ACC.
+- Ungroup keeps the settings of the grouped associations and derives its insert position on the backend.
+- A BIE with the same name appears as a separate box in the BIE diagram, and a replaced BIE appears again when added back to a BIE Package.
+
+#### Core Components, Data Types and Libraries
+
+- The default and fixed values of a BCC or BCCP are cleared when no value constraint is requested. A BCCP accepts only a BDT as its data type.
+- An ASCCP can no longer be made non-reusable while several ASCCs refer to it.
+- An emptied Definition is written when a core component or Data Type is updated, and a set or deleted ACC base is recorded in the History.
+- The Code Lists and Agency ID Lists of derived Data Types are told apart by GUID.
+- A library that still has components can no longer be discarded.
+- The History list sorts by the log ID last, so its pages no longer repeat or skip revisions.
+
+#### Code List and Agency ID List
+
+- A Code List keeps its Agency ID List Value when the Agency ID List is deleted or another list has a value with the same name.
+- A Code List cannot move to Production while its Agency ID List is not Production or Published.
+- An Agency ID List whose values are in use can no longer be purged, and the module assignments of a purged list are deleted.
+- A developer creates a Code List only in the Working release and an end user only in another release.
+
+#### Schema export
+
+- XML Schema: the length facets of number or date-time BBIEs are left out, an attribute with a default is no longer written on required attributes, a Legacy Business Term is written to the CCTS metadata, and the XBT itself is restricted when a facet is added.
+- JSON Schema and OpenAPI: group types are left open, numeric and boolean fixed values and examples keep their JSON type, and the root required list survives Meta Header or Pagination Response. A reused BIE List schema is shared only between associations with identical arrays.
+- Zip entries and stand-alone export paths use the canonical path of the base directory, drop file name characters that are not allowed, and keep every namespace schema when names collide. Module names that could name another path are refused.
+
+#### OpenAPI / OAS
+
+- Editing a Security Scheme prunes removed or disallowed scopes, and the HTTP headers of a change set are normalized before saving.
+- A Verb or Resource Name change that makes two operations share an endpoint is refused, and the Request and Response rows agree on Tag, verb and Operation ID before they are saved.
+- The saved OpenAPI Documents are not sent again after a partial save failure, and the OpenAPI Version is shown as plain text.
+
+#### Security
+
+- The GitHub OAuth callback is bound to the user who started it.
+- The migration script no longer carries passwords and e-mail addresses, and only a developer can ask for it.
+- A comment deleted by its author no longer appears in the comments API, and the WebSocket server refuses every message a client sends.
+- The stored OAuth2 authorized client fields are removed from Redis, and application mails go only to the recipients and content the server decides.
+
+#### Sign-in and navigation
+
+- A disabled account is answered with 403, so it can be told from wrong credentials. A signed-in user who may not open a page is sent to a page of the same area with a message.
+- Pending, disabled and service-unavailable states are handled (including 502), and the query string of the page to return to is kept after sign-in.
+
+#### Lists, dialogs and other fixes
+
+- Selections, sorting and pagination: the lists clear or keep selections as expected after a new search or a branch change, keep the + of every search URL after a reload, and show the last remaining page when a page is emptied.
+- Business Term import: the result reaches the list when the dialog is closed with Escape or a backdrop click, and URIs without an http, https or urn scheme are flagged.
+- Comments: panels show comments other users post while they are open and start without a leftover draft.
+- Login ID checks ignore letter case, a blank Login ID is refused, and an account that data still refers to cannot be removed.
+
+#### Platform updates
+
+- Spring Boot upgraded from 4.1.2 to 4.2.0, Spring AI from 2.0.2 to 2.1.0, jOOQ from 3.21.9 to 3.21.10, springdoc from 3.2.0 to 3.2.1, and PlantUML from 1.2026.9 to 1.2026.10
+- score-web upgraded from Angular 22.2.5 to 22.3.0 (Angular Material/CDK 22.3.0), and the application is now standalone with lazy-loaded parts
+- Tomcat upgraded from 11.0.27 to 11.0.29, MariaDB from 11.8.9 to 11.8.10, and nginx-unprivileged from 1.31.8 to 1.31.10
+- Routine library and security updates (for example minimatch and cross-spawn)
+
+### Upgrade note
+
+Before proceeding with the upgrade, we strongly recommend backing up your data. Database version management is handled by Flyway. On first startup the backend automatically applies the V3_6_2 migration — which adds the tables for the loads of release packages, and restyles the mail templates (including any template an administrator edited) — so you do not need to manually apply a database migration SQL script.
+
+- Release package load: the load needs the HikariCP connection pool (the Spring Boot default). The database account oagi must be allowed to manage the oagi_load_%, oagi_backup_% and oagi_discarded_% schemas. The new srt-repo image does this at first initialization, but an existing database needs the GRANT statements shown to the administrator on the load screen.
+- E-mail: set SCORE_WEB_BASE_URL to the public address of the web application. Without it, mails that hold a link are not sent and the GitHub integration is not available.
+
+### Docker environment
+
+If you are running connectCenter in a Docker environment, update the following image tags:
+
+- `srt-web` to `3.6.2`
+- `srt-http-gateway` to `3.6.2`
+- `srt-repo` to `3.6.2` (optional, see the note below)
+- `redis` to `7.4`
+
+> Note on srt-repo: srt-repo 3.6.2 is built from MariaDB 11.8.10 and adds an initialization script (00-grant-oagi.sql) that gives the oagi account the privileges for the schemas of a release package load. The seed data and database schema are otherwise unchanged. The schema is updated by the backend through Flyway, so an existing installation keeps working with an earlier srt-repo, but it needs the GRANT statements above to use the release package load. A new installation should use 3.6.2.
+
+See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
+
+
 ## 3.6.1: Nov 12, 2026
 
 This release introduces support for OpenTelemetry's `traceparent` HTTP request and response headers in OpenAPI Documents, as well as the Code List bulk actions, and a custom page size for every table. It also includes fixes for the release process, cancelling a revision or an amendment, Data Type and BIE handling, and OpenAPI Document generation. The platform is refreshed with Angular 22.2.5 and a set of library updates.
