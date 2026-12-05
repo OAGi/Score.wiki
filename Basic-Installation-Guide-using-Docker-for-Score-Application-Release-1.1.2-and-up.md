@@ -46,11 +46,16 @@ services:
     environment:
       - DB_HOST=db
       - DB_PORT=3306
+      - DB_POOL_MAXIMUM_POOL_SIZE=50
+      - DB_POOL_MINIMUM_IDLE=10
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - JAVA_OPTS="-Xmx4096m"
       - SCORE_WEB_BASE_URL=https://connectcenter.example.org
       - SCORE_APP_SECRET_KEY=<output of: openssl rand -base64 32>
+      # Optional: passkey sign-in (on only when both of the next two are set)
+      - SCORE_PASSKEY_RP_ID=connectcenter.example.org
+      - SCORE_PASSKEY_ALLOWED_ORIGINS=https://connectcenter.example.org
     depends_on:
       - db
       - redis
