@@ -78,7 +78,7 @@ volumes:
   redis-volume:
 ```
 
-1. Create a file named `docker-compose.yml` with the content above, using a text editor. Replace `3.6.1` with the release you want to install (see the [release notes](https://github.com/OAGi/Score/wiki/Release-Detail)). Use the same tag for the `frontend`, `backend`, and `db` images.
+1. Create a file named `docker-compose.yml` with the content above, using a text editor. Replace `3.6.2` with the release you want to install (see the [release notes](https://github.com/OAGi/Score/wiki/Release-Detail)). Use the same tag for the `frontend`, `backend`, and `db` images.
 2. Start Docker (start Docker Desktop, if you use it).
 3. Open a terminal and change to the directory containing the file.
 4. Start the application:
