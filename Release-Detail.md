@@ -65,7 +65,7 @@ This release also includes many smaller fixes, including:
 
 Before proceeding with the upgrade, we strongly recommend **backing up your data**. Database version management is handled by Flyway. On first startup the backend automatically applies the `V3_6_2` migration — which adds the tables for the release package load and restyles the mail templates — so you do not need to manually apply a database migration SQL script.
 
-- **Release package load**: the database account used by connectCenter must be allowed to manage the `<schema>_load_%`, `<schema>_backup_%` and `<schema>_discarded_%` schemas, where `<schema>` is the name of the database that connectCenter serves (`oagi` by default). A new `srt-repo` `3.6.2` container grants this to `MARIADB_USER` for `MARIADB_DATABASE`. An existing database needs the statements that **Update from Release Package** shows to the administrator, run as the database administrator. For example, for the `oagi` account and schema:
+- **Release package load**: the database account used by connectCenter must be allowed to manage the `<schema>_load_%`, `<schema>_backup_%` and `<schema>_discarded_%` schemas, where `<schema>` is the name of the database that connectCenter serves (`oagi` by default). A new `srt-repo` `3.6.2` volume grants this to `MARIADB_USER` for `MARIADB_DATABASE` at its first start. An existing volume is not changed, whichever image it runs with, so its administrator needs to run the statements that **Update from Release Package** shows, as the database administrator. For example, for the `oagi` account and schema:
 
   ```sql
   -- Staging: a new schema is made for each update, the release package is loaded and checked there, and it replaces the schema 'oagi' only when everything is right. The application keeps serving 'oagi' meanwhile.
@@ -88,7 +88,7 @@ If you are running connectCenter in a Docker environment, update the following i
 - `srt-repo` to `3.6.2`
 - `redis` to `7.4`
 
-> **Note on `srt-repo`:** `srt-repo` `3.6.2` is built from MariaDB 11.8.10 and adds a script that grants `MARIADB_USER` account the privileges for the release package load. The seed data and schema are unchanged, so an existing installation keeps working with an earlier `srt-repo`, but it needs the `GRANT` statements above to use the release package load. A new installation should use `3.6.2`.
+> **Note on `srt-repo`:** `srt-repo` `3.6.2` is built from MariaDB 11.8.10 and now sets its defaults with `MARIADB_DATABASE`, `MARIADB_USER`, `MARIADB_PASSWORD` and `MARIADB_ROOT_PASSWORD` instead of the `MYSQL_*` variables. When you create a new volume, set the `MARIADB_*` variables to change them. A script at the first start grants `MARIADB_USER` the privileges for the release package load. An existing volume is not changed, so it needs the `GRANT` statements above to use the release package load. The seed data and schema are unchanged, so an existing installation keeps working with an earlier `srt-repo`. A new installation should use `3.6.2`.
 
 See [docker-compose.yml](https://github.com/OAGi/Score/wiki/Basic-Installation-Guide-using-Docker-for-Score-Application-Release-1.1.2-and-up#deployment) for an example.
 
